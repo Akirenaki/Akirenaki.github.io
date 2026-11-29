@@ -1,15 +1,18 @@
 // Build-time image pipeline.
 //
-// Reads full-resolution originals from /assets-src (git-tracked, never
-// deployed) and writes resized, web-ready pairs into /public/assets
+// Reads the working sources from /assets-src (git-tracked, never deployed;
+// kept at about twice the output width - see scripts/shrink-sources.mjs; the
+// full-resolution originals live outside the repository) and writes resized,
+// web-ready pairs into /public/assets
 // (git-ignored, regenerated on every `npm run dev` / `npm run build`):
 //   - a .webp (primary, smaller)
 //   - a .jpg fallback at the SAME basename the data files already expect,
 //     for browsers/crawlers that don't take the <picture> webp source.
 //
-// Output width per source is chosen from its folder + filename, sized to
-// roughly 2-3x its actual on-page display size (see the width map below) so
-// the browser is never asked to downscale by a huge ratio in one step -
+// Output width per source is chosen from its folder + filename (the rules live
+// in scripts/image-widths.mjs), sized to roughly 2-3x its actual on-page
+// display size so the browser is never asked to downscale by a huge ratio in
+// one step -
 // that's what was producing the blocky/blurry look, independent of format.
 //
 // Assets that need real transparency (currently just the navbar logo, which
@@ -27,6 +30,7 @@ import { readdir, mkdir, stat, writeFile } from "node:fs/promises";
 import { join, dirname, basename, extname } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import { widthFor } from "./image-widths.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const SRC_ROOT = join(__dirname, "..", "assets-src");
@@ -34,23 +38,6 @@ const OUT_ROOT = join(__dirname, "..", "public", "assets");
 
 const JPEG_QUALITY = 82;
 const WEBP_QUALITY = 80;
-
-// Target output widths, matched against each source file's path/name.
-// First matching rule wins. Add new rules here rather than hardcoding
-// widths elsewhere - this is the one place display-size assumptions live.
-const WIDTH_RULES = [
-  { test: (rel) => rel.startsWith("credentials/"), width: 480 }, // ~160px CSS, 3x for retina
-  { test: (rel) => rel.startsWith("projects/") && /-hero\.[^.]+$/.test(rel), width: 1536 }, // case-study hero, max-w-3xl container
-  { test: (rel) => rel.startsWith("projects/"), width: 1280 }, // project cards
-  { test: (rel) => rel === `portrait${extname(rel)}`, width: 640 }, // Home.jsx max-w-[280px]
-  { test: (rel) => rel === `og-image${extname(rel)}`, width: 1200 }, // link-preview card; keep in sync with og:image:width in src/lib/seo.js
-  { test: (rel) => rel === `logo${extname(rel)}`, width: 256 }, // Nav.jsx renders it at ~34px, so ~7x headroom for retina and reuse
-  { test: () => true, width: 1280 }, // fallback if something new shows up unclassified
-];
-
-function widthFor(relPath) {
-  return WIDTH_RULES.find((rule) => rule.test(relPath)).width;
-}
 
 // Sources that must keep an alpha channel. Their basenames are matched here
 // so the rest of the pipeline stays unchanged for everything else.

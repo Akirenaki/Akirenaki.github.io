@@ -327,11 +327,18 @@ build-time validation used by the application.
 
 ### Build and deployment pipelines
 
-1. **Image pipeline:** `assets-src/` stores high-resolution originals.
+1. **Image pipeline:** `assets-src/` stores working copies of the images,
+   sized to about twice the width the site displays them at (the
+   full-resolution originals are kept outside the repository).
    `scripts/build-images.mjs` uses Sharp to resize them into
    `public/assets/` and creates WebP plus browser fallback formats. The logo
    is converted from a white background to transparency, and favicons are
-   derived from it.
+   derived from it. Everything in `public/assets/` except `fonts/` and its
+   README, plus `public/favicon.ico`, is regenerated on every `dev` and
+   `build` and is git-ignored: commit only `assets-src/`. The widths live in
+   `scripts/image-widths.mjs`. To make a new `assets-src/` from a folder of
+   originals, run `npm run images:shrink -- <originals-folder> assets-src`
+   (it refuses to write into a folder that already has files).
 2. **Route prerendering:** `react-router.config.js` lists the static pages
    and derives project/essay detail paths from their data arrays.
 3. **Sitemap:** `scripts/build-sitemap.mjs` uses the same route sources to
@@ -372,7 +379,7 @@ src/
   routes.js         React Router route table
   root.jsx          Document shell and site-wide metadata
   index.css         Tailwind and global styles
-assets-src/         Original images, not deployed directly
+assets-src/         Working copies of images (about 2x display width), not deployed directly
 public/             Static files and generated web assets
 scripts/             Image, sitemap, essay-check, and PDF build tools
 .github/workflows/  GitHub Pages deployment workflow

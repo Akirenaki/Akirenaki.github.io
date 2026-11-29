@@ -9,6 +9,7 @@
     "prebuild": "npm run images && npm run sitemap && npm run essays",
     "build": "react-router build && node scripts/build-404.mjs && node scripts/build-pdfs.mjs",
     "images": "node scripts/build-images.mjs",
+    "images:shrink": "node scripts/shrink-sources.mjs",
     "sitemap": "node scripts/build-sitemap.mjs",
     "essays": "node scripts/check-essays.mjs",
     "lint": "oxlint",

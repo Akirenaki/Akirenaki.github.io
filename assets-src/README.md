@@ -1,10 +1,22 @@
 # Source Assets (`/assets-src`)
 
-This directory is the git-tracked **source of truth** for all full-resolution media and image files.
+This directory is the git-tracked **source of truth** for the site's images. The files here are
+**working copies**, kept at about twice the width the site displays them at (the rules are in
+`scripts/image-widths.mjs`). Keep the full-resolution originals outside the repository, for example
+on Google Drive.
 
 ## How Image Processing Works
 
 The build script `scripts/build-images.mjs` (runs automatically on `npm run dev`, `npm run build`, or manually via `npm run images`) converts all images dropped here into optimized WebP and JPG pairs inside `/public/assets`.
+
+Those generated files (everything in `/public/assets` except `fonts/` and its README, plus
+`/public/favicon.ico`) are git-ignored and rebuilt on every run. **Commit only what is in this
+folder.**
+
+To make a fresh copy of this folder from a folder of full-size originals laid out the same way:
+`npm run images:shrink -- <originals-folder> <new-folder>`. It never touches the originals, and it
+refuses to write into a folder that already has files. To replace this folder, move the old one out
+of the repository first, then run it with `assets-src` as the new folder.
 
 ## Where to Place New Images
 
