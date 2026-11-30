@@ -143,7 +143,7 @@ export function WritingEntry() {
 
         <p className="mt-5 text-[13px] text-ink-soft print:mt-3 print:text-[10pt]!">
           <span className="hidden print:inline">Renee Astraea · </span>
-          Last edited: <time dateTime={entry.pdf.lastEdited}>{formatLastEdited(entry.pdf.lastEdited)}</time>
+          Content last edited: <time dateTime={entry.pdf.lastEdited}>{formatLastEdited(entry.pdf.lastEdited)}</time>
         </p>
 
         {textHtml && (

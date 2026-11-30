@@ -19,6 +19,10 @@
 //   priority     optional; with `featured`, takes the large first slot on Home,
 //                exactly as for projects
 //   highlight    optional; one line of recognition shown on cards and the entry page
+//   firstWritten first-written date as YYYY-MM or YYYY-MM-DD. Use the month
+//                precision when the exact day is not known. Use the Google
+//                Docs creation date when available, otherwise the first-added
+//                commit; the consciousness essay's February 2026 date is known.
 //   wordCount    integer for the body of the piece: headings included; the
 //                title, tab names, the reference list and URLs in it excluded.
 //                Counted from the supplied document as whitespace-separated
@@ -33,7 +37,8 @@
 //                under /essays/. For an essay with a Markdown file, scripts/build-pdfs.mjs
 //                generates that PDF at build time (nothing to commit); an entry with no
 //                Markdown file needs its PDF committed under public/essays/. lastEdited
-//                is ISO 8601 with the +07:00 (WIB) offset and is the "Last edited" stamp.
+//                is ISO 8601 with the +07:00 (WIB) offset and tracks edits to the essay
+//                text, not metadata such as its highlight.
 //
 // The full text is not a field here: it is src/essays/<slug>.md, a Markdown
 // export of the Google Doc, rendered on the entry page (see lib/essay-text.js).
@@ -82,6 +87,7 @@ export const writing = [
     status: "finished",
     featured: true,
     priority: false,
+    firstWritten: "2026-10-21",
     wordCount: 514,
     language: "English",
     summary:
@@ -110,6 +116,7 @@ export const writing = [
     status: "finished",
     featured: true,
     priority: false,
+    firstWritten: "2026-10-21",
     wordCount: 586,
     language: "English",
     summary:
@@ -134,6 +141,7 @@ export const writing = [
     status: "finished",
     featured: false,
     priority: false,
+    firstWritten: "2026-10-21",
     wordCount: 2363,
     language: "English",
     summary:
@@ -171,6 +179,7 @@ export const writing = [
     featured: false,
     priority: false,
     highlight: "Scholar's Laureate — 50% partial scholarship for an essay in the Philosophy category of the Immerse Education Essay Competition",
+    firstWritten: "2026-02",
     wordCount: 539,
     language: "English",
     summary:
@@ -210,6 +219,7 @@ export const writing = [
     status: "finished",
     featured: true,
     priority: false,
+    firstWritten: "2026-10-21",
     wordCount: 1067, // Indonesian text, after the redactions became "Anda"; excludes the title, the source line and the closing reading list
     language: "Indonesian",
     summary:
@@ -233,6 +243,7 @@ export const writing = [
     status: "finished",
     featured: true,
     priority: true,
+    firstWritten: "2026-11-19",
     wordCount: 710, // Indonesian text; excludes the title and the reference list
     language: "Indonesian",
     summary:
@@ -302,9 +313,17 @@ export function formatLastEdited(iso) {
   return `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}, ${m[4]}:${m[5]} WIB`;
 }
 
+export function formatFirstWritten(date) {
+  const m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(date);
+  if (!m) return date;
+  const day = m[3] ? `${Number(m[3])} ` : "";
+  return `${day}${MONTHS[Number(m[2]) - 1]} ${m[1]}`;
+}
+
 // The small facts line used on cards and on the entry page.
 export function entryMeta(entry) {
   return [
+    `First written: ${formatFirstWritten(entry.firstWritten)}`,
     `Full text: ${entry.language}`,
     formatWordCount(entry.wordCount),
     entry.status ? STATUSES[entry.status] : null,
@@ -325,6 +344,9 @@ export function entryMeta(entry) {
     if (!SECTIONS[w.section]) throw new Error(`${where}: section must be one of ${Object.keys(SECTIONS).join(", ")}`);
     if (w.status !== null && !STATUSES[w.status]) throw new Error(`${where}: status must be finished, ongoing or null`);
     if (!LANGUAGE_CODES[w.language]) throw new Error(`${where}: language must be one of ${Object.keys(LANGUAGE_CODES).join(", ")}`);
+    if (!/^\d{4}-(0[1-9]|1[0-2])(?:-(0[1-9]|[12]\d|3[01]))?$/.test(w.firstWritten ?? "")) {
+      throw new Error(`${where}: firstWritten must be YYYY-MM or YYYY-MM-DD`);
+    }
     if (!Number.isInteger(w.wordCount) || w.wordCount <= 0) throw new Error(`${where}: wordCount must be a positive integer`);
     if (!w.summary?.trim()) throw new Error(`${where}: summary is required`);
     if (!/^\/essays\/[^/]+\.pdf$/.test(w.pdf?.path ?? "")) throw new Error(`${where}: pdf.path must look like /essays/<name>.pdf`);

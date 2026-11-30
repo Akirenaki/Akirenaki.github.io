@@ -148,8 +148,9 @@ Writing is an essay catalogue organized into **Academic writing** and
 3. The list can be filtered by subject, topic, and thinker/character tags.
    Tags within one facet use OR logic, while facets use AND logic.
 4. Filter state is kept in the URL, so a filtered view can be shared.
-5. An entry page shows its summary, metadata, taxonomy links, full text, last
-   edited time, and Open/Download PDF controls.
+5. An entry page shows its summary, metadata (including when the essay was first
+   written), taxonomy links, full text, content last-edited time, and
+   Open/Download PDF controls. Metadata-only changes do not update that time.
 6. Optional Google Docs links expose an “Online document” section when a
    potentially newer version exists.
 7. Optional alternative versions and published embeds can be listed from the

@@ -108,7 +108,7 @@ export function Writing() {
 
         <div className="mt-6 flex flex-wrap items-center gap-2" role="group" aria-label="Order writing">
           <span className="mr-1 text-xs font-medium uppercase tracking-wide text-ink-soft">Order by:</span>
-          {[{ id: "last-edited", label: "Last edited" }, { id: "title", label: "Title" }].map((option) => (
+          {[{ id: "last-edited", label: "Content last edited" }, { id: "title", label: "Title" }].map((option) => (
             <button
               key={option.id}
               type="button"
