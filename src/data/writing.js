@@ -64,9 +64,10 @@
 import { FACETS, GROUP_KEYS, TAGS_BY_ID } from "./writing-taxonomy.js";
 
 export const SECTIONS = {
-  academic: { label: "Academic writing" },
-  creative: { label: "Creative writing" },
+  academic: { label: "Academic Writing", decorativeName: "Nous Temple" },
+  creative: { label: "Creative Writing", decorativeName: "Land of the Dreams" },
 };
+export const NOTES_SECTION = { key: "notes", label: "Personal Notes", decorativeName: "Eden of Blessed Insight" };
 
 export const STATUSES = {
   finished: "Finished",
@@ -326,7 +327,6 @@ export function entryMeta(entry) {
     `First written: ${formatFirstWritten(entry.firstWritten)}`,
     `Full text: ${entry.language}`,
     formatWordCount(entry.wordCount),
-    entry.status ? STATUSES[entry.status] : null,
   ].filter(Boolean);
 }
 
@@ -361,6 +361,8 @@ export function entryMeta(entry) {
         const tag = TAGS_BY_ID.get(id);
         if (!tag) throw new Error(`${where}: tag "${id}" is not defined in writing-taxonomy.js`);
         if (tag.group !== key) throw new Error(`${where}: tag "${id}" belongs under "${tag.group}", not "${key}"`);
+        const facet = FACETS.find((f) => f.key === tag.facet);
+        if (!facet.categories.includes(w.section)) throw new Error(`${where}: tag "${id}" belongs to a facet unavailable to ${w.section} writing`);
       }
     }
     if (w.googleDocUrl !== null && w.googleDocUrl !== undefined && !/^https:\/\/(docs|drive)\.google\.com\//.test(w.googleDocUrl)) {

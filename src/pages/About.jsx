@@ -120,7 +120,7 @@ export function About() {
                 </div>
               );
               return (
-                <li key={c.title}>
+                <li key={c.title} className="min-w-0">
                   {c.credentialUrl ? (
                     <a href={c.credentialUrl} target="_blank" rel="noreferrer" aria-label={`Open credential for ${c.title}`}>
                       {card}

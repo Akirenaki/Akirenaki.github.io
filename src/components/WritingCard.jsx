@@ -39,7 +39,7 @@ export function WritingCard({ entry, variant = "row", size = "md" }) {
 
   return (
     <article className="border-t border-blush py-6">
-      <p className="text-[13px] text-ink-soft">{meta.join(" · ")}</p>
+      <p className="text-[13px] text-ink-soft">{[SECTIONS[entry.section].label, ...meta].join(" · ")}</p>
       <h3 className="mt-2 font-display text-2xl font-medium text-ink">
         <Link to={to} className="hover:text-accent-deep">
           {entry.title}

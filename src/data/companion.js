@@ -41,6 +41,16 @@ const projectBySlug = (slug) => projects.find((p) => p.slug === slug);
 
 export const COMPANION_QUESTIONS = [
   {
+    id: "about-page",
+    group: "about",
+    question: "What is the About page about?",
+    related: ["about-focus", "about-study", "about-tests"],
+    answer: () => ({
+      text: "The About page brings together Renee's background, education, test scores, experience, awards and technical stack.",
+      links: [{ label: "Explore the About page", to: "/about" }],
+    }),
+  },
+  {
     id: "about-focus",
     group: "about",
     question: `What does ${firstName} work on?`,
@@ -83,6 +93,16 @@ export const COMPANION_QUESTIONS = [
     answer: () => ({
       text: `Daily: ${technicalStack.daily.join(", ")}.`,
       links: [{ label: "See the full stack", to: "/about#stack" }],
+    }),
+  },
+  {
+    id: "work-page",
+    group: "work",
+    question: "What is the Work page about?",
+    related: ["work-start", "work-cherenkov", "work-all"],
+    answer: () => ({
+      text: `The Work page presents ${projects.length} project${projects.length === 1 ? "" : "s"} through summaries and case studies. You can browse and filter the projects by their details.`,
+      links: [{ label: "Browse the Work page", to: "/work" }],
     }),
   },
   {
@@ -132,6 +152,16 @@ export const COMPANION_QUESTIONS = [
     },
   },
   {
+    id: "writing-page",
+    group: "writing",
+    question: "What is the Writing page about?",
+    related: ["writing-about", "writing-start", "work-page"],
+    answer: () => ({
+      text: "The Writing page brings together Academic Writing, Creative Writing and Personal Notes. Essays and stories have their own pages; notes appear in full on the Writing page.",
+      links: [{ label: "Browse the Writing page", to: "/writing" }],
+    }),
+  },
+  {
     id: "writing-about",
     group: "writing",
     question: `What does ${firstName} write about?`,
@@ -159,6 +189,16 @@ export const COMPANION_QUESTIONS = [
         links: [{ label: "Read the essay", to: `/writing/${big.slug}` }],
       };
     },
+  },
+  {
+    id: "contact-page",
+    group: "contact",
+    question: "What is the Contact page about?",
+    related: ["contact-how", "contact-elsewhere", "about-page"],
+    answer: () => ({
+      text: "The Contact page has ways to reach Renee for professional inquiries or casual conversation, plus a message form.",
+      links: [{ label: "Open the Contact page", to: "/contact" }],
+    }),
   },
   {
     id: "contact-how",

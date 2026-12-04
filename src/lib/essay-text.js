@@ -55,8 +55,12 @@ function tidyMarkdown(raw) {
 const cache = new Map();
 
 // HTML for an entry's text, or null when no src/essays/<slug>.md exists.
+export function markdownHtml(raw, { tidy = true } = {}) {
+  return wrapArabic(marked.parse(tidy ? tidyMarkdown(raw) : raw));
+}
+
 export function essayHtml(slug) {
   if (!bySlug.has(slug)) return null;
-  if (!cache.has(slug)) cache.set(slug, wrapArabic(marked.parse(tidyMarkdown(bySlug.get(slug)))));
+  if (!cache.has(slug)) cache.set(slug, markdownHtml(bySlug.get(slug)));
   return cache.get(slug);
 }

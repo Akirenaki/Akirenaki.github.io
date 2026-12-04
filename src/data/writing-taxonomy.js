@@ -29,6 +29,7 @@ export const FACETS = [
   {
     key: "subject",
     label: "Subject",
+    categories: ["academic"],
     groups: [
       {
         key: "subject",
@@ -46,6 +47,7 @@ export const FACETS = [
   {
     key: "topic",
     label: "Topic",
+    categories: ["academic"],
     groups: [
       {
         key: "topic",
@@ -94,6 +96,7 @@ export const FACETS = [
   {
     key: "character",
     label: "Character",
+    categories: ["academic"],
     groups: [
       {
         key: "characterFictional",
@@ -122,6 +125,37 @@ export const FACETS = [
         ],
       },
     ],
+  },
+  {
+    key: "genre",
+    label: "Genre",
+    categories: ["creative"],
+    groups: [{ key: "genre", tags: [
+      { id: "speculative-fiction", label: "Speculative fiction" },
+      { id: "philosophical-fiction", label: "Philosophical fiction" },
+      { id: "science-fiction", label: "Science fiction" },
+      { id: "fantasy", label: "Fantasy" },
+      { id: "magical-realism", label: "Magical realism" },
+      { id: "literary-fiction", label: "Literary fiction" },
+    ] }],
+  },
+  {
+    key: "theme",
+    label: "Theme",
+    categories: ["creative"],
+    groups: [{ key: "theme", tags: [
+      { id: "theme-identity", label: "Identity" },
+      { id: "theme-memory", label: "Memory" },
+      { id: "theme-mortality", label: "Mortality" },
+      { id: "theme-freedom", label: "Freedom" },
+      { id: "theme-time", label: "Time" },
+      { id: "theme-meaning", label: "Meaning" },
+      { id: "theme-transformation", label: "Transformation" },
+      { id: "theme-loneliness", label: "Loneliness" },
+      { id: "theme-consciousness", label: "Consciousness" },
+      { id: "theme-gender", label: "Gender" },
+      { id: "theme-self-surpassing", label: "Self-surpassing" },
+    ] }],
   },
 ];
 
