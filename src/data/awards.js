@@ -3,15 +3,18 @@
 // further edit. Optional `cv: { title, detail }` sets tighter CV wording
 // (otherwise the CV prints `title` and `issuer`); `cv: false` keeps an entry off
 // the CV. `image` points at a file under public/assets/credentials/; until the
-// file exists the page shows a "Photo pending" placeholder.
+// file exists the page shows a "Photo pending" placeholder. Optional
+// `imageLink` sets the destination when the award image is clicked; otherwise
+// the image links to `credentialUrl` when available.
 export const awards = [
   {
     title: "OSIFOG / BIRST 2026 (Level III, International) - Silver Tier, Rank 16",
     issuer: "Olimpíada Brasileira de Simulação de Foguetes (OSIFOG) | Brazilian International Rocket Simulation Tournament (BIRST)",
     date: "Sep 2026",
     image: "/assets/credentials/award-osifog-birst-silver.jpg",
-    credentialId: "",
-    credentialUrl: "",
+    imageLink: "https://drive.google.com/file/d/1UUzFHMok71qn-X5ddAgrazYOBFDrrxK-/view?usp=sharing",
+    credentialId: "G47JNM",
+    credentialUrl: "https://drive.google.com/file/d/1UUzFHMok71qn-X5ddAgrazYOBFDrrxK-/view?usp=sharing",
     detail:
       "Silver tier, ranked 16th at the international level (Level III, Falcon rocket) with a score of −3,150,147.609, as team Semoga Menang 6767 with the Starship V3 two-stage retropropulsive landing simulation. Medals are awarded by tier, not by position. The organisers note that the score is an internal metric used to order projects, and that a negative score can still rank among the best in the world.",
     cv: {
@@ -24,8 +27,9 @@ export const awards = [
     issuer: "Dinas Pendidikan, Pemuda, dan Olahraga (Dikpora) DIY & Pusat Prestasi Nasional (Puspresnas)",
     date: "Jun 2026",
     image: "/assets/credentials/award-osn-k-astronomi-juara-3.jpg",
-    credentialId: "",
-    credentialUrl: "",
+    credentialId: "B/400.3.8/31121/D14",
+    credentialUrl: "https://drive.google.com/file/d/1Ay8o5Ei9tN4LmjSD1lXtGSpKhDcVX2HY/view?usp=sharing",
+    imageLink: "https://drive.google.com/file/d/1Ay8o5Ei9tN4LmjSD1lXtGSpKhDcVX2HY/view?usp=sharing",
     detail:
       "Third place in Astronomy at the city-level Indonesian National Science Olympiad (OSN-K), run  by Pusat Prestasi Nasional (Puspresnas), Ministry of Primary and Secondary Education, Indonesia.",
     cv: {
@@ -39,9 +43,10 @@ export const awards = [
     date: "May 2026",
     image: "/assets/credentials/award-hmm-itb-mechanical-festival.jpg",
     credentialId: "",
-    credentialUrl: "",
+    credentialUrl: "https://drive.google.com/file/d/1xIl2_sEP3sWdrcppraIfLBayJEv6iGi8/view?usp=sharing",
+    imageLink: "https://drive.google.com/file/d/1xIl2_sEP3sWdrcppraIfLBayJEv6iGi8/view?usp=sharing",
     detail:
-      "Top-five national finalist among approximately 200 teams. Contributed to a three-person team's Design Thinking project: researched, helped construct and test a household-scale electrostatic-precipitator prototype, prepared its demonstration and presentation, and primarily answered the expert panel's questions at ITB Ganesha.",
+      "Top-five national finalist among approximately 200 teams as team Gottderphysik. Contributed to a three-person team's Design Thinking project: researched, helped construct and test a household-scale electrostatic-precipitator prototype, prepared its demonstration and presentation, and primarily answered the expert panel's questions at ITB Ganesha.",
     cv: {
       title: "Top-five finalist",
       detail: "HMM ITB Mechanical Festival STEM Competition — among approximately 200 teams",
@@ -53,7 +58,8 @@ export const awards = [
     date: "Feb 2026",
     image: "/assets/credentials/award-immerse-scholar-laureate.jpg",
     credentialId: "",
-    credentialUrl: "",
+    credentialUrl: "https://drive.google.com/file/d/14gdaVT9XdVgafAYoGw9n1taYiQ_Y9Mtg/view?usp=sharing",
+    imageLink: "https://drive.google.com/file/d/14gdaVT9XdVgafAYoGw9n1taYiQ_Y9Mtg/view?usp=sharing",
     detail:
       "50% partial scholarship for an essay in the Philosophy category, evaluated by a panel from leading universities.",
     cv: {
@@ -66,8 +72,9 @@ export const awards = [
     issuer: "New Primagama",
     date: "Jan 2026",
     image: "/assets/credentials/award-new-primagama.jpg",
-    credentialId: "",
-    credentialUrl: "",
+    credentialId: "38330600013",
+    credentialUrl: "https://drive.google.com/file/d/1sg-YnSpWpYaRWsDfeHC_HC0ZD2CkmF1K/view?usp=sharing",
+    imageLink: "https://drive.google.com/file/d/1sg-YnSpWpYaRWsDfeHC_HC0ZD2CkmF1K/view?usp=sharing",
     detail:
       "Semifinalist in the Physics category of the New Primagama Mencari Juara competition.",
     cv: {
@@ -81,7 +88,10 @@ export const awards = [
     date: "Oct 2025",
     image: "/assets/credentials/award-immerse-honours-list.jpg",
     credentialId: "",
-    credentialUrl: "",
+    credentialUrl: "https://drive.google.com/file/d/1iL6RTRqBZsZ4D1XOd_C7zSNWLV3RWCgm/view?usp=sharing",
+    imageLink: "https://drive.google.com/file/d/1iL6RTRqBZsZ4D1XOd_C7zSNWLV3RWCgm/view?usp=sharing",
+    detail:
+      "Honours list in the Immerse Education Essay Competition.",
     cv: {
       title: "Honours List",
       detail: "Immerse Education Essay Competition",
@@ -92,8 +102,10 @@ export const awards = [
     issuer: "New Primagama",
     date: "Jan 2025",
     image: "/assets/credentials/award-new-primagama-finalist.jpg",
-    credentialId: "",
-    credentialUrl: "",
+    credentialId: "03.02.025/NPMJ/1/2025",
+    credentialUrl: "https://drive.google.com/file/d/1ZSPufUroz4I_ZRL0IHJHVZKEgyEGKyfI/view?usp=sharing",
+    imageLink: "https://drive.google.com/file/d/1ZSPufUroz4I_ZRL0IHJHVZKEgyEGKyfI/view?usp=sharing",
+    detail:"Finalist in the Physics category of the New Primagama Mencari Juara competition.",
     cv: {
       title: "Finalist",
       detail: "New Primagama Mencari Juara — Physics Category",
@@ -180,15 +192,15 @@ export const certifications = [
 // Technical stack for the About page - "daily" vs "worked with", drawn from
 // what's actually used across the projects in projects.js plus other known work.
 export const technicalStack = {
-  daily: ["Python", "TypeScript / JavaScript", "FastAPI", "Next.js / React", "SQL", "Git"],
+  daily: ["TypeScript / JavaScript", "Next.js / React", "SQL", "Git"],
   workedWith: [
     "PostgreSQL",
     "SQLAlchemy",
     "Drizzle ORM",
     "Google Gemini API",
-    "Langflow",
-    "Tailwind CSS",
-    "C (incl. low-level constructs)",
+    "FastAPI",
+    "Python", 
+    "C",
     "ESP32 / embedded sensors",
   ],
 };

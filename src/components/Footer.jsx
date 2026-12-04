@@ -12,7 +12,7 @@ export function Footer() {
       <div className="mx-auto flex max-w-5xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
         <div className="text-sm text-ink-soft">
           <p>
-            © {year} {profile.preferredNameHome}. All rights reserved.
+            © {year} {profile.namePreferred} ({profile.nameLegal}). All rights reserved.
           </p>
           {typeof __BUILD_DATE__ !== "undefined" && __BUILD_DATE__ && (
             <p className="mt-0.5 text-xs text-ink-soft">

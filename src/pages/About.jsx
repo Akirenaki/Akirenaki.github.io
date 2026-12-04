@@ -267,8 +267,13 @@ export function About() {
             {awards.map((award) => (
               <div key={award.title} className="flex flex-col gap-4 sm:flex-row">
                 {award.image && (
-                  award.credentialUrl ? (
-                    <a href={award.credentialUrl} target="_blank" rel="noreferrer" aria-label={`Open credential for ${award.title}`}>
+                  (award.imageLink || award.credentialUrl) ? (
+                    <a
+                      href={award.imageLink || award.credentialUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Open ${award.imageLink ? "original image" : "credential"} for ${award.title}`}
+                    >
                       <PlaceholderImage
                         src={award.image}
                         alt={`${award.title} award`}
@@ -291,16 +296,16 @@ export function About() {
                     <span className="text-sm text-ink-soft">{award.date}</span>
                   </div>
                   <p className="text-sm text-ink-soft">{award.issuer}</p>
-                  {award.credentialId && award.credentialUrl && (
+                  {award.credentialUrl && (
                     <p className="mt-1 text-xs text-ink-soft">
-                      Credential ID:{" "}
+                      {award.credentialId ? "Credential ID:" : "Credential URL:"}{" "}
                       <a
                         href={award.credentialUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="font-mono text-accent-deep underline decoration-accent-deep/40 underline-offset-2 hover:brightness-90"
+                        className="break-all font-mono text-accent-deep underline decoration-accent-deep/40 underline-offset-2 hover:brightness-90"
                       >
-                        {award.credentialId}
+                        {award.credentialId || award.credentialUrl}
                       </a>
                     </p>
                   )}

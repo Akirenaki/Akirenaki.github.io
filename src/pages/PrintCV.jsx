@@ -98,6 +98,7 @@ export function PrintCV() {
         .cv-doc { font-family: var(--font-body); font-size: 10.5pt; line-height: 1.33; color: #221D2E; }
         .cv-doc a { color: inherit; text-decoration: underline; text-underline-offset: 2px; text-decoration-color: #B23E82; }
         .cv-name { font-family: var(--font-display); font-size: 26pt; line-height: 1.1; font-weight: 500; }
+        .cv-legal-name { margin-top: 2pt; font-size: 10pt; color: #3d3748; }
         .cv-headline { margin-top: 3pt; font-size: 11.5pt; color: #3d3748; }
         .cv-contact { margin-top: 6pt; display: flex; flex-wrap: wrap; gap: 0 14pt; font-size: 10pt; }
         .cv-h2 { font-family: var(--font-display); font-size: 13pt; font-weight: 500; line-height: 1.2; border-bottom: 1px solid #221D2E; padding-bottom: 2pt; margin: 10pt 0 5pt; break-after: avoid; page-break-after: avoid; }
@@ -118,7 +119,7 @@ export function PrintCV() {
         @media print {
           html, body { background: #fff !important; }
           .cv-doc { color: #000; }
-          .cv-headline { color: #222; }
+          .cv-headline, .cv-legal-name { color: #222; }
         }
       `}</style>
 
@@ -164,6 +165,7 @@ export function PrintCV() {
       <div className="cv-doc mx-auto max-w-[210mm] border border-blush/40 bg-white p-10 shadow-sm print:max-w-none print:border-0 print:p-0 print:shadow-none">
         <header>
           <h1 className="cv-name">{cvProfile.displayName}</h1>
+          {cvProfile.legalName && <p className="cv-legal-name">{cvProfile.legalName}</p>}
           <p className="cv-headline">{cvProfile.headline}</p>
           <p className="cv-contact">
             <span>{profile.location}</span>

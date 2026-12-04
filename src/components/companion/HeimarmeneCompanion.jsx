@@ -204,7 +204,7 @@ function QuestionsTab({ closePanel, reverie }) {
             <div key={q.id} ref={index === exchanges.length - 1 ? latestRef : undefined} className="scroll-mt-4 space-y-2">
               <p className="ml-8 rounded-xl rounded-br-sm bg-ink p-3 text-sm text-paper">{q.question}</p>
               <div className="mr-4 rounded-xl rounded-bl-sm border border-blush bg-paper p-3 text-sm text-ink">
-                <p className="whitespace-pre-wrap">{a.text}</p>
+                <p className="whitespace-pre-wrap break-words">{a.text}</p>
                 <AnswerLinks links={a.links} onNavigate={closePanel} />
               </div>
             </div>

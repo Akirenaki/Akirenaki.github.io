@@ -44,6 +44,7 @@ const SITE_JSON_LD = {
         "https://github.com/Akirenaki",
         "https://www.linkedin.com/in/renee-astraea/",
         "https://www.kaggle.com/reneeastraea",
+        "https://www.freecodecamp.org/renee-astraea",
         "https://www.instagram.com/heavychainthatdoesfreezemybone/",
         "https://www.instagram.com/rene_petrichor/",
         "https://www.hoyolab.com/accountCenter/postList?id=346278097",

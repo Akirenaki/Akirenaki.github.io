@@ -28,7 +28,7 @@ export const GROUPS = [
   { id: "heimarmene", label: "About Heimarmene" },
 ];
 
-const firstName = profile.preferredNameHome.split(" ")[0];
+const firstName = profile.namePreferred.split(" ")[0];
 
 // The first `count` sentences of a paragraph, so a long summary stays readable.
 function lead(text, count) {
@@ -209,6 +209,18 @@ export const COMPANION_QUESTIONS = [
       text: "Heimarmene is the predetermined, inescapable destiny of Teyvat imposed by the Heavenly Principles. Renee granted me this name because I can only answer prewritten answers",
       links: [
         { label: "Genshin Page on Heimarmene", href: "https://genshin-impact.fandom.com/wiki/Fate" },
+      ],
+    }),
+  },
+  {
+    id: "heimarmene-source",
+    group: "heimarmene",
+    question: "Where is the source code?",
+    related: ["contact-elsewhere", "heimarmene-what", "about-tools"],
+    answer: () => ({
+      text: "The source code for this portfolio is available on GitHub at https://github.com/Akirenaki/Akirenaki.github.io.",
+      links: [
+        { label: "Source Code on GitHub", href: "https://github.com/Akirenaki/Akirenaki.github.io" },
       ],
     }),
   },

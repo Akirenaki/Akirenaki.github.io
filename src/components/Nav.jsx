@@ -23,7 +23,7 @@ export function Nav() {
             matches the mobile menu button, so the header height doesn't change. */}
         <NavLink
           to="/"
-          aria-label={`${profile.preferredNameHome} - home`}
+          aria-label={`${profile.namePreferred} - home`}
           className="shrink-0 rounded-full"
           onClick={() => setOpen(false)}
         >

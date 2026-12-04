@@ -15,7 +15,7 @@ const FORMSPREE_ENDPOINT = `https://formspree.io/f/${FORMSPREE_FORM_ID}`;
 export function meta() {
   return buildMeta({
     title: "Contact",
-    description: "Get in touch with Renee Astraea! Email, LinkedIn, GitHub, Kaggle, Instagram, WhatsApp, and HoYoLAB.",
+    description: "Get in touch with Renee Astraea! Email, LinkedIn, GitHub, Kaggle, freeCodeCamp, Instagram, WhatsApp, and HoYoLAB.",
     path: "/contact",
   });
 }
@@ -87,7 +87,7 @@ export function Contact() {
               <p className="mt-1 text-sm leading-relaxed text-ink-soft">
                 For collaborations, opportunities, or project questions.
               </p>
-              <SocialLinks only={["email", "linkedin", "github", "kaggle"]} className="mt-3" />
+              <SocialLinks only={["email", "linkedin", "github", "kaggle", "freecodecamp"]} className="mt-3" />
             </div>
 
             <div>

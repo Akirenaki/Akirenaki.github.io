@@ -50,7 +50,8 @@ export function formatCvDate(text = "") {
 }
 
 export const cvProfile = {
-  displayName: profile.preferredNameHome,
+  displayName: profile.namePreferred,
+  legalName: profile.nameLegal,
   headline: "Astrophysics · Scientific Software · Data Analysis",
   summary:
     "Secondary-school student interested in astrophysics, computational methods, and astronomical data analysis. Builds scientific software and interactive tools, with experience in collaborative research, physics modelling, student instruction, and technical project leadership.",

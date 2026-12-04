@@ -3,18 +3,7 @@
 // for the text that appears across Home, About, and Contact.
 
 export const profile = {
-  // Four name categories across Home and CV:
-  legalNameHome: "Legal Name: Raden Bagus Narendra Tsaqiif Aryasuta Maldini",
-  preferredNameHome: "Renee Astraea",
-  legalNameCV: "Raden Bagus Narendra Tsaqiif Aryasuta Maldini",
-  preferredNameCV: "Preferred Name: Renee Astraea",
-
-  // Aliases for convenience/backwards compatibility:
-  nameLegalHome: "Legal Name: Raden Bagus Narendra Tsaqiif Aryasuta Maldini",
-  namePreferredHome: "Renee Astraea",
-  nameLegalCV: "Raden Bagus Narendra Tsaqiif Aryasuta Maldini",
-  namePreferredCV: "Preferred Name: Renee Astraea",
-  nameLegal: "Legal Name: Raden Bagus Narendra Tsaqiif Aryasuta Maldini",
+  nameLegal: "Raden Bagus Narendra Tsaqiif Aryasuta Maldini",
   namePreferred: "Renee Astraea",
 
   // Shown on Home, About and the printable CV. One value, so the three
@@ -38,7 +27,7 @@ export const profile = {
   // Core technical domains - shown as a brief strip on Home, linking through
   // to About/Work. Kept honest to what's actually been built, not aspirational.
   coreDomains: [
-    "Astronomical Data Pipelines",
+    "Data Science and Analysis",
     "Full-Stack Web Systems (FastAPI, Next.js)",
     "Astrophysics",
     "Human Rights Advocacy",
@@ -109,5 +98,9 @@ export const profile = {
     kaggle: { 
       label: "reneeastraea", 
       url: "https://www.kaggle.com/reneeastraea" },
+    freecodecamp: {
+      label: "renee-astraea",
+      url: "https://www.freecodecamp.org/renee-astraea",
+    },
   },
 };

@@ -69,9 +69,9 @@ export function Home() {
             animate="visible"
             variants={textVariants}
           >
-            <p className="font-body text-sm tracking-wide text-ink-soft">{profile.legalNameHome}</p>
+            <p className="font-body text-sm tracking-wide text-ink-soft">{profile.nameLegal}</p>
             <h1 className="mt-1 font-display text-5xl font-medium leading-[1.05] text-ink md:text-6xl">
-              {profile.preferredNameHome}
+              {profile.namePreferred}
             </h1>
             {profile.pronouns && (
               <p className="mt-1.5 font-body text-sm tracking-wide text-ink-soft">
@@ -111,7 +111,7 @@ export function Home() {
           >
             <PlaceholderImage
               src="/assets/portrait.jpg"
-              alt={profile.preferredNameHome}
+              alt={profile.namePreferred}
               aspect="4/5"
               priority
               label="Portrait — 800×1000"
