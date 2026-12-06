@@ -3,18 +3,23 @@
 // Node (react-router.config.js for the prerender list, scripts/build-sitemap.mjs
 // for the sitemap), so imports from this folder need the explicit ".js" ending.
 //
-// ALL SITE TEXT IS ENGLISH: titles, summaries, labels, notes. That holds even for
-// a piece whose full text is in another language; `language` states the language
-// of the full text and nothing else here is translated or quoted from it. The
+// ALL SITE TEXT IS ENGLISH: summaries, labels, notes. That holds even for a piece
+// whose full text is in another language; `language` states the language of the
+// full text and nothing else here is translated or quoted from it. The one
+// exception is a title the author has chosen to keep in the piece's own language
+// (the Indonesian "Tanggapan Terhadap ..." and "Cerita Tanpa Judul"). The
 // documents themselves are never edited by this site.
 //
 // Fields
 //   slug         URL segment (/writing/<slug>); unique
-//   title        English title
+//   title        English title, unless the author keeps the piece's own-language title
 //   section      "academic" | "creative"; each entry belongs to exactly one.
+//                Genre and Theme tags are creative-only; Subject, Topic and
+//                Character tags are academic-only (see writing-taxonomy.js).
 //                A section with no entries is not rendered.
-//   status       "finished" | "ongoing", or null when not yet recorded (the
-//                label is simply left out until it is set)
+//   status       "finished" | "ongoing", or null when not yet recorded. Only
+//                "ongoing" is labelled (an "Ongoing" label on cards and on the
+//                entry page); a finished or unrecorded piece shows no status.
 //   featured     true = also listed under "Featured writing" on Home
 //   priority     optional; with `featured`, takes the large first slot on Home,
 //                exactly as for projects
@@ -22,7 +27,7 @@
 //   firstWritten first-written date as YYYY-MM or YYYY-MM-DD. Use the month
 //                precision when the exact day is not known. Use the Google
 //                Docs creation date when available, otherwise the first-added
-//                commit; the consciousness essay's February 2026 date is known.
+//                commit. The index can be ordered by this date ("First created").
 //   wordCount    integer for the body of the piece: headings included; the
 //                title, tab names, the reference list and URLs in it excluded.
 //                Counted from the supplied document as whitespace-separated
@@ -34,14 +39,18 @@
 //                there: { subject, topic, characterFictional, characterReal }.
 //                Shown on the entry page, deliberately not on the index.
 //   pdf          { path, lastEdited }. The downloadable copy. path is a site path
-//                under /essays/. For an essay with a Markdown file, scripts/build-pdfs.mjs
+//                under /academic-writing/ or /creative-writing/, according to the
+//                entry's section. For an essay with a Markdown file, scripts/build-pdfs.mjs
 //                generates that PDF at build time (nothing to commit); an entry with no
-//                Markdown file needs its PDF committed under public/essays/. lastEdited
+//                Markdown file needs its PDF committed under the matching public folder. lastEdited
 //                is ISO 8601 with the +07:00 (WIB) offset and tracks edits to the essay
-//                text, not metadata such as its highlight.
+//                text, not metadata such as its highlight. In practice this is the
+//                date the file was last committed to the repository, not the moment
+//                the content itself was last changed; the site says so in a tooltip.
 //
-// The full text is not a field here: it is src/essays/<slug>.md, a Markdown
-// export of the Google Doc, rendered on the entry page (see lib/essay-text.js).
+// The full text is not a field here: it is src/writing/<section folder>/<slug>.md
+// (src/writing/academic-writing/ or src/writing/creative-writing/, by `section`; see
+// lib/writing-source.js), a Markdown export of the Google Doc, rendered on the entry page (see lib/essay-text.js).
 // wordCount is checked against that file by scripts/check-essays.mjs.
 //   otherVersions  [{ label, language, url, embedUrl?, note }]. Versions not shown
 //                above (translations, alternative drafts). A version without a
@@ -57,9 +66,10 @@
 //   rights       one-line notice; keep in step with the site footer unless a
 //                licence is chosen for that piece.
 //
-// The writing index defaults to ongoing first, then newest `pdf.lastEdited`;
-// its title option alphabetizes within those status groups. Previous/next links
-// on an entry page follow this array's order within each section.
+// The writing index orders by newest `pdf.lastEdited` by default ("Content last
+// edited"), or by newest `firstWritten` ("First created"), or alphabetically by
+// title. Previous/next links on an entry page follow this array's order within
+// each section.
 
 import { FACETS, GROUP_KEYS, TAGS_BY_ID } from "./writing-taxonomy.js";
 
@@ -88,7 +98,7 @@ export const writing = [
     status: "finished",
     featured: true,
     priority: false,
-    firstWritten: "2026-10-21",
+    firstWritten: "2026-10-10",
     wordCount: 514,
     language: "English",
     summary:
@@ -99,7 +109,7 @@ export const writing = [
       characterFictional: ["il-dottore", "zarathustra"], 
       characterReal: ["nietzsche"],
     },
-    pdf: { path: "/essays/self-surpassing-il-dottore.pdf", lastEdited: "2026-10-20T00:18:44+07:00" },
+    pdf: { path: "/academic-writing/self-surpassing-il-dottore.pdf", lastEdited: "2026-10-20T00:18:44+07:00" },
     otherVersions: [],
     googleDocUrl: "https://docs.google.com/document/d/1qHWl1sN_JsuE7DShMLS1vEAlYCR2y7oR056npxRXBRY/edit?usp=sharing",
     sources: [
@@ -117,7 +127,7 @@ export const writing = [
     status: "finished",
     featured: true,
     priority: false,
-    firstWritten: "2026-10-21",
+    firstWritten: "2026-07-17",
     wordCount: 586,
     language: "English",
     summary:
@@ -128,7 +138,7 @@ export const writing = [
       characterFictional: [],
       characterReal: [],
     },
-    pdf: { path: "/essays/gender-analysis-middle-way.pdf", lastEdited: "2026-07-26T18:51:12+07:00" },
+    pdf: { path: "/academic-writing/gender-analysis-middle-way.pdf", lastEdited: "2026-07-26T18:51:12+07:00" },
     otherVersions: [],
     googleDocUrl: "https://docs.google.com/document/d/1vZzpQCYP4Pf7bGEqacgNBI1Z3k7A5ZqZMwfuJf_-_nI/edit?usp=sharing",
     // The supplied document has no reference list, so there is nothing to show yet.
@@ -142,7 +152,7 @@ export const writing = [
     status: "finished",
     featured: false,
     priority: false,
-    firstWritten: "2026-10-21",
+    firstWritten: "2026-08-06",
     wordCount: 2363,
     language: "English",
     summary:
@@ -161,7 +171,7 @@ export const writing = [
       characterFictional: [],
       characterReal: ["ibn-kathir", "pliny-the-elder"],
     },
-    pdf: { path: "/essays/quran-barrier-between-two-seas.pdf", lastEdited: "2026-10-20T00:22:36+07:00" },
+    pdf: { path: "/academic-writing/quran-barrier-between-two-seas.pdf", lastEdited: "2026-10-20T00:22:36+07:00" },
     otherVersions: [],
     googleDocUrl: "https://docs.google.com/document/d/1ogOESmXupjeYzunMsS6iAylaFLQGwHfcPnSUIqPyV3s/edit?usp=sharing",
     sources: [
@@ -180,7 +190,7 @@ export const writing = [
     featured: false,
     priority: false,
     highlight: "Scholar's Laureate — 50% partial scholarship for an essay in the Philosophy category of the Immerse Education Essay Competition",
-    firstWritten: "2026-02",
+    firstWritten: "2025-11-26",
     wordCount: 539,
     language: "English",
     summary:
@@ -201,7 +211,7 @@ export const writing = [
       characterFictional: [],
       characterReal: ["putnam", "chalmers", "dennett", "searle", "kim", "tononi", "koch", "bentham"],
     },
-    pdf: { path: "/essays/artificial-consciousness-nature-of-mind.pdf", lastEdited: "2026-10-20T00:37:26+07:00" },
+    pdf: { path: "/academic-writing/artificial-consciousness-nature-of-mind.pdf", lastEdited: "2026-10-20T00:37:26+07:00" },
     otherVersions: [],
     googleDocUrl: "https://docs.google.com/document/d/1DHRelYJpTI59vQfC_IhLoOCGT2rbiB3navop-PFjpIw/edit?usp=sharing",
     sources: [
@@ -215,12 +225,12 @@ export const writing = [
   },
   {
     slug: "response-seven-heavens-universe-of-angels",
-    title: "A Response to ‘The Secret of the Seven Heavens and the Universe of Angels’",
+    title: "Tanggapan Terhadap “Rahasia 7 Lapis Langit & Semesta Malaikat”",
     section: "academic",
     status: "finished",
     featured: true,
     priority: false,
-    firstWritten: "2026-10-21",
+    firstWritten: "2026-04-18",
     wordCount: 1067, // Indonesian text, after the redactions became "Anda"; excludes the title, the source line and the closing reading list
     language: "Indonesian",
     summary:
@@ -231,7 +241,7 @@ export const writing = [
       characterFictional: [],
       characterReal: ["karl-marx"],
     },
-    pdf: { path: "/essays/response-seven-heavens-universe-of-angels.pdf", lastEdited: "2026-10-20T00:27:34+07:00" },
+    pdf: { path: "/academic-writing/response-seven-heavens-universe-of-angels.pdf", lastEdited: "2026-10-20T00:27:34+07:00" },
     otherVersions: [],
     googleDocUrl: 'https://docs.google.com/document/d/13gl4IWrYuKGjJxRLMHAtM5eb5-O1INSBP-TUfWEV7yY/edit?usp=sharing',
     sources: [],
@@ -255,7 +265,7 @@ export const writing = [
       characterFictional: [],
       characterReal: [],
     },
-    pdf: { path: "/essays/politik-kambing-hitam-krisis-akuntabilitas.pdf", lastEdited: "2026-11-19T21:20:55+07:00" },
+    pdf: { path: "/academic-writing/politik-kambing-hitam-krisis-akuntabilitas.pdf", lastEdited: "2026-11-19T21:20:55+07:00" },
     otherVersions: [],
     googleDocUrl: "https://docs.google.com/document/d/1NXOH2HXHl6ukCqRDYlSAeStmexEfzcCspH4FoU067Qg/edit?usp=sharing",
     sources: [
@@ -265,6 +275,35 @@ export const writing = [
       "Human Rights Watch, ‘Indonesia: Surge in abuse against LGBT students’ (2026)",
       "Komnas Perempuan, ‘Mendesak penghentian persekusi dan penegakan hukum atas kekerasan terhadap transpuan’ (2026)",
     ],
+    rights: "All rights reserved",
+  },
+  {
+    slug: "cerita-tanpa-judul",
+    title: "Cerita Tanpa Judul",
+    section: "creative",
+    status: "ongoing",
+    featured: false,
+    priority: false,
+    firstWritten: "2025-12-12",
+    wordCount: 1210, // Indonesian text; excludes the title
+    language: "Indonesian",
+    summary:
+      "In the land of Ekleipsis, a church burns heretics in the name of its god, and Neikos, a student of Natural Philosophy, sees nothing worth questioning in it at first. A page that slips out of Professor Skemma's lecture notes suggests that the sky does not behave as doctrine says, and that the god's light may be something other than divine; this causes a torrent of doubt to stir within Neikos' mind. Neikos, Skemma and two fellow students decide how far to push that knowledge, and what each of them is willing to risk. The story is told in retrospect, and asks what freedom is worth when truth, restraint and silence each fail to protect anyone.",
+    tags: {
+      genre: ["philosophical-science-fantasy", "social-science-fiction", "dystopian-science-fiction", "dark-fantasy"],
+      theme: [
+        "theme-ambiguity-of-freedom",
+        "theme-cost-of-inaction",
+        "theme-institutional-power-and-violence",
+        "theme-faith-versus-reason",
+        "theme-guilt-and-responsibility",
+      ],
+    },
+    // pdf.lastEdited stands in for the commit date: set it to the real one when this is committed.
+    pdf: { path: "/creative-writing/cerita-tanpa-judul.pdf", lastEdited: "2026-12-06T12:00:00+07:00" },
+    otherVersions: [],
+    googleDocUrl: "https://docs.google.com/document/d/1IvrucgJN8r4nBDFZwTPUBVOnKeleRKmvkzirZ9Gv3OI/edit?usp=sharing",
+    sources: [],
     rights: "All rights reserved",
   },
 ];
@@ -321,9 +360,11 @@ export function formatFirstWritten(date) {
   return `${day}${MONTHS[Number(m[2]) - 1]} ${m[1]}`;
 }
 
-// The small facts line used on cards and on the entry page.
+// The small facts line used on cards and on the entry page. Status appears only
+// while a piece is ongoing; a finished piece (or one with no recorded status) shows none.
 export function entryMeta(entry) {
   return [
+    entry.status === "ongoing" ? STATUSES.ongoing : null,
     `First written: ${formatFirstWritten(entry.firstWritten)}`,
     `Full text: ${entry.language}`,
     formatWordCount(entry.wordCount),
@@ -349,7 +390,8 @@ export function entryMeta(entry) {
     }
     if (!Number.isInteger(w.wordCount) || w.wordCount <= 0) throw new Error(`${where}: wordCount must be a positive integer`);
     if (!w.summary?.trim()) throw new Error(`${where}: summary is required`);
-    if (!/^\/essays\/[^/]+\.pdf$/.test(w.pdf?.path ?? "")) throw new Error(`${where}: pdf.path must look like /essays/<name>.pdf`);
+    const expectedPdfPath = `/${w.section}-writing/${w.slug}.pdf`;
+    if (w.pdf?.path !== expectedPdfPath) throw new Error(`${where}: pdf.path must be ${expectedPdfPath}`);
     if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+07:00$/.test(w.pdf?.lastEdited ?? "")) {
       throw new Error(`${where}: pdf.lastEdited must be ISO 8601 with the +07:00 offset`);
     }

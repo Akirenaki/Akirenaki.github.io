@@ -1,4 +1,4 @@
-// Turns src/essays/<slug>.md into HTML for the entry page, at build time.
+// Turns src/writing/<section folder>/<slug>.md (academic-writing or creative-writing) into HTML for the entry page, at build time.
 //
 // Each essay is a Markdown file exported from its Google Doc (File > Download >
 // Markdown) and saved under the entry's slug. The site never edits the words;
@@ -13,7 +13,7 @@
 // entry page). Node scripts must not import it; they use essay-wordcount.js.
 import { Marked } from "marked";
 
-const sources = import.meta.glob("../essays/*.md", { query: "?raw", import: "default", eager: true });
+const sources = import.meta.glob(["../writing/academic-writing/*.md", "../writing/creative-writing/*.md"], { query: "?raw", import: "default", eager: true });
 
 const bySlug = new Map(
   Object.entries(sources).map(([path, raw]) => [path.match(/([^/]+)\.md$/)[1], raw]),
@@ -54,7 +54,7 @@ function tidyMarkdown(raw) {
 
 const cache = new Map();
 
-// HTML for an entry's text, or null when no src/essays/<slug>.md exists.
+// HTML for an entry's text, or null when no Markdown file exists for that slug.
 export function markdownHtml(raw, { tidy = true } = {}) {
   return wrapArabic(marked.parse(tidy ? tidyMarkdown(raw) : raw));
 }

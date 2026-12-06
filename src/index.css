@@ -65,7 +65,7 @@
 }
 
 /* ---------------------------------------------------------------
-   Essay text (rendered from src/essays/*.md - see lib/essay-text.js).
+   Essay text (rendered from src/writing/academic-writing/*.md and src/writing/creative-writing/*.md - see lib/essay-text.js).
    Tailwind's typography plugin isn't installed, so the few elements
    an essay can contain are styled here.
    --------------------------------------------------------------- */
@@ -76,6 +76,10 @@
   }
   .info-tooltip-trigger {
     display: inline-block;
+  }
+  .info-tooltip-interactive,
+  .info-tooltip-trigger-interactive {
+    display: inline-flex;
   }
   .info-tooltip-content {
     position: fixed;
@@ -101,6 +105,13 @@
   .info-tooltip:focus-within .info-tooltip-content {
     opacity: 1;
     transform: translateY(0);
+  }
+
+  /* The tooltip text is hidden, not removed: keep it out of printed pages and the generated PDFs. */
+  @media print {
+    .info-tooltip-content {
+      display: none;
+    }
   }
 
   .essay-prose {

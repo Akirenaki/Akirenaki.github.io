@@ -1,13 +1,14 @@
 // Generates the downloadable PDF of every essay that has a Markdown file in
-// src/essays/, by printing its prerendered page with headless Chromium. The
+// its section's source folder (src/writing/academic-writing/ or src/writing/creative-writing/), by printing its prerendered page with headless Chromium. The
 // PDF is therefore made from the same text as the page, so the two cannot
 // disagree.
 //
 // Runs after `react-router build` (see "build" in package.json) and writes to
-// build/client/<pdf.path>, e.g. build/client/essays/<slug>.pdf. That is the
+// build/client/<pdf.path>, e.g. build/client/academic-writing/<slug>.pdf. That is the
 // deploy folder, not public/, so a generated PDF replaces any file of the same
-// name committed under public/essays/ in the published site without touching
-// the repo. An entry with no Markdown file is skipped and keeps its committed PDF.
+// name committed under the matching public/ folder in the published site
+// without touching the repo. An entry with no Markdown file is skipped and
+// keeps its committed PDF.
 //
 // What gets printed is the entry page itself with its @media print styles
 // (src/index.css and the print: classes in pages/WritingEntry.jsx): title,
@@ -31,9 +32,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { writing } from "../src/data/writing.js";
 import { pageUrl } from "../src/lib/seo.js";
+import { sourceFile } from "../src/lib/writing-source.js";
 
 const ROOT = fileURLToPath(new URL("../build/client/", import.meta.url));
-const ESSAYS = fileURLToPath(new URL("../src/essays/", import.meta.url));
+const REPO = fileURLToPath(new URL("../", import.meta.url));
 const strict = Boolean(process.env.CI);
 
 if (process.env.SKIP_PDFS) {
@@ -46,15 +48,15 @@ function giveUp(message) {
     console.error(`pdfs: ERROR - ${message}`);
     process.exit(1);
   }
-  console.warn(`pdfs: WARNING - ${message}\npdfs: skipped; the site will use the PDFs committed under public/essays/ (if any).`);
+  console.warn(`pdfs: WARNING - ${message}\npdfs: skipped; the site will use any PDFs committed under public/ (if present).`);
   process.exit(0);
 }
 
 if (!existsSync(path.join(ROOT, "index.html"))) giveUp("build/client/ not found; run `react-router build` first");
 
-const targets = writing.filter((w) => existsSync(path.join(ESSAYS, `${w.slug}.md`)));
+const targets = writing.filter((w) => existsSync(path.join(REPO, sourceFile(w))));
 const skipped = writing.filter((w) => !targets.includes(w));
-if (targets.length === 0) giveUp("no essays have a Markdown file in src/essays/");
+if (targets.length === 0) giveUp("no writing entries have a Markdown file in src/writing/academic-writing/ or src/writing/creative-writing/");
 
 // ---- a minimal static server for build/client ------------------------------
 
@@ -162,7 +164,7 @@ try {
   server.close();
 }
 
-for (const w of skipped) console.log(`pdfs: "${w.slug}" has no src/essays/${w.slug}.md; keeping its committed PDF`);
+for (const w of skipped) console.log(`pdfs: "${w.slug}" has no ${sourceFile(w)}; keeping its committed PDF`);
 if (failed > 0) {
   console.error(`pdfs: ${failed} of ${targets.length} PDFs failed`);
   if (strict) process.exit(1);

@@ -9,6 +9,7 @@ import {
 } from "../data/writing";
 import { FACETS, TAGS_BY_ID } from "../data/writing-taxonomy";
 import { TagLabel } from "../components/TagLabel";
+import { InfoTooltip } from "../components/InfoTooltip";
 import { essayHtml } from "../lib/essay-text";
 import { articleJsonLd, breadcrumbJsonLd, pageUrl, SITE_URL, buildMeta } from "../lib/seo";
 
@@ -124,18 +125,33 @@ export function WritingEntry() {
         )}
 
         <div className="mt-6 flex flex-wrap gap-4 text-sm print:hidden">
+          {entry.googleDocUrl && (
+            <InfoTooltip
+              content="The online document may be more up to date, and so more relevant, than the text on this page and the PDF."
+              interactiveTrigger
+            >
+              <a
+                href={entry.googleDocUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center rounded-full bg-accent-deep px-5 py-2 font-medium text-paper transition hover:brightness-90"
+              >
+                Open Google Docs
+              </a>
+            </InfoTooltip>
+          )}
           <a
             href={pdfHref}
             target="_blank"
             rel="noreferrer"
-            className="rounded-full bg-accent-deep px-5 py-2 font-medium text-paper transition hover:brightness-90"
+            className="inline-flex items-center rounded-full bg-accent-deep px-5 py-2 font-medium text-paper transition hover:brightness-90"
           >
             Open PDF
           </a>
           <a
             href={pdfHref}
             download
-            className="rounded-full border border-ink/20 px-5 py-2 font-medium text-ink transition-colors hover:border-accent-deep hover:text-accent-deep"
+            className="inline-flex items-center rounded-full border border-ink/20 px-5 py-2 font-medium text-ink transition-colors hover:border-accent-deep hover:text-accent-deep"
           >
             Download PDF
           </a>
@@ -143,7 +159,7 @@ export function WritingEntry() {
 
         <p className="mt-5 text-[13px] text-ink-soft print:mt-3 print:text-[10pt]!">
           <span className="hidden print:inline">Renee Astraea · </span>
-          Content last edited: <time dateTime={entry.pdf.lastEdited}>{formatLastEdited(entry.pdf.lastEdited)}</time>
+          <InfoTooltip content="This is the date the file was last committed to the site’s repository, not necessarily the date the content itself was last changed.">Content last edited</InfoTooltip>: <time dateTime={entry.pdf.lastEdited}>{formatLastEdited(entry.pdf.lastEdited)}</time>
         </p>
 
         {textHtml && (
@@ -154,25 +170,6 @@ export function WritingEntry() {
           >
             {/* Trusted: rendered at build time from our own Markdown files (src/lib/essay-text.js). */}
             <div className="essay-prose" dangerouslySetInnerHTML={{ __html: textHtml }} />
-          </section>
-        )}
-
-        {entry.googleDocUrl && (
-          <section aria-labelledby="online-document" className="mt-14 print:hidden">
-            <h2 id="online-document" className="font-display text-[22px] font-medium text-ink">
-              Online document
-            </h2>
-            <p className="mt-3 leading-relaxed text-ink-soft">
-              The online document below may be more up to date, and so more relevant, than the text on this page and the PDF.
-            </p>
-            <a
-              href={entry.googleDocUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-4 inline-block rounded-full border border-ink/20 px-5 py-2 text-sm font-medium text-ink transition-colors hover:border-accent-deep hover:text-accent-deep"
-            >
-              Open in Google Docs →
-            </a>
           </section>
         )}
 

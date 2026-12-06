@@ -2,7 +2,7 @@ import { markdownHtml } from "./essay-text";
 import { parseNoteFrontmatter } from "./note-frontmatter.js";
 
 export const NOTE_COLLAPSE_WORDS = 120;
-const files = import.meta.glob("../notes/*.md", { query: "?raw", import: "default", eager: true });
+const files = import.meta.glob("../writing/personal-notes/*.md", { query: "?raw", import: "default", eager: true });
 const formatDate = (value) => {
   const [year, month, day] = value.split("-").map(Number);
   return `${day} ${new Intl.DateTimeFormat("en-GB", { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(year, month - 1, day)))} ${year}`;

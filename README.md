@@ -7,8 +7,8 @@ technical case studies, essays, credentials, contact links, and a
 print-friendly CV.
 
 The application is a statically generated React site. There is no runtime
-server or database: content is stored in source files under `src/data/`,
-Markdown essays live in `src/essays/`, and the build produces deployable HTML
+server or database: structured data is stored in source files under `src/data/`,
+Markdown writing lives in `src/writing/`, and the build produces deployable HTML
 files and assets under `build/client/`.
 
 ## Table of contents
@@ -143,13 +143,23 @@ Writing is an essay catalogue organized into **Academic writing** and
 
 1. Entries are defined in
    [`src/data/writing.js`](src/data/writing.js), with full text in
-   `src/essays/<slug>.md`.
+   `src/writing/academic-writing/<slug>.md` or `src/writing/creative-writing/<slug>.md`, by
+   the entry's section.
 2. Each entry has its own prerendered page at `/writing/<slug>`.
-3. The list can be filtered by subject, topic, and thinker/character tags.
-   Tags within one facet use OR logic, while facets use AND logic.
+3. The list can be filtered by subject, topic, and thinker/character tags
+   (academic writing) and by genre and theme (creative writing). Tags within
+   one facet use OR logic, while facets use AND logic. Genre is hierarchical:
+   a main genre (Fantasy, Science fiction, ...) contains subgenres, choosing a
+   main genre matches all of its subgenres, and a lone top level such as
+   "Speculative fiction" is left out of the filter while it is the only one in
+   use. Tags may carry a `parent` in `writing-taxonomy.js`.
+   The index can be ordered by content last edited, first created (the
+   `firstWritten` date) or title. Content last edited is the date the file was
+   last committed, and a tooltip says so.
 4. Filter state is kept in the URL, so a filtered view can be shared.
 5. An entry page shows its summary, metadata (including when the essay was first
-   written), taxonomy links, full text, content last-edited time, and
+   written, and an "Ongoing" label while the piece is unfinished; finished
+   pieces show no status), taxonomy links, full text, content last-edited time, and
    Open/Download PDF controls. Metadata-only changes do not update that time.
 6. Optional Google Docs links expose an “Online document” section when a
    potentially newer version exists.
@@ -318,7 +328,8 @@ Routine content changes should normally touch only `src/data/`:
 | `src/data/cv.js` | Curated, CV-only content for `/print` (selection, order, condensed wording) |
 | `src/data/awards.js` | Awards, certifications, scores, and technical-stack lists |
 | `src/data/error-screen.js` | Wording of the corrupted 404 / error screen, including the editable flavour lines |
-| `src/essays/` | Markdown source for essays with generated text/PDF output |
+| `src/writing/academic-writing/`, `src/writing/creative-writing/` | Markdown source for each writing entry (folder follows its section), with generated text/PDF output |
+| `src/writing/personal-notes/` | One Markdown file per personal note |
 
 For a new project, add a unique slug and its data object. For a new essay,
 add the Markdown file, metadata object, taxonomy IDs, and a PDF path. The
@@ -353,7 +364,7 @@ build-time validation used by the application.
    committed fallback PDFs, and recorded word counts.
 5. **Essay PDF generation:** `scripts/build-pdfs.mjs` starts a temporary local
    server over `build/client/`, opens each essay with JavaScript disabled, and
-   prints the resulting page to `build/client/essays/<slug>.pdf`.
+   prints the resulting page to `build/client/<academic-writing|creative-writing>/<slug>.pdf`.
 6. **Deployment:** `.github/workflows/deploy.yml` runs on pushes to `main` or
    manual dispatch, installs dependencies and Chromium, runs the build, uploads
    `build/client/` as a Pages artifact, and deploys it to
@@ -373,7 +384,10 @@ src/
   components/       Shared layout, navigation, cards, media, and CV controls
     companion/      Heimarmene: mascot, floating panel, settings hook, footer button
   data/             Single-source content modules
-  essays/           Markdown essay sources
+  writing/          Markdown writing source, grouped by section
+    academic-writing/ Academic writing
+    creative-writing/ Creative writing
+    personal-notes/   One Markdown file per personal note
   lib/              SEO, essay rendering, filtering, shared helpers, and
                     Heimarmene's geometry, position and settings modules
   pages/            Route-level page components

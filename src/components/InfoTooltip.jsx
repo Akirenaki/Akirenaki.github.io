@@ -1,6 +1,6 @@
-import { useId, useRef, useState } from "react";
+import { cloneElement, useId, useRef, useState } from "react";
 
-export function InfoTooltip({ children, content }) {
+export function InfoTooltip({ children, content, interactiveTrigger = false }) {
   const tooltipId = `tooltip-${useId().replaceAll(":", "")}`;
   const triggerRef = useRef(null);
   const tooltipRef = useRef(null);
@@ -24,10 +24,10 @@ export function InfoTooltip({ children, content }) {
   }
 
   return (
-    <span className="info-tooltip" onMouseEnter={positionTooltip} onFocusCapture={positionTooltip}>
-      <span ref={triggerRef} className="info-tooltip-trigger" tabIndex="0" aria-describedby={tooltipId}>
-        {children}
-      </span>
+    <span className={interactiveTrigger ? "info-tooltip info-tooltip-interactive" : "info-tooltip"} onMouseEnter={positionTooltip} onFocusCapture={positionTooltip}>
+      {interactiveTrigger
+        ? <span ref={triggerRef} className="info-tooltip-trigger info-tooltip-trigger-interactive">{cloneElement(children, { "aria-describedby": tooltipId })}</span>
+        : <span ref={triggerRef} className="info-tooltip-trigger" tabIndex="0" aria-describedby={tooltipId}>{children}</span>}
       <span
         ref={tooltipRef}
         id={tooltipId}

@@ -1,8 +1,9 @@
 // Build-time checks on the essays. Warns (never fails), so a slip can't block a
 // deploy, but nothing else in the build would notice these:
-//   - an entry in src/data/writing.js has no src/essays/<slug>.md (the page would
+//   - an entry in src/data/writing.js has no Markdown file in its section's folder
+//     (src/writing/academic-writing/<slug>.md or src/writing/creative-writing/<slug>.md; the page would
 //     show no text, and no PDF can be generated for it);
-//   - an entry with no Markdown file also has no committed PDF in public/essays/
+//   - an entry with no Markdown file also has no committed PDF at its public PDF path
 //     (the Download button would 404). Entries that do have Markdown get their
 //     PDF from scripts/build-pdfs.mjs after the build, so none is needed;
 //   - an essay's wordCount in writing.js no longer matches its Markdown.
@@ -11,6 +12,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { writing } from "../src/data/writing.js";
 import { countEssayWords } from "../src/lib/essay-wordcount.js";
+import { sourceFile } from "../src/lib/writing-source.js";
 
 const here = (rel) => fileURLToPath(new URL(rel, import.meta.url));
 let warnings = 0;
@@ -20,9 +22,9 @@ const warn = (msg) => {
 };
 
 for (const w of writing) {
-  const mdPath = here(`../src/essays/${w.slug}.md`);
+  const mdPath = here(`../${sourceFile(w)}`);
   if (!existsSync(mdPath)) {
-    warn(`src/essays/${w.slug}.md is missing (no text will show on /writing/${w.slug}, and no PDF can be generated)`);
+    warn(`${sourceFile(w)} is missing (no text will show on /writing/${w.slug}, and no PDF can be generated)`);
     if (!existsSync(here(`../public${w.pdf.path}`))) warn(`public${w.pdf.path} is missing too (PDF for "${w.slug}")`);
     continue;
   }

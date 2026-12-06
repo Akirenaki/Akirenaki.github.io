@@ -911,7 +911,7 @@ export function HeimarmeneCompanion() {
         {introVisible && !open ? (
           <div className={`absolute top-1/2 z-10 -translate-y-1/2 ${introSide === "left" ? "right-full mr-3" : "left-full ml-3"}`}>
             <button type="button" onClick={onClick} className="whitespace-nowrap rounded-full border border-blush bg-surface px-3 py-2 text-xs font-medium text-ink shadow-lg">
-              Ask about this portfolio
+              Click me to ask questions about this site!
             </button>
             <button
               type="button"

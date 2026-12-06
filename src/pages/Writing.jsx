@@ -6,6 +6,7 @@ import { NoteItem } from "../components/NoteItem";
 import { TagLabel } from "../components/TagLabel";
 import { CATEGORIES, EMPTY_SELECTION, countFor, matches, paramsFromSelection, selectionCount, selectionFromParams, categoriesFromParams, usedFilterTree } from "../lib/writing-filter";
 import { FACETS, TAGS_BY_ID } from "../data/writing-taxonomy";
+import { InfoTooltip } from "../components/InfoTooltip";
 import { notes } from "../lib/notes";
 import { buildMeta } from "../lib/seo";
 
@@ -14,6 +15,16 @@ const CATEGORY_INFO = {
   creative: { label: "Creative Writing", id: "creative-writing" },
   notes: { label: "Personal Notes", id: "personal-notes" },
 };
+
+// Newest first for both dates; ties fall back to the title. `firstWritten` may be
+// YYYY-MM, which Date.parse reads as the first of that month.
+const byTitle = (a, b) => a.title.localeCompare(b.title);
+const ORDER_OPTIONS = [
+  { id: "last-edited", label: "Content last edited", compare: (a, b) => Date.parse(b.pdf.lastEdited) - Date.parse(a.pdf.lastEdited) || byTitle(a, b) },
+  { id: "first-created", label: "First created", compare: (a, b) => Date.parse(b.firstWritten) - Date.parse(a.firstWritten) || byTitle(a, b) },
+  { id: "title", label: "Title", compare: byTitle },
+];
+const ORDERINGS = Object.fromEntries(ORDER_OPTIONS.map((option) => [option.id, option]));
 
 export function meta() {
   return buildMeta({ title: "Writing", description: "Academic writing, creative writing and personal notes by Renee Astraea.", path: "/writing" });
@@ -37,7 +48,7 @@ export function Writing() {
   const filterCategories = categories.filter((c) => c !== "notes");
   const facets = usedFilterTree(filterCategories);
   const noteOnly = categories.length === 1 && categories[0] === "notes";
-  const visible = writing.filter((entry) => activeCategories.includes(entry.section) && matches(entry, selected)).sort((a, b) => orderBy === "title" ? a.title.localeCompare(b.title) : Date.parse(b.pdf.lastEdited) - Date.parse(a.pdf.lastEdited) || a.title.localeCompare(b.title));
+  const visible = writing.filter((entry) => activeCategories.includes(entry.section) && matches(entry, selected)).sort(ORDERINGS[orderBy].compare);
   const notesMatch = selectionCount(selected) === 0 ? notes : [];
   const countCategory = (category) => (category === "notes" ? notesMatch.length : writing.filter((entry) => entry.section === category && matches(entry, selected)).length);
   const categoryCount = (category) => categories.includes(category) ? categories.filter((x) => x !== category) : [...categories, category];
@@ -51,6 +62,15 @@ export function Writing() {
   const toggleFacet = (key, id) => {
     const current = selected[key] ?? [];
     commit({ ...selected, [key]: current.includes(id) ? current.filter((x) => x !== id) : [...current, id] });
+  };
+  // One filter chip per tag. A tag with children (a main genre and its subgenres) is
+  // drawn as its own line: the parent chip, a ›, then the children. Choosing a parent
+  // matches everything under it; choosing a child narrows to that child.
+  const renderTagNode = (facet, { tag, children }) => {
+    const on = selected[facet.key]?.includes(tag.id) ?? false;
+    const chip = <button key={tag.id} type="button" onClick={() => toggleFacet(facet.key, tag.id)} aria-pressed={on} className={`rounded-full border px-2.5 py-1 text-xs ${on ? "border-accent-deep bg-accent-deep text-paper" : "border-blush/70 bg-white/70 text-ink-soft"}`}><TagLabel tag={tag} /> <span className="ml-1 opacity-60">{countFor(facet, tag.id, selected)}</span></button>;
+    if (!children.length) return chip;
+    return <div key={tag.id} className="flex basis-full flex-wrap items-center gap-1.5">{chip}<span aria-hidden="true" className="text-xs text-ink-soft">›</span>{children.map((child) => renderTagNode(facet, child))}</div>;
   };
   const activeItems = FACETS.flatMap((facet) => (selected[facet.key] ?? []).map((id) => ({ facet, id, tag: TAGS_BY_ID.get(id) })));
   const jump = (category) => {
@@ -70,7 +90,7 @@ export function Writing() {
       {CATEGORIES.map((category) => <a key={category} href={`#${CATEGORY_INFO[category].id}`} onClick={() => jump(category)} className="font-medium text-ink-soft underline decoration-blush underline-offset-4 transition-colors hover:text-accent-deep hover:decoration-accent-deep">{CATEGORY_INFO[category].label}<span aria-hidden="true" className="ml-1 text-xs">↓</span></a>)}
     </nav>
 
-    {!noteOnly && <div className="mt-6 flex flex-wrap items-center gap-2" role="group" aria-label="Order writing"><span className="mr-1 text-xs font-medium uppercase tracking-wide text-ink-soft">Order by:</span>{[{ id: "last-edited", label: "Content last edited" }, { id: "title", label: "Title" }].map((option) => <button key={option.id} type="button" onClick={() => setOrderBy(option.id)} aria-pressed={orderBy === option.id} className={`rounded-full px-3 py-1 text-xs font-medium ${orderBy === option.id ? "bg-accent-deep text-paper" : "border border-blush/70 bg-surface/80 text-ink-soft"}`}>{option.label}</button>)}</div>}
+    {!noteOnly && <div className="mt-6 flex flex-wrap items-center gap-2" role="group" aria-label="Order writing"><span className="mr-1 text-xs font-medium uppercase tracking-wide text-ink-soft">Order by:</span>{ORDER_OPTIONS.map((option) => <button key={option.id} type="button" onClick={() => setOrderBy(option.id)} aria-pressed={orderBy === option.id} className={`rounded-full px-3 py-1 text-xs font-medium ${orderBy === option.id ? "bg-accent-deep text-paper" : "border border-blush/70 bg-surface/80 text-ink-soft"}`}>{option.label}</button>)}<InfoTooltip content="“Content last edited” is the date the file was last committed to the site’s repository, not necessarily the date the content itself was last changed."><span className="text-xs text-ink-soft underline decoration-dotted underline-offset-4">About this date</span></InfoTooltip></div>}
 
     <div className="mt-6 border-y border-blush/70 py-4" role="group" aria-label="Filter writing">
       <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by category"><span className="mr-1 text-xs font-medium uppercase tracking-wide text-ink-soft">Filter by category:</span>
@@ -79,7 +99,7 @@ export function Writing() {
       </div>
       {!noteOnly && facets.length > 0 && <>
         <div className="mt-3"><button type="button" onClick={() => setPanelOpen((v) => !v)} aria-expanded={panelOpen} aria-controls="writing-filter-drawer" className="inline-flex items-center gap-1.5 rounded-full border border-blush/70 px-3 py-1 text-xs text-ink-soft"><FilterIcon /> Filters <span>{selectionCount(selected) ? `(${selectionCount(selected)})` : ""}</span><span aria-hidden="true">{panelOpen ? "▲" : "▼"}</span></button></div>
-        {panelOpen && <div id="writing-filter-drawer" className="mt-4 flex flex-col gap-3 rounded-2xl border border-blush/60 bg-surface/80 p-4">{facets.map((facet) => <fieldset key={facet.key} className="grid gap-2 sm:grid-cols-[6rem_1fr] sm:items-baseline"><legend className="contents"><span className="text-xs font-medium uppercase tracking-wide text-ink-soft">{facet.label}</span></legend><div className="flex flex-wrap gap-1.5">{facet.groups.flatMap((group) => group.tags.map((tag) => <button key={tag.id} type="button" onClick={() => toggleFacet(facet.key, tag.id)} aria-pressed={selected[facet.key]?.includes(tag.id) ?? false} className={`rounded-full border px-2.5 py-1 text-xs ${selected[facet.key]?.includes(tag.id) ? "border-accent-deep bg-accent-deep text-paper" : "border-blush/70 bg-white/70 text-ink-soft"}`}><TagLabel tag={tag} /> <span className="ml-1 opacity-60">{countFor(facet, tag.id, selected)}</span></button>))}</div></fieldset>)}</div>}
+        {panelOpen && <div id="writing-filter-drawer" className="mt-4 flex flex-col gap-3 rounded-2xl border border-blush/60 bg-surface/80 p-4">{facets.map((facet) => <fieldset key={facet.key} className="grid gap-2 sm:grid-cols-[6rem_1fr] sm:items-baseline"><legend className="contents"><span className="text-xs font-medium uppercase tracking-wide text-ink-soft">{facet.label}</span></legend><div className="flex flex-wrap gap-1.5">{facet.groups.flatMap((group) => group.tree.map((node) => renderTagNode(facet, node)))}</div></fieldset>)}</div>}
         {activeItems.length > 0 && <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs"><span className="text-ink-soft">Applied:</span>{activeItems.map(({ facet, id, tag }) => <button key={id} type="button" onClick={() => toggleFacet(facet.key, id)} className="rounded-full border border-blush px-2.5 py-0.5"><span className="text-ink-soft">{facet.label}:</span> {tag.label} ×</button>)}<button type="button" onClick={() => commit(EMPTY_SELECTION)} className="text-accent-deep underline">Clear filters</button></div>}
         <p className="mt-2 text-xs text-ink-soft" role="status">Showing {visible.length + (activeCategories.includes("notes") ? notesMatch.length : 0)} of {writing.length + (activeCategories.includes("notes") ? notes.length : 0)} entries</p>
       </>}
