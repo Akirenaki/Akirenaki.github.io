@@ -219,6 +219,64 @@ export const projects = [
     ],
   },
   {
+    slug: "independent-portfolio-publishing-platform",
+    title: "Independent Portfolio & Publishing Platform",
+    dateRange: "Sep 2026 - Present",
+    role: "Independent designer & developer",
+    scale: "standard",
+    filters: {
+      domain: ["Web Development", "Publishing"],
+      type: ["Web App", "Portfolio"],
+      framework: ["React Router", "Vite"],
+      language: ["JavaScript"],
+    },
+    featured: true,
+    priority: false,
+    links: {
+      repo: "https://github.com/Akirenaki/Akirenaki.github.io",
+      demo: "https://akirenaki.github.io/",
+      presentation: null,
+      document: null,
+      video: null,
+    },
+    summary:
+      "A custom, data-driven portfolio and publishing platform built without a pre-existing template. Structured content powers project filters, detailed case studies, independent writing, downloadable PDFs, and a CV generated from shared records, bringing technical work and its context together in one maintainable site.",
+    cv: {
+      problem:
+        "I needed one place to present software projects with their technical context, independent writing, and a CV without duplicating core information across pages.",
+      approach:
+        "Designed and built a custom React and React Router site. Structured project and profile data power work filters, detailed case studies, and a print-ready CV; writing entries are published as web pages and downloadable PDFs. The site is statically prerendered and deployed to GitHub Pages.",
+      impact:
+        "Creates a public, navigable record of projects and writing while shared data keeps key details consistent across cards, case studies, and the CV. The public repository makes the implementation available for review.",
+    },
+    stack: {
+      visible: ["React", "React Router", "Vite", "Tailwind CSS"],
+      hidden: ["JavaScript", "GitHub Pages", "Static Prerendering", "Structured Content"],
+    },
+    caseStudy: [
+      {
+        heading: "One place for work and writing",
+        text: "A list of project titles and links cannot show how a project was designed or what decisions shaped it. I wanted an independent portfolio that could also publish long-form writing, downloadable documents, and an accurate CV, without maintaining separate versions of the same information.",
+      },
+      {
+        heading: "Content separated from presentation",
+        text: "Project, profile, and writing records are kept in structured data modules rather than embedded in page layouts. The same project records supply work cards, filters, individual case studies, page metadata, and the projects section of the printable CV. This makes the site easier to extend while keeping each view tied to the same underlying details.",
+      },
+      {
+        heading: "A publishing system, not just a landing page",
+        text: "The site brings together project case studies, essays, downloadable PDFs, and a print-ready CV generated from shared records. Visitors can explore the work by its subject and type, then move from a short overview into the methods, technical decisions, and limitations behind each project.",
+      },
+      {
+        heading: "Built for static deployment",
+        text: "React Router and Vite prerender the site's routes for deployment on GitHub Pages. The build also generates the sitemap, 404 page, and downloadable writing PDFs, so the public site can serve its core content without depending on a running application server.",
+      },
+      {
+        heading: "Open implementation",
+        text: "The source repository is public. It gives reviewers and other developers a direct way to examine how the content model, reusable page components, and publishing build fit together.",
+      },
+    ],
+  },
+  {
     slug: "fishcom",
     title: "FISHCOM: Fish Waste Optimisation for Sustainable Agriculture on Alkaline Soils",
     dateRange: "Feb 2026 - Jun 2026",

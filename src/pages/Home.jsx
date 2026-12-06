@@ -85,19 +85,40 @@ export function Home() {
 
             <p className="mt-6 max-w-md leading-relaxed text-ink">{profile.homeSummary}</p>
 
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Link
-                to="/work"
-                className="rounded-full bg-accent-deep px-6 py-3 text-sm font-medium text-paper transition hover:brightness-90"
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              {/* Internal navigation */}
+              <div className="flex flex-wrap items-center gap-3">
+                <Link
+                  to="/work"
+                  className="rounded-full bg-accent-deep px-6 py-3 text-sm font-medium text-paper transition hover:brightness-90"
+                >
+                  See the work
+                </Link>
+                <Link
+                  to="/contact"
+                  className="rounded-full border border-ink/20 px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-accent-deep hover:text-accent-deep"
+                >
+                  Get in touch
+                </Link>
+              </div>
+
+              {/* Semantic divider (hidden when stacked on very small screens) */}
+              <span
+                aria-hidden="true"
+                className="hidden h-7 w-px bg-ink/25 lg:block"
+              />
+
+              {/* External repository link */}
+              <a
+                href="https://github.com/Akirenaki/Akirenaki.github.io"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="View this portfolio's source code on GitHub"
+                className="inline-flex items-center gap-1.5 rounded-full bg-accent-deep px-6 py-3 text-sm font-medium text-paper transition hover:brightness-90"
               >
-                See the work
-              </Link>
-              <Link
-                to="/contact"
-                className="rounded-full border border-ink/20 px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-accent-deep hover:text-accent-deep"
-              >
-                Get in touch
-              </Link>
+                <span>View source code</span>
+                <span aria-hidden="true" className="text-xs opacity-80">↗</span>
+              </a>
             </div>
 
             <PrintCVButton variant="link" className="mt-6" />

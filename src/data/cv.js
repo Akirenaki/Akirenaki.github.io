@@ -94,6 +94,13 @@ const cvProjectWording = {
       "Led development of a platform with seven interactive visualisation engines and a topic-based study planner using a time-decaying Bayesian Beta model; the planner's mastery parameters remain provisional and have not been calibrated against student outcomes.",
     ],
   },
+  "independent-portfolio-publishing-platform": {
+    role: "Independent Designer & Developer",
+    bullets: [
+      "Designed and built a custom React portfolio and publishing platform, separating structured project and profile data from reusable page components.",
+      "One data model powers project filters, case studies, page metadata, and the print-ready CV; the site also publishes essays as web pages and downloadable PDFs on GitHub Pages.",
+    ],
+  },
   fishcom: {
     role: "Researcher & Co-author",
     bullets: [

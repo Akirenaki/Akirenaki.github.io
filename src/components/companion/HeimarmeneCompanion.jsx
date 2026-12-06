@@ -50,7 +50,13 @@ import { PastReverie } from "./PastReverie";
 const POSITION_KEY = "heimarmene-position-v1";
 const SLOW_KEY = "heimarmene-3d-slow-v1";
 const PANEL_SIZE_KEY = "heimarmene-panel-size-v1";
-const INTRO_KEY = "heimarmene-intro-dismissed-v1";
+const INTRO_DISABLED_KEY = "heimarmene-intro-disabled-v1";
+const INTRO_MESSAGE_INDEX_KEY = "heimarmene-intro-message-index-v1";
+const INTRO_MESSAGES = [
+  "Click me to ask questions about this site!",
+  "Click and ask me about the source code",
+  "Click and ask me about Renee",
+];
 // How long the intro bubble stays up, and how much horizontal room it needs
 // beside the mascot (its width plus the gap and a margin from the screen edge).
 const INTRO_VISIBLE_MS = 6000;
@@ -311,7 +317,7 @@ function SpeedSlider({ label, help, value, min, max, defaultValue, onChange }) {
   );
 }
 
-function SettingsTab({ prefs, update, onResetPosition, onResetPanelSize, onResetAll, onHide }) {
+function SettingsTab({ prefs, update, onResetPosition, onResetPanelSize, onResetAll, onHide, introEnabled, onIntroEnabledChange }) {
   const fieldId = useId();
   const [status, setStatus] = useState("");
   return (
@@ -345,6 +351,19 @@ function SettingsTab({ prefs, update, onResetPosition, onResetPanelSize, onReset
         <span>
           <span className="block font-medium">Drift and traces</span>
           <span className="block text-xs text-ink-soft">Let Heimarmene roam the screen with lattice fragments and star-like sparkles. The trail also appears while you drag it.</span>
+        </span>
+      </label>
+      <label className="flex min-h-11 cursor-pointer items-start gap-3 text-sm">
+        <input
+          type="checkbox"
+          role="switch"
+          checked={introEnabled}
+          onChange={(event) => { onIntroEnabledChange(event.target.checked); setStatus(""); }}
+          className="mt-1 h-5 w-5 shrink-0 accent-accent-deep"
+        />
+        <span>
+          <span className="block font-medium">Introduction prompt</span>
+          <span className="block text-xs text-ink-soft">Show Heimarmene's rotating question prompt each time you open the site. This setting is saved on this device.</span>
         </span>
       </label>
       <fieldset className="space-y-4 rounded-xl border border-blush/70 p-3">
@@ -417,7 +436,7 @@ function tabClass(active) {
   ].join(" ");
 }
 
-function CompanionPanel({ prefs, update, close, onResetPosition, onResetPanelSize, onResetAll, onHide, reverie }) {
+function CompanionPanel({ prefs, update, close, onResetPosition, onResetPanelSize, onResetAll, onHide, introEnabled, onIntroEnabledChange, reverie }) {
   const [tab, setTab] = useState("questions");
   return (
     <div className="flex h-full flex-col bg-surface text-ink">
@@ -456,7 +475,7 @@ function CompanionPanel({ prefs, update, close, onResetPosition, onResetPanelSiz
         <QuestionsTab closePanel={close} reverie={reverie} />
       </div>
       {tab === "settings" ? (
-        <SettingsTab prefs={prefs} update={update} onResetPosition={onResetPosition} onResetPanelSize={onResetPanelSize} onResetAll={onResetAll} onHide={onHide} />
+        <SettingsTab prefs={prefs} update={update} onResetPosition={onResetPosition} onResetPanelSize={onResetPanelSize} onResetAll={onResetAll} onHide={onHide} introEnabled={introEnabled} onIntroEnabledChange={onIntroEnabledChange} />
       ) : null}
     </div>
   );
@@ -471,6 +490,8 @@ export function HeimarmeneCompanion() {
   const [open, setOpen] = useState(false);
   const [pageMood, setPageMood] = useState("idle");
   const [introVisible, setIntroVisible] = useState(false);
+  const [introEnabled, setIntroEnabled] = useState(true);
+  const [introMessage, setIntroMessage] = useState(INTRO_MESSAGES[0]);
   // Which side of the mascot the intro bubble sits on. "left" puts the bubble
   // to the mascot's left (the natural choice for the default bottom-right corner).
   const [introSide, setIntroSide] = useState("left");
@@ -513,15 +534,21 @@ export function HeimarmeneCompanion() {
     } catch {
       // Storage blocked: the default corner is used.
     }
-    // The intro bubble shows ONCE. The dismissal is stored when it is first
-    // shown (not only when it is clicked), and it hides itself after
-    // INTRO_VISIBLE_MS, so a roaming mascot never carries a speech bubble over
-    // the text a first-time visitor is reading.
+    // Rotate the prompt on each visit. It hides itself after INTRO_VISIBLE_MS,
+    // so a roaming mascot never carries it over the text a visitor is reading.
     try {
-      const firstView = window.localStorage.getItem(INTRO_KEY) !== "1";
-      setIntroVisible(firstView);
-      if (firstView) window.localStorage.setItem(INTRO_KEY, "1");
-    } catch { /* Keep the intro optional when storage is unavailable. */ }
+      const enabled = window.localStorage.getItem(INTRO_DISABLED_KEY) !== "1";
+      setIntroEnabled(enabled);
+      setIntroVisible(enabled);
+      if (enabled) {
+        const storedIndex = Number(window.localStorage.getItem(INTRO_MESSAGE_INDEX_KEY));
+        const index = Number.isInteger(storedIndex) && storedIndex >= 0
+          ? storedIndex % INTRO_MESSAGES.length
+          : 0;
+        setIntroMessage(INTRO_MESSAGES[index]);
+        window.localStorage.setItem(INTRO_MESSAGE_INDEX_KEY, String((index + 1) % INTRO_MESSAGES.length));
+      }
+    } catch { setIntroVisible(true); }
     setFellBack(readSession(SLOW_KEY) === "1");
     const measure = () => setViewport({ width: window.innerWidth, height: window.innerHeight });
     measure();
@@ -666,8 +693,9 @@ export function HeimarmeneCompanion() {
     update(DEFAULT_COMPANION_PREFS);
     savePosition(DEFAULT_DOCK_POSITION);
     savePanelSize(null);
-    try { window.localStorage.removeItem(INTRO_KEY); } catch { /* Defaults still apply for this visit. */ }
+    setIntroEnabled(true);
     setIntroVisible(true);
+    try { window.localStorage.removeItem(INTRO_DISABLED_KEY); } catch { /* Defaults still apply for this visit. */ }
     writeSession(SLOW_KEY, null);
     setFellBack(false);
     setDriftPaused(true);
@@ -816,10 +844,7 @@ export function HeimarmeneCompanion() {
 
   function onClick() {
     if (performance.now() < suppressClickUntil.current) return;
-    if (introVisible) {
-      setIntroVisible(false);
-      try { window.localStorage.setItem(INTRO_KEY, "1"); } catch { /* The prompt can still be dismissed for this visit. */ }
-    }
+    if (introVisible) setIntroVisible(false);
     pauseDriftForCooldown();
     if (open) closePanel();
     else {
@@ -874,6 +899,15 @@ export function HeimarmeneCompanion() {
               onResetPanelSize={() => savePanelSize(null)}
               onResetAll={resetAll}
               onHide={hide}
+              introEnabled={introEnabled}
+              onIntroEnabledChange={(enabled) => {
+                setIntroEnabled(enabled);
+                setIntroVisible(enabled);
+                try {
+                  if (enabled) window.localStorage.removeItem(INTRO_DISABLED_KEY);
+                  else window.localStorage.setItem(INTRO_DISABLED_KEY, "1");
+                } catch { /* The choice still applies for this page view. */ }
+              }}
               reverie={{
                 unlocked: reverieUnlocked,
                 onUnlock: () => setReverieUnlocked(true),
@@ -911,11 +945,11 @@ export function HeimarmeneCompanion() {
         {introVisible && !open ? (
           <div className={`absolute top-1/2 z-10 -translate-y-1/2 ${introSide === "left" ? "right-full mr-3" : "left-full ml-3"}`}>
             <button type="button" onClick={onClick} className="whitespace-nowrap rounded-full border border-blush bg-surface px-3 py-2 text-xs font-medium text-ink shadow-lg">
-              Click me to ask questions about this site!
+              {introMessage}
             </button>
             <button
               type="button"
-              onClick={() => { setIntroVisible(false); try { window.localStorage.setItem(INTRO_KEY, "1"); } catch { /* The prompt can still be dismissed for this visit. */ } }}
+              onClick={() => setIntroVisible(false)}
               aria-label="Dismiss introduction"
               className="heimarmene-focus absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full border border-blush bg-surface text-ink shadow"
             >
