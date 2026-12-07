@@ -3,7 +3,7 @@ export const experience = [
     title: "Astronomy Olympiad Mentor",
     org: "SMA Negeri 1 Yogyakarta",
     dateRange: "Jul 2026 - Present",
-    image: "/assets/credentials/experience-competitive-academic-representative.jpg",
+    image: "/assets/credentials/experience-competitive-academic-representative.svg",
     bullets: [
       "Mentored junior members of the school Astronomy Olympiad class, preparing students for the National Science Olympiad (OSN) through targeted instruction in mathematical and physical foundations.",
       "Taught core mathematical concepts—including functions, trigonometry, vectors, and calculus—and their direct applications to physical and astronomical problem-solving.",
@@ -15,7 +15,7 @@ export const experience = [
     title: "Community Advocacy & Liturgical Communications Officer - POH 1445 H",
     org: "SMA Negeri 1 Yogyakarta · Pengurus Oeamat Harian (POH)",
     dateRange: "Nov 2024 - Present",
-    image: "/assets/credentials/experience-community-advocacy.jpg",
+    image: "/assets/credentials/experience-community-advocacy.svg",
     bullets: [
       "Led the Masjid Department of the school's student Islamic organisation, coordinating daily services and events.",
       "Conducted educational sessions and provided operational support for event logistics and facility readiness.",
@@ -51,7 +51,7 @@ export const experience = [
     title: "Competitive Academic Representative",
     org: "SMA Negeri 1 Yogyakarta",
     dateRange: "Jul 2024 - Aug 2026",
-    image: "/assets/credentials/experience-competitive-academic-representative.jpg",
+    image: "/assets/credentials/experience-competitive-academic-representative.svg",
     bullets: [
       "Admitted to the Astronomy Olympiad class based on placement test results - a high-performance track focused on advanced astronomy/astrophysics theory and problem-solving beyond the standard curriculum.",
       "Trained for the National Science Olympiad (OSN) and was designated as school representative at City and Province-level competition.",
