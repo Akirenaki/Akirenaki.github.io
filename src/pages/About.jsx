@@ -44,6 +44,14 @@ function RoleText({ role }) {
   );
 }
 
+// Presentation principle for this page: every section shows its information in
+// its own way (stack as grouped lists, education as framed crests beside the
+// text, test scores as bars, experience as a timeline, awards as a list with
+// images), but all of them share the same fonts, colours and spacing, so the
+// page varies without reading as several pages stitched together. The framed
+// education crests are the heaviest image treatment on purpose; the experience
+// logos get only a hairline border (see the Experience block), because they are
+// flat screenshots whose own background would otherwise melt into the page.
 export function About() {
   return (
     <section className="px-5 py-16 md:px-8 md:py-24">
@@ -254,7 +262,7 @@ export function About() {
                         src={role.image}
                         alt={`${role.title} at ${role.org}`}
                         aspect="4/3"
-                        className="w-full shrink-0 rounded-sm sm:w-36"
+                        className="w-full shrink-0 rounded-sm border border-blush sm:w-36"
                       />
                     )}
                     <RoleText role={role} />

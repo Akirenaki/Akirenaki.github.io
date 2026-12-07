@@ -36,3 +36,7 @@ public/favicon.ico
 
 # Stale build output from before the React Router migration (the build now writes to build/)
 dist
+
+# Originals moved here by scripts/vectorize-sources.mjs once they have become SVGs.
+# A local safety copy only; delete the contents whenever you like.
+assets-archive/
