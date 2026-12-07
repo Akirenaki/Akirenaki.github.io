@@ -230,7 +230,7 @@ export const projects = [
       framework: ["React Router", "Vite"],
       language: ["JavaScript"],
     },
-    featured: true,
+    featured: false,
     priority: false,
     links: {
       repo: "https://github.com/Akirenaki/Akirenaki.github.io",

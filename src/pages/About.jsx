@@ -24,6 +24,26 @@ export function meta() {
   });
 }
 
+function RoleText({ role }) {
+  return (
+    <div className="min-w-0 flex-1">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <h3 className="font-medium text-ink">{role.title}</h3>
+        <span className="text-sm text-ink-soft">{role.dateRange}</span>
+      </div>
+      <p className="text-sm text-ink-soft">{role.org}</p>
+      <ul className="mt-2 flex flex-col gap-1.5 text-sm leading-relaxed text-ink-soft">
+        {role.bullets.map((bullet, i) => (
+          <li key={i} className="pl-4 -indent-4">
+            <span className="mr-2 text-blush">–</span>
+            {bullet}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function About() {
   return (
     <section className="px-5 py-16 md:px-8 md:py-24">
@@ -141,12 +161,9 @@ export function About() {
             {profile.education.map((edu) => (
               <div key={edu.institution} className="flex flex-col gap-4 sm:flex-row">
                 {edu.image && (
-                  <PlaceholderImage
-                    src={edu.image}
-                    alt={`${edu.institution} education photo`}
-                    aspect="4/3"
-                    className="w-full shrink-0 rounded-sm sm:w-36"
-                  />
+                  <div className="w-36 shrink-0 self-start">
+                    <PlaceholderImage src={edu.image} alt={`${edu.institution} crest`} aspect="1/1" />
+                  </div>
                 )}
                 <div className="min-w-0 flex-1">
                   <p className="font-medium text-ink">{edu.institution}</p>
@@ -226,34 +243,40 @@ export function About() {
             <div className="absolute bottom-2 left-[7px] top-2 w-px bg-blush" aria-hidden="true" />
             <div className="flex flex-col gap-8">
               {experience.map((role) => (
-                <div key={role.title} className="relative flex flex-col gap-4 pl-6 sm:flex-row sm:pl-8">
-                  <span
-                    className="absolute left-0 top-1.5 h-3.5 w-3.5 rounded-full border-2 border-paper bg-accent-deep"
-                    aria-hidden="true"
-                  />
-                  {role.image && (
-                    <PlaceholderImage
-                      src={role.image}
-                      alt={`${role.title} at ${role.org}`}
-                      aspect="4/3"
-                      className="w-full shrink-0 rounded-sm sm:w-36"
+                <div key={role.title}>
+                  <div className="relative flex flex-col gap-4 pl-6 sm:flex-row sm:pl-8">
+                    <span
+                      className="absolute left-0 top-1.5 h-3.5 w-3.5 rounded-full border-2 border-paper bg-accent-deep"
+                      aria-hidden="true"
                     />
-                  )}
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                      <h3 className="font-medium text-ink">{role.title}</h3>
-                      <span className="text-sm text-ink-soft">{role.dateRange}</span>
-                    </div>
-                    <p className="text-sm text-ink-soft">{role.org}</p>
-                    <ul className="mt-2 flex flex-col gap-1.5 text-sm leading-relaxed text-ink-soft">
-                      {role.bullets.map((bullet, i) => (
-                        <li key={i} className="pl-4 -indent-4">
-                          <span className="mr-2 text-blush">–</span>
-                          {bullet}
+                    {role.image && (
+                      <PlaceholderImage
+                        src={role.image}
+                        alt={`${role.title} at ${role.org}`}
+                        aspect="4/3"
+                        className="w-full shrink-0 rounded-sm sm:w-36"
+                      />
+                    )}
+                    <RoleText role={role} />
+                  </div>
+                  {/* Roles held within this one: an indented branch with a dashed
+                      line and hollow markers, so they read as its children. */}
+                  {role.children && (
+                    <ul
+                      className="relative ml-6 mt-6 flex flex-col gap-6 border-l border-dashed border-blush pl-5 sm:ml-8"
+                      aria-label={`Roles within ${role.title}`}
+                    >
+                      {role.children.map((child) => (
+                        <li key={child.title} className="relative">
+                          <span
+                            className="absolute -left-[26px] top-2 h-2.5 w-2.5 rounded-full border-2 border-accent-deep bg-paper"
+                            aria-hidden="true"
+                          />
+                          <RoleText role={child} />
                         </li>
                       ))}
                     </ul>
-                  </div>
+                  )}
                 </div>
               ))}
             </div>

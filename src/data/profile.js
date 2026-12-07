@@ -56,7 +56,7 @@ export const profile = {
       degree: "High School Diploma",
       graduation: "May 2027",
       dateLabel: "Expected May 2027",
-      image: "/assets/credentials/education-sma-negeri-1-yogyakarta.jpg",
+      image: "/assets/credentials/education-sma-negeri-1-yogyakarta.svg",
       description: "Specialising in Mathematics and Natural Sciences (MIPA) with a concentration in physics and mathematics, with additional coursework in computer science, statistics, and astronomy.",
       bullets: [
         "Admitted to the high-performance Astronomy Olympiad class based on competitive placement testing.",
@@ -68,7 +68,7 @@ export const profile = {
       degree: "Certificate in CS50x: Introduction to Computer Science",
       graduation: "2026",
       dateLabel: "Completed 2026",
-      image: null,
+      image: "/assets/credentials/education-harvardx-cs50x.svg",
       description: "Completed CS50x, Harvard's introduction to computer science, covering core algorithms, memory management, database design, and asynchronous web applications.",
       bullets: [
         "Final project Taraka Sutra, a full-stack astronomical cross-catalogue matching web app (FastAPI, SIMBAD and the NASA Exoplanet Archive, Three.js).",

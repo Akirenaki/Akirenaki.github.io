@@ -96,7 +96,7 @@ export const writing = [
     title: "Can the Pursuit of Power Constitute Self-Surpassing? A Nietzschean Reading of Il Dottore",
     section: "academic",
     status: "finished",
-    featured: true,
+    featured: false,
     priority: false,
     firstWritten: "2026-10-10",
     wordCount: 514,
@@ -282,7 +282,7 @@ export const writing = [
     title: "Cerita Tanpa Judul",
     section: "creative",
     status: "ongoing",
-    featured: false,
+    featured: true,
     priority: false,
     firstWritten: "2025-12-12",
     wordCount: 1210, // Indonesian text; excludes the title

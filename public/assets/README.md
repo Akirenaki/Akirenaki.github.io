@@ -16,7 +16,7 @@ When you run `npm run dev`, `npm run build`, or `npm run images`, the image scri
 - `favicon-48.png` (transparent) and `apple-touch-icon.png` (on the paper colour, since iOS can't show transparency) are generated from `logo.png`; there is no separate source for them
 - `projects/<slug>.jpg` (project card thumbnail, 16:9)
 - `projects/<slug>-hero.jpg` (case-study banner/hero image, 16:9)
-- `credentials/education-*.jpg` (education credential images)
+- `credentials/education-*.svg` (framed education crests; vectors, copied through unchanged)
 - `credentials/experience-*.jpg` (experience images)
 - `credentials/award-*.jpg` (award images)
 - `credentials/certification-*.jpg` (certification images)

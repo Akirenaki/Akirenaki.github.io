@@ -20,6 +20,32 @@ export const experience = [
       "Led the Masjid Department of the school's student Islamic organisation, coordinating daily services and events.",
       "Conducted educational sessions and provided operational support for event logistics and facility readiness.",
     ],
+    // Event roles held within the POH term above; About.jsx draws them as an
+    // indented branch under this entry.
+    children: [
+      {
+        title: "Supply Chain & Distribution Chief - GIAT 1446 H",
+        org: "SMA Negeri 1 Yogyakarta · Pengurus Oeamat Harian (POH)",
+        dateRange: "May 2025 - Jun 2025",
+        image: null,
+        bullets: [
+          "Took over an unstaffed distribution division on event day, leading the end-to-end distribution workflow under tight time constraints.",
+          "Directed last-mile delivery of perishable goods to beneficiary households using demographic records for equitable allocation.",
+          "Restructured volunteer deployment and packaging protocols on short notice, resolving processing bottlenecks.",
+          "Coordinated distribution operations for an event supported by over IDR 40 million in community capital; this was the event's community funding, not an amount personally raised by me.",
+        ],
+      },
+      {
+        title: "Master of Ceremonies - GRT 1446 H",
+        org: "SMA Negeri 1 Yogyakarta · Pengurus Oeamat Harian (POH)",
+        dateRange: "Feb 2025 - Mar 2025",
+        image: null,
+        bullets: [
+          "Primary MC for a religious gathering of 300+ attendees, managing schedule and program transitions.",
+          "Handled financial aggregation and end-to-end procurement for an honourarium and gift to the guest speaker.",
+        ],
+      },
+    ],
   },
   {
     title: "Competitive Academic Representative",
@@ -29,28 +55,6 @@ export const experience = [
     bullets: [
       "Admitted to the Astronomy Olympiad class based on placement test results - a high-performance track focused on advanced astronomy/astrophysics theory and problem-solving beyond the standard curriculum.",
       "Trained for the National Science Olympiad (OSN) and was designated as school representative at City and Province-level competition.",
-    ],
-  },
-  {
-    title: "Supply Chain & Distribution Chief - GIAT 1446 H",
-    org: "SMA Negeri 1 Yogyakarta · Pengurus Oeamat Harian (POH)",
-    dateRange: "May 2025 - Jun 2025",
-    image: null,
-    bullets: [
-      "Took over an unstaffed distribution division on event day, leading the end-to-end distribution workflow under tight time constraints.",
-      "Directed last-mile delivery of perishable goods to beneficiary households using demographic records for equitable allocation.",
-      "Restructured volunteer deployment and packaging protocols on short notice, resolving processing bottlenecks.",
-      "Coordinated distribution operations for an event supported by over IDR 40 million in community capital; this was the event's community funding, not an amount personally raised by me.",
-    ],
-  },
-  {
-    title: "Master of Ceremonies - GRT 1446 H",
-    org: "SMA Negeri 1 Yogyakarta · Pengurus Oeamat Harian (POH)",
-    dateRange: "Feb 2025 - Mar 2025",
-    image: null,
-    bullets: [
-      "Primary MC for a religious gathering of 300+ attendees, managing schedule and program transitions.",
-      "Handled financial aggregation and end-to-end procurement for an honourarium and gift to the guest speaker.",
     ],
   },
 ];

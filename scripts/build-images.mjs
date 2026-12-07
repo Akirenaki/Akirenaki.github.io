@@ -20,13 +20,17 @@
 // through `whiteToAlpha` below and are written as a .png + .webp pair, both
 // with an alpha channel, instead of the usual .jpg + .webp.
 //
+// Vector sources (.svg, currently the two framed education crests) need no
+// resizing or re-encoding, so they are copied across unchanged to the same
+// relative path. The picture frame is part of the SVG itself.
+//
 // The favicons are derived from that same logo (see `buildFavicons` below),
 // so they have no source file of their own.
 //
 // Re-runs are cheap: a file is only reprocessed if its source is newer than
 // the existing output, so this can safely run before every dev/build.
 
-import { readdir, mkdir, stat, writeFile } from "node:fs/promises";
+import { readdir, mkdir, stat, writeFile, copyFile } from "node:fs/promises";
 import { join, dirname, basename, extname } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
@@ -115,14 +119,14 @@ async function trimToSquare(pngBuffer) {
   return sharp(squared);
 }
 
-async function collectImages(dir, baseDir = dir) {
+async function collectImages(dir, baseDir = dir, pattern = /\.(jpe?g|png)$/i) {
   const entries = await readdir(dir, { withFileTypes: true });
   const files = [];
   for (const entry of entries) {
     const full = join(dir, entry.name);
     if (entry.isDirectory()) {
-      files.push(...(await collectImages(full, baseDir)));
-    } else if (/\.(jpe?g|png)$/i.test(entry.name)) {
+      files.push(...(await collectImages(full, baseDir, pattern)));
+    } else if (pattern.test(entry.name)) {
       files.push(full);
     }
   }
@@ -182,6 +186,15 @@ async function processImage(srcPath) {
   ]);
 
   return { name: relPath, skipped: false, fallbackExt: "jpg", fallbackInfo: jpgInfo, webpInfo };
+}
+
+async function copyVector(srcPath) {
+  const relPath = srcPath.slice(SRC_ROOT.length + 1).replaceAll("\\", "/");
+  const outPath = join(OUT_ROOT, relPath);
+  if (!(await isStale(srcPath, [outPath]))) return { name: relPath, skipped: true };
+  await mkdir(dirname(outPath), { recursive: true });
+  await copyFile(srcPath, outPath);
+  return { name: relPath, skipped: false };
 }
 
 // Browser-tab and home-screen icons, generated from the logo so there is a
@@ -298,6 +311,11 @@ async function main() {
   console.log(
     `images: ${processed.length} processed, ${skipped.length} up to date`
   );
+
+  const vectors = await Promise.all((await collectImages(SRC_ROOT, SRC_ROOT, /\.svg$/i)).map(copyVector));
+  const copied = vectors.filter((v) => !v.skipped);
+  for (const v of copied) console.log(`  vectors: ${v.name} copied`);
+  console.log(`vectors: ${copied.length} copied, ${vectors.length - copied.length} up to date`);
 
   const favicons = await buildFavicons(images);
   for (const f of favicons) {

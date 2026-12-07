@@ -10,7 +10,7 @@ export const awards = [
   {
     title: "OSIFOG / BIRST 2026 (Level III, International) - Silver Tier, Rank 16",
     issuer: "Olimpíada Brasileira de Simulação de Foguetes (OSIFOG) | Brazilian International Rocket Simulation Tournament (BIRST)",
-    date: "Sep 2026",
+    date: "Dec 2026",
     image: "/assets/credentials/award-osifog-birst-silver.jpg",
     imageLink: "https://drive.google.com/file/d/1UUzFHMok71qn-X5ddAgrazYOBFDrrxK-/view?usp=sharing",
     credentialId: "G47JNM",
