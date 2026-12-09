@@ -5,9 +5,11 @@ import { fileURLToPath } from "node:url";
 import { writing } from "../data/writing.js";
 import { sourceFile } from "./writing-source.js";
 
-test("every writing entry has its Markdown in its section's folder", () => {
+test("every writing entry has a local Markdown or original document source", () => {
   for (const w of writing) {
-    assert.ok(existsSync(fileURLToPath(new URL(`../../${sourceFile(w)}`, import.meta.url))), `${sourceFile(w)} is missing`);
+    const markdown = existsSync(fileURLToPath(new URL(`../../${sourceFile(w)}`, import.meta.url)));
+    const original = w.docxPath && existsSync(fileURLToPath(new URL(`../../public${w.docxPath}`, import.meta.url)));
+    assert.ok(markdown || original, `${sourceFile(w)} and ${w.docxPath ?? "no DOCX"} are missing`);
   }
   assert.equal(sourceFile(writing.find((w) => w.slug === "cerita-tanpa-judul")), "src/writing/creative-writing/cerita-tanpa-judul.md");
 });

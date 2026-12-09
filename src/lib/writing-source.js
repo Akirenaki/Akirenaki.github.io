@@ -2,7 +2,7 @@
 // src/writing/, named after the section. The file is <folder>/<slug>.md, so a piece's
 // folder follows from its `section` in src/data/writing.js.
 //
-// Plain JavaScript with no imports, so Node scripts (check-essays.mjs,
+// Plain JavaScript with no imports, so Node scripts (check-writing.mjs,
 // build-pdfs.mjs) can load it. The browser-side loader, lib/essay-text.js, has to
 // list the same two folders in its import.meta.glob call because Vite needs
 // literal patterns there; add a folder in both places.

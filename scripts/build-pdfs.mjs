@@ -164,7 +164,13 @@ try {
   server.close();
 }
 
-for (const w of skipped) console.log(`pdfs: "${w.slug}" has no ${sourceFile(w)}; keeping its committed PDF`);
+for (const w of skipped) {
+  if (w.pdf?.path) {
+    console.log(`pdfs: "${w.slug}" has no ${sourceFile(w)}; keeping its committed PDF`);
+  } else {
+    console.log(`pdfs: "${w.slug}" has no Markdown source or PDF; keeping its original document`);
+  }
+}
 if (failed > 0) {
   console.error(`pdfs: ${failed} of ${targets.length} PDFs failed`);
   if (strict) process.exit(1);

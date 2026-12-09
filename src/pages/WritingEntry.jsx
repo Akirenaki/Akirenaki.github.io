@@ -64,7 +64,8 @@ export function WritingEntry() {
   const previous = siblings[at - 1];
   const next = siblings[at + 1];
 
-  const pdfHref = withBase(entry.pdf.path);
+  const pdfHref = entry.pdf.path ? withBase(entry.pdf.path) : null;
+  const docxHref = entry.docxPath ? withBase(entry.docxPath) : null;
   const textHtml = essayHtml(entry.slug);
   const facts = [SECTIONS[entry.section].label, ...entryMeta(entry)];
   const versions = entry.otherVersions.filter((v) => v.url);
@@ -127,7 +128,7 @@ export function WritingEntry() {
         <div className="mt-6 flex flex-wrap gap-4 text-sm print:hidden">
           {entry.googleDocUrl && (
             <InfoTooltip
-              content="The online document may be more up to date, and so more relevant, than the text on this page and the PDF."
+              content="The online document may be more up to date than the copies available on this page."
               interactiveTrigger
             >
               <a
@@ -140,21 +141,34 @@ export function WritingEntry() {
               </a>
             </InfoTooltip>
           )}
-          <a
-            href={pdfHref}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center rounded-full bg-accent-deep px-5 py-2 font-medium text-paper transition hover:brightness-90"
-          >
-            Open PDF
-          </a>
-          <a
-            href={pdfHref}
-            download
-            className="inline-flex items-center rounded-full border border-ink/20 px-5 py-2 font-medium text-ink transition-colors hover:border-accent-deep hover:text-accent-deep"
-          >
-            Download PDF
-          </a>
+          {pdfHref && (
+            <>
+              <a
+                href={pdfHref}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center rounded-full bg-accent-deep px-5 py-2 font-medium text-paper transition hover:brightness-90"
+              >
+                Open PDF
+              </a>
+              <a
+                href={pdfHref}
+                download
+                className="inline-flex items-center rounded-full border border-ink/20 px-5 py-2 font-medium text-ink transition-colors hover:border-accent-deep hover:text-accent-deep"
+              >
+                Download PDF
+              </a>
+            </>
+          )}
+          {docxHref && (
+            <a
+              href={docxHref}
+              download
+              className="inline-flex items-center rounded-full border border-ink/20 px-5 py-2 font-medium text-ink transition-colors hover:border-accent-deep hover:text-accent-deep"
+            >
+              Download original DOCX
+            </a>
+          )}
         </div>
 
         <p className="mt-5 text-[13px] text-ink-soft print:mt-3 print:text-[10pt]!">

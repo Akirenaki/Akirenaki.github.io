@@ -138,13 +138,15 @@ project does not require maintaining a second route list.
 
 ### D. Writing — `/writing`
 
-Writing is an essay catalogue organized into **Academic writing** and
+Writing is a catalogue organized into **Academic writing** and
 **Creative writing**. It supports both discovery and reading:
 
 1. Entries are defined in
-   [`src/data/writing.js`](src/data/writing.js), with full text in
-   `src/writing/academic-writing/<slug>.md` or `src/writing/creative-writing/<slug>.md`, by
-   the entry's section.
+   [`src/data/writing.js`](src/data/writing.js), with a writing-type label such
+   as Essay, Research, or Short story. Full text is usually in
+   `src/writing/academic-writing/<slug>.md` or `src/writing/creative-writing/<slug>.md`,
+   by the entry's section. Documents whose original formatting matters can
+   instead link an original DOCX and its Google Docs version.
 2. Each entry has its own prerendered page at `/writing/<slug>`.
 3. The list can be filtered by subject, topic, and thinker/character tags
    (academic writing) and by genre and theme (creative writing). Tags within
@@ -157,12 +159,11 @@ Writing is an essay catalogue organized into **Academic writing** and
    `firstWritten` date) or title. Content last edited is the date the file was
    last committed, and a tooltip says so.
 4. Filter state is kept in the URL, so a filtered view can be shared.
-5. An entry page shows its summary, metadata (including when the essay was first
+5. An entry page shows its section and writing type, summary, metadata (including when the essay was first
    written, and an "Ongoing" label while the piece is unfinished; finished
    pieces show no status), taxonomy links, full text, content last-edited time, and
-   Open/Download PDF controls. Metadata-only changes do not update that time.
-6. Optional Google Docs links expose an “Online document” section when a
-   potentially newer version exists.
+   controls for the available PDF or original DOCX. Metadata-only changes do not update that time.
+6. Optional Google Docs links expose the online document in a separate tab.
 7. Optional alternative versions and published embeds can be listed from the
    entry data.
 8. On sufficiently wide screens, the PDF is embedded in the page; mobile
@@ -301,7 +302,7 @@ npm run build     # production build, sitemap/checks, and essay PDFs
 npm run preview   # preview build/client/
 npm run images    # run the image pipeline directly
 npm run sitemap   # regenerate public/sitemap.xml
-npm run essays    # check essay files and word counts
+npm run writing   # check writing sources and Markdown word counts
 npm run pdfs      # generate PDFs after a production build
 ```
 
@@ -331,11 +332,12 @@ Routine content changes should normally touch only `src/data/`:
 | `src/writing/academic-writing/`, `src/writing/creative-writing/` | Markdown source for each writing entry (folder follows its section), with generated text/PDF output |
 | `src/writing/personal-notes/` | One Markdown file per personal note |
 
-For a new project, add a unique slug and its data object. For a new essay,
-add the Markdown file, metadata object, taxonomy IDs, and a PDF path. The
-essay checker warns about missing Markdown/PDF files and mismatched word
-counts; malformed writing metadata and unknown tags are rejected by the
-build-time validation used by the application.
+For a new project, add a unique slug and its data object. For a new writing
+entry, add its metadata, writing type, taxonomy IDs, and either a Markdown
+source (which produces a PDF) or an original document path. The writing checker
+warns about missing document/PDF files and mismatched Markdown word counts;
+malformed writing metadata and unknown tags are rejected by the build-time
+validation used by the application.
 
 ### Build and deployment pipelines
 
@@ -361,8 +363,8 @@ build-time validation used by the application.
    at `/404`, and `scripts/build-404.mjs` copies it to `build/client/404.html`,
    the file GitHub Pages serves for an address that matches no page. It is
    `noindex` and not in the sitemap.
-4. **Essay checks:** `scripts/check-essays.mjs` checks Markdown presence,
-   committed fallback PDFs, and recorded word counts.
+4. **Writing source checks:** `scripts/check-writing.mjs` checks Markdown and
+   original document presence, committed fallback PDFs, and recorded word counts.
 5. **Essay PDF generation:** `scripts/build-pdfs.mjs` starts a temporary local
    server over `build/client/`, opens each essay with JavaScript disabled, and
    prints the resulting page to `build/client/<academic-writing|creative-writing>/<slug>.pdf`.

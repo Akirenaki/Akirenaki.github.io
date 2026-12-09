@@ -17,6 +17,8 @@
 //                Genre and Theme tags are creative-only; Subject, Topic and
 //                Character tags are academic-only (see writing-taxonomy.js).
 //                A section with no entries is not rendered.
+//   type         the form of writing within its section, e.g. "Essay", "Research"
+//                or "Short story". Personal notes have their own section.
 //   status       "finished" | "ongoing", or null when not yet recorded. Only
 //                "ongoing" is labelled (an "Ongoing" label on cards and on the
 //                entry page); a finished or unrecorded piece shows no status.
@@ -38,28 +40,30 @@
 //   tags         ids from writing-taxonomy.js, filed under the group keys defined
 //                there: { subject, topic, characterFictional, characterReal }.
 //                Shown on the entry page, deliberately not on the index.
-//   pdf          { path, lastEdited }. The downloadable copy. path is a site path
+//   pdf          { path, lastEdited }. The downloadable PDF. path is a site path
 //                under /academic-writing/ or /creative-writing/, according to the
 //                entry's section. For an essay with a Markdown file, scripts/build-pdfs.mjs
 //                generates that PDF at build time (nothing to commit); an entry with no
-//                Markdown file needs its PDF committed under the matching public folder. lastEdited
+//                Markdown file needs its PDF committed under the matching public folder.
+//                path may be null when the original document is offered instead. lastEdited
 //                is ISO 8601 with the +07:00 (WIB) offset and tracks edits to the essay
 //                text, not metadata such as its highlight. In practice this is the
 //                date the file was last committed to the repository, not the moment
 //                the content itself was last changed; the site says so in a tooltip.
+//   docxPath     optional path to the original DOCX under public/
 //
-// The full text is not a field here: it is src/writing/<section folder>/<slug>.md
+// The full text is normally src/writing/<section folder>/<slug>.md
 // (src/writing/academic-writing/ or src/writing/creative-writing/, by `section`; see
-// lib/writing-source.js), a Markdown export of the Google Doc, rendered on the entry page (see lib/essay-text.js).
-// wordCount is checked against that file by scripts/check-essays.mjs.
+// lib/writing-source.js), rendered on the entry page (see lib/essay-text.js).
+// For documents with formatting that Markdown cannot preserve, use docxPath and
+// googleDocUrl instead. Markdown wordCount values are checked by scripts/check-writing.mjs.
 //   otherVersions  [{ label, language, url, embedUrl?, note }]. Versions not shown
 //                above (translations, alternative drafts). A version without a
 //                `url` is not rendered, so a missing link never shows as a dead
 //                one. embedUrl is a Google Docs "Publish to web" link; when set,
 //                the live text is embedded and labelled as the current text.
 //   googleDocUrl  https link to the piece as a Google Doc, or null. When set, the
-//                entry page shows an "Online document" section under the PDF,
-//                saying the online copy may be the more current or relevant one.
+//                entry page offers a link to the online copy.
 //                When null the section is not rendered (no dead links).
 //   sources      four or five key references, plain text. Omitted from the page
 //                when empty.
@@ -111,6 +115,7 @@ export const writing = [
     slug: "self-surpassing-il-dottore",
     title: "Can the Pursuit of Power Constitute Self-Surpassing? A Nietzschean Reading of Il Dottore",
     section: "academic",
+    type: "Essay",
     status: "finished",
     featured: false,
     priority: false,
@@ -140,6 +145,7 @@ export const writing = [
     slug: "gender-analysis-middle-way",
     title: "Gender Analysis using the Lens of the Middle Way",
     section: "academic",
+    type: "Essay",
     status: "finished",
     featured: true,
     priority: false,
@@ -165,6 +171,7 @@ export const writing = [
     slug: "quran-barrier-between-two-seas",
     title: "Analysing Scientific Miracles in the Qur’an: A Barrier Between Two Seas",
     section: "academic",
+    type: "Essay",
     status: "finished",
     featured: false,
     priority: false,
@@ -202,6 +209,7 @@ export const writing = [
     slug: "artificial-consciousness-nature-of-mind",
     title: "Artificial Consciousness and the Nature of the Mind",
     section: "academic",
+    type: "Essay",
     status: "finished",
     featured: false,
     priority: false,
@@ -243,6 +251,7 @@ export const writing = [
     slug: "response-seven-heavens-universe-of-angels",
     title: "Tanggapan Terhadap “Rahasia 7 Lapis Langit & Semesta Malaikat”",
     section: "academic",
+    type: "Essay",
     status: "finished",
     featured: true,
     priority: false,
@@ -267,6 +276,7 @@ export const writing = [
     slug: "politik-kambing-hitam-krisis-akuntabilitas",
     title: "The Politics of Scapegoating and the Accountability Crisis in Indonesia",
     section: "academic",
+    type: "Essay",
     status: "finished",
     featured: true,
     priority: true,
@@ -294,9 +304,36 @@ export const writing = [
     rights: "All rights reserved",
   },
   {
+    slug: "fishcom-optimalisasi-limbah-ikan-kompos-organik",
+    title: "FISHCOM: Optimalisasi Limbah Ikan sebagai Bahan Baku Kompos Organik untuk Pertanian Berkelanjutan pada Lahan Basa",
+    section: "academic",
+    type: "Research",
+    status: "finished",
+    featured: true,
+    priority: false,
+    firstWritten: "2026-03-01",
+    wordCount: 6504,
+    language: "Indonesian",
+    summary:
+      "This experimental study examines whether fish viscera from the Pantai Baron fish auction site in Gunungkidul can be fermented into liquid organic fertiliser. Over 14 days, it tracks the product’s acidity and physical characteristics, then assesses its suitability as an environmentally friendly way to manage fishery waste. The paper concludes that the resulting fertiliser has characteristics that support its use as an organic fertiliser and could contribute to more sustainable agriculture.",
+    tags: {
+      subject: ["agriculture", "environmental-science"],
+      topic: ["fish-waste", "liquid-organic-fertilizer", "sustainable-agriculture", "waste-management"],
+      characterFictional: [],
+      characterReal: [],
+    },
+    pdf: { path: null, lastEdited: "2026-12-09T20:38:27+07:00" },
+    docxPath: "/academic-writing/fishcom-optimalisasi-limbah-ikan-kompos-organik.docx",
+    googleDocUrl: "https://docs.google.com/document/d/1R0dAcxLPMbcEnnX94fn_tGCD5EA6XCZ5N7tAJ9ujUc0/edit?usp=sharing",
+    otherVersions: [],
+    sources: [],
+    rights: "All rights reserved",
+  },
+  {
     slug: "cerita-tanpa-judul",
     title: "Cerita Tanpa Judul",
     section: "creative",
+    type: "Short story",
     status: "ongoing",
     featured: true,
     priority: false,
@@ -381,6 +418,7 @@ export function formatFirstWritten(date) {
 export function entryMeta(entry) {
   return [
     entry.status === "ongoing" ? STATUSES.ongoing : null,
+    entry.type,
     `First written: ${formatFirstWritten(entry.firstWritten)}`,
     `Full text: ${entry.language}`,
     formatWordCount(entry.wordCount),
@@ -399,6 +437,7 @@ export function entryMeta(entry) {
     if (slugs.has(w.slug)) throw new Error(`${where}: duplicate slug`);
     slugs.add(w.slug);
     if (!SECTIONS[w.section]) throw new Error(`${where}: section must be one of ${Object.keys(SECTIONS).join(", ")}`);
+    if (typeof w.type !== "string" || !w.type.trim()) throw new Error(`${where}: type is required`);
     if (w.status !== null && !STATUSES[w.status]) throw new Error(`${where}: status must be finished, ongoing or null`);
     if (!LANGUAGE_CODES[w.language]) throw new Error(`${where}: language must be one of ${Object.keys(LANGUAGE_CODES).join(", ")}`);
     if (!/^\d{4}-(0[1-9]|1[0-2])(?:-(0[1-9]|[12]\d|3[01]))?$/.test(w.firstWritten ?? "")) {
@@ -407,9 +446,14 @@ export function entryMeta(entry) {
     if (!Number.isInteger(w.wordCount) || w.wordCount <= 0) throw new Error(`${where}: wordCount must be a positive integer`);
     if (!w.summary?.trim()) throw new Error(`${where}: summary is required`);
     const expectedPdfPath = `/${w.section}-writing/${w.slug}.pdf`;
-    if (w.pdf?.path !== expectedPdfPath) throw new Error(`${where}: pdf.path must be ${expectedPdfPath}`);
+    if (w.pdf?.path !== null && w.pdf?.path !== expectedPdfPath) throw new Error(`${where}: pdf.path must be ${expectedPdfPath} or null`);
     if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+07:00$/.test(w.pdf?.lastEdited ?? "")) {
       throw new Error(`${where}: pdf.lastEdited must be ISO 8601 with the +07:00 offset`);
+    }
+    if (!w.pdf?.path && !w.docxPath && !w.googleDocUrl) throw new Error(`${where}: a PDF, DOCX or Google Docs copy is required`);
+    const expectedDocxPath = `/${w.section}-writing/${w.slug}.docx`;
+    if (w.docxPath && w.docxPath !== expectedDocxPath) {
+      throw new Error(`${where}: docxPath must be ${expectedDocxPath}`);
     }
     for (const key of Object.keys(w.tags ?? {})) {
       if (!GROUP_KEYS.includes(key)) throw new Error(`${where}: unknown tag group "${key}"`);

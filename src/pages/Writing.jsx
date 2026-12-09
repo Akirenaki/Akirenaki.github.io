@@ -34,11 +34,12 @@ const CATEGORY_INFO = {
 // YYYY-MM, which Date.parse reads as the first of that month.
 const byTitle = (a, b) => a.title.localeCompare(b.title);
 const ORDER_OPTIONS = [
-  { id: "last-edited", label: "Content last edited", compare: (a, b) => Date.parse(b.pdf.lastEdited) - Date.parse(a.pdf.lastEdited) || byTitle(a, b) },
-  { id: "first-created", label: "First created", compare: (a, b) => Date.parse(b.firstWritten) - Date.parse(a.firstWritten) || byTitle(a, b) },
+  { id: "last-edited", label: "Content last edited", compare: (a, b) => Date.parse(a.pdf.lastEdited) - Date.parse(b.pdf.lastEdited) },
+  { id: "first-created", label: "First created", compare: (a, b) => Date.parse(a.firstWritten) - Date.parse(b.firstWritten) },
   { id: "title", label: "Title", compare: byTitle },
 ];
 const ORDERINGS = Object.fromEntries(ORDER_OPTIONS.map((option) => [option.id, option]));
+const DEFAULT_DIRECTIONS = { "last-edited": "desc", "first-created": "desc", title: "asc" };
 
 export function meta() {
   return buildMeta({ title: "Writing", description: "Academic writing, creative writing and personal notes by Renee Astraea.", path: "/writing" });
@@ -54,6 +55,7 @@ export function Writing() {
   const navigate = useNavigate();
   const [panelOpen, setPanelOpen] = useState(false);
   const [orderBy, setOrderBy] = useState("last-edited");
+  const [sortDirection, setSortDirection] = useState("desc");
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => { setHydrated(true); }, []);
   const categories = hydrated ? categoriesFromParams(params) : [];
@@ -62,7 +64,10 @@ export function Writing() {
   const filterCategories = categories.filter((c) => c !== "notes");
   const facets = usedFilterTree(filterCategories);
   const noteOnly = categories.length === 1 && categories[0] === "notes";
-  const visible = writing.filter((entry) => activeCategories.includes(entry.section) && matches(entry, selected)).sort(ORDERINGS[orderBy].compare);
+  const visible = writing.filter((entry) => activeCategories.includes(entry.section) && matches(entry, selected)).sort((a, b) =>
+    ORDERINGS[orderBy].compare(a, b) * (sortDirection === "desc" ? -1 : 1) ||
+      (orderBy === "title" ? 0 : byTitle(a, b)),
+  );
   const notesMatch = selectionCount(selected) === 0 ? notes : [];
   const countCategory = (category) => (category === "notes" ? notesMatch.length : writing.filter((entry) => entry.section === category && matches(entry, selected)).length);
   const categoryCount = (category) => categories.includes(category) ? categories.filter((x) => x !== category) : [...categories, category];
@@ -104,7 +109,7 @@ export function Writing() {
       {CATEGORIES.map((category) => <a key={category} href={`#${CATEGORY_INFO[category].id}`} onClick={() => jump(category)} className="inline-flex items-center gap-2.5 font-medium text-ink-soft transition-colors hover:text-accent-deep"><WritingEmblem id={(category === "notes" ? NOTES_SECTION : SECTIONS[category]).emblem} size="nav" /><span className="underline decoration-blush underline-offset-4 hover:decoration-accent-deep">{CATEGORY_INFO[category].label}</span></a>)}
     </nav>
 
-    {!noteOnly && <div className="mt-6 flex flex-wrap items-center gap-2" role="group" aria-label="Order writing"><span className="mr-1 text-xs font-medium uppercase tracking-wide text-ink-soft">Order by:</span>{ORDER_OPTIONS.map((option) => <button key={option.id} type="button" onClick={() => setOrderBy(option.id)} aria-pressed={orderBy === option.id} className={`rounded-full px-3 py-1 text-xs font-medium ${orderBy === option.id ? "bg-accent-deep text-paper" : "border border-blush/70 bg-surface/80 text-ink-soft"}`}>{option.label}</button>)}<InfoTooltip content="“Content last edited” is the date the file was last committed to the site’s repository, not necessarily the date the content itself was last changed."><span className="text-xs text-ink-soft underline decoration-dotted underline-offset-4">About this date</span></InfoTooltip></div>}
+    {!noteOnly && <div className="mt-6 flex flex-wrap items-center gap-2" role="group" aria-label="Order writing"><span className="mr-1 text-xs font-medium uppercase tracking-wide text-ink-soft">Order by:</span>{ORDER_OPTIONS.map((option) => <button key={option.id} type="button" onClick={() => { setOrderBy(option.id); setSortDirection(DEFAULT_DIRECTIONS[option.id]); }} aria-pressed={orderBy === option.id} className={`rounded-full px-3 py-1 text-xs font-medium ${orderBy === option.id ? "bg-accent-deep text-paper" : "border border-blush/70 bg-surface/80 text-ink-soft"}`}>{option.label}</button>)}<button type="button" onClick={() => setSortDirection((direction) => direction === "desc" ? "asc" : "desc")} aria-label={`Sort direction: ${sortDirection === "desc" ? "descending" : "ascending"}`} aria-pressed={sortDirection === "desc"} className="rounded-full border border-blush/70 bg-surface/80 px-3 py-1 text-xs font-medium text-ink-soft">{sortDirection === "desc" ? "Descending ↓" : "Ascending ↑"}</button><InfoTooltip content="“Content last edited” is the date the file was last committed to the site’s repository, not necessarily the date the content itself was last changed."><span className="text-xs text-ink-soft underline decoration-dotted underline-offset-4">About this date</span></InfoTooltip></div>}
 
     <div className="mt-6 border-y border-blush/70 py-4" role="group" aria-label="Filter writing">
       <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by category"><span className="mr-1 text-xs font-medium uppercase tracking-wide text-ink-soft">Filter by category:</span>

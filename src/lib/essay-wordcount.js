@@ -3,7 +3,7 @@
 // (the leading H1), the reference list and any URLs excluded; whitespace-
 // separated tokens containing a letter or a digit.
 //
-// Plain JavaScript with no imports, so Node scripts (scripts/check-essays.mjs)
+// Plain JavaScript with no imports, so Node scripts (scripts/check-writing.mjs)
 // and the browser build can both load it.
 
 // The reference list starts at the first heading with one of these names.

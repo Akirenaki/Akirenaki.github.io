@@ -56,3 +56,12 @@ test("only ongoing pieces carry a status label", () => {
   assert.ok(!entryMeta(finished).includes("Finished"));
   assert.ok(!entryMeta({ ...finished, status: null }).includes("Finished"));
 });
+
+test("writing subtype labels appear without changing the existing sections", () => {
+  const research = writing.find((w) => w.slug === "fishcom-optimalisasi-limbah-ikan-kompos-organik");
+  assert.equal(research.section, "academic");
+  assert.equal(research.type, "Research");
+  assert.ok(entryMeta(research).includes("Research"));
+  assert.equal(story.type, "Short story");
+  assert.ok(entryMeta(story).includes("Short story"));
+});

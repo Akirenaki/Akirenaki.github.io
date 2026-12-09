@@ -13,6 +13,7 @@ export function meta() {
 }
 
 const yesNo = (flag) => [flag ? "Yes" : "No"];
+const SCALE_RANK = { mini: 0, standard: 1, flagship: 2 };
 
 // One entry per filter group, in display order. `values(project)` returns the
 // values a project has for that group. Options are built from the data in
@@ -64,6 +65,7 @@ export function Work() {
   const [selected, setSelected] = useState(EMPTY);
   const [panelOpen, setPanelOpen] = useState(false);
   const [orderBy, setOrderBy] = useState("scale");
+  const [sortDirection, setSortDirection] = useState("desc");
 
   const options = useMemo(
     () =>
@@ -80,9 +82,11 @@ export function Work() {
     GROUPS.every((g) => g.key === skipKey || matchesGroup(project, g, selected[g.key]));
 
   const visible = projects.filter((p) => matches(p)).sort((a, b) => {
-    if (orderBy === "title") return a.title.localeCompare(b.title);
-    const scaleRank = { flagship: 0, standard: 1, mini: 2 };
-    return scaleRank[a.scale] - scaleRank[b.scale] || a.title.localeCompare(b.title);
+    const comparison = orderBy === "title"
+      ? a.title.localeCompare(b.title)
+      : SCALE_RANK[a.scale] - SCALE_RANK[b.scale];
+    return comparison * (sortDirection === "desc" ? -1 : 1) ||
+      (orderBy === "title" ? 0 : a.title.localeCompare(b.title));
   });
   const activeCount = GROUPS.reduce((n, g) => n + selected[g.key].length, 0);
   const secondaryActiveCount = GROUPS.filter((g) => g.key !== "scale").reduce(
@@ -132,7 +136,10 @@ export function Work() {
             <button
               key={option.id}
               type="button"
-              onClick={() => setOrderBy(option.id)}
+              onClick={() => {
+                setOrderBy(option.id);
+                setSortDirection(option.id === "title" ? "asc" : "desc");
+              }}
               aria-pressed={orderBy === option.id}
               className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                 orderBy === option.id
@@ -143,6 +150,15 @@ export function Work() {
               {option.label}
             </button>
           ))}
+          <button
+              type="button"
+              onClick={() => setSortDirection((direction) => direction === "desc" ? "asc" : "desc")}
+              aria-label={`Sort direction: ${sortDirection === "desc" ? "descending" : "ascending"}`}
+              aria-pressed={sortDirection === "desc"}
+              className="rounded-full border border-blush/70 bg-surface/80 px-3 py-1 text-xs font-medium text-ink-soft transition-colors hover:border-accent-deep hover:text-accent-deep"
+            >
+              {sortDirection === "desc" ? "Descending ↓" : "Ascending ↑"}
+          </button>
         </div>
 
         {/* Clean, streamlined filter toolbar */}
