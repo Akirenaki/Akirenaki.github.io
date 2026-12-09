@@ -42,12 +42,12 @@ of the repository first, then run it with `assets-src` as the new folder.
   `assets-src/credentials/<category>-<name>.jpg`  
   *Example:* `assets-src/credentials/certification-python.png`
 
-- **Framed crests (SVG):**  
-  `assets-src/credentials/education-<name>.svg` (square, 240 x 240 viewBox)  
-  The two education crests (`education-sma-negeri-1-yogyakarta.svg`, `education-harvardx-cs50x.svg`) are vectors with a picture frame drawn into the file, so they keep their contrast on the pale page. `build-images.mjs` copies `.svg` files across unchanged (no WebP/JPEG pair), and the data file references the `.svg` path directly. Any text in them is outlined, so they do not depend on installed fonts.
+- **Education crests (SVG):**  
+  `assets-src/credentials/education-<name>.svg` (square, 186 x 186 viewBox)  
+  The two education crests (`education-sma-negeri-1-yogyakarta.svg`, `education-harvardx-cs50x.svg`) are vectors holding the artwork only, with its own background colour filling the square. The picture frame around them is not in the file: it is HTML and CSS (`src/components/PictureFrame.jsx`, styles under `.picture-frame` in `src/index.css`), so it keeps their contrast on the pale page and can be restyled without touching the SVGs. `build-images.mjs` copies `.svg` files across unchanged (no WebP/JPEG pair), and the data file references the `.svg` path directly. Any text in them is outlined, so they do not depend on installed fonts.
 
 - **Experience logos (screenshots) and any other `education-*` / `experience-*` image:**  
   `assets-src/credentials/experience-<name>.png` (or `.jpg`)  
-  Drop the screenshot in as it is. `npm run images` (so also `npm run dev` and `npm run build`) first runs `scripts/vectorize-sources.mjs`, which traces flat logos into a small SVG with the same basename, points the `/assets/...` references in `src/` at it, and moves the original into `assets-archive/` (git-ignored, safe to empty). Photos and scans do not trace cleanly, so they stay raster and go through the normal WebP/JPG pipeline. Run `npm run images:vectorize -- --dry-run` to preview. An `.svg` that already exists beside a raster of the same name (such as the hand-framed crests) is never overwritten.
+  Drop the screenshot in as it is. `npm run images` (so also `npm run dev` and `npm run build`) first runs `scripts/vectorize-sources.mjs`, which traces flat logos into a small SVG with the same basename, points the `/assets/...` references in `src/` at it, and moves the original into `assets-archive/` (git-ignored, safe to empty). Photos and scans do not trace cleanly, so they stay raster and go through the normal WebP/JPG pipeline. Run `npm run images:vectorize -- --dry-run` to preview. An `.svg` that already exists beside a raster of the same name (such as the hand-edited crests) is never overwritten.
 
 > Note: `<slug>` matches the `slug` property of your project in `src/data/projects.js`.

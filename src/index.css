@@ -172,6 +172,74 @@
     font-family: "Amiri", "Geeza Pro", "Noto Naskh Arabic", "Segoe UI", serif;
     font-size: 1.15em;
   }
+
+  /* -------------------------------------------------------------
+     Picture frame (src/components/PictureFrame.jsx), used for the
+     education crests on the About page.
+     The proportions come from the old 240-unit SVG frame, so the
+     look is unchanged. One unit is 1/240 of the frame's width,
+     written in container-query units (cqw), so the whole frame
+     scales with the width the caller gives it. To restyle it, change
+     the colours and unit counts here; nothing else needs to move.
+       16 units  moulding (four bevelled sides)
+        2 units  blush ring
+      1.6 units  mat bevel
+      7.4 units  mat
+      186 units  image            (16 + 2 + 1.6 + 7.4 = 27 a side)
+     ------------------------------------------------------------- */
+  .picture-frame {
+    --u: calc(100cqw / 240);
+    /* The four faces of the moulding are lit from the top left. */
+    --frame-top: #4a4163;
+    --frame-left: #352e49;
+    --frame-right: #16121f;
+    --frame-bottom: #0f0c16;
+    --frame-edge: rgb(107 97 136 / 0.55); /* hairline highlight on the outer top and left */
+    --frame-ring: var(--color-blush, #eebcdc);
+    --mat: #f7e8f0;
+    --mat-light: #ffffff;
+    --mat-shade: #ddb9cf;
+    position: relative;
+    container-type: inline-size;
+  }
+  /* The hairline sits on the wrapper rather than the moulding, so it always
+     follows the frame's real outer edge. Browsers round border widths down to
+     whole device pixels, and anything sized from the same units can overshoot. */
+  .picture-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 1px 1px 0 var(--frame-edge);
+    pointer-events: none;
+  }
+
+  /* Borders with four different colours meet in mitred corners, which is
+     exactly how a real moulding looks, so no extra markup is needed. */
+  .picture-frame__moulding {
+    padding: calc(2 * var(--u)); /* shows the ring colour below */
+    border: calc(16 * var(--u)) solid;
+    border-color: var(--frame-top) var(--frame-right) var(--frame-bottom) var(--frame-left);
+    background: var(--frame-ring);
+  }
+
+  .picture-frame__mat {
+    position: relative;
+    padding: calc(7.4 * var(--u));
+    border: calc(1.6 * var(--u)) solid;
+    border-color: var(--mat-light) var(--mat-shade) var(--mat-shade) var(--mat-light);
+    background: var(--mat);
+  }
+  /* A soft shadow on the image's top and left edges, as if it sat just below the mat. */
+  .picture-frame__mat::after {
+    content: "";
+    position: absolute;
+    inset: calc(6.8 * var(--u)) calc(7.4 * var(--u)) calc(7.4 * var(--u)) calc(6.8 * var(--u));
+    box-shadow: inset calc(1.2 * var(--u)) calc(1.2 * var(--u)) 0 rgb(0 0 0 / 0.28);
+    pointer-events: none;
+  }
+  .picture-frame picture {
+    display: block;
+  }
 }
 
 /* Printing an essay (Ctrl+P, and scripts/build-pdfs.mjs, which prints the entry

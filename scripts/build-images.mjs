@@ -20,9 +20,10 @@
 // through `whiteToAlpha` below and are written as a .png + .webp pair, both
 // with an alpha channel, instead of the usual .jpg + .webp.
 //
-// Vector sources (.svg, currently the two framed education crests) need no
+// Vector sources (.svg, currently the two education crests) need no
 // resizing or re-encoding, so they are copied across unchanged to the same
-// relative path. The picture frame is part of the SVG itself.
+// relative path. The picture frame around them is not part of the SVG: it is
+// built from HTML and CSS (src/components/PictureFrame.jsx).
 //
 // The favicons are derived from that same logo (see `buildFavicons` below),
 // so they have no source file of their own.

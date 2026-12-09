@@ -2,6 +2,7 @@ import { profile } from "../data/profile";
 import { experience } from "../data/experience";
 import { awards, certifications, technicalStack, testScores } from "../data/awards";
 import { PlaceholderImage } from "../components/PlaceholderMedia";
+import { PictureFrame } from "../components/PictureFrame";
 import { InfoTooltip } from "../components/InfoTooltip";
 import { buildMeta } from "../lib/seo";
 
@@ -169,9 +170,11 @@ export function About() {
             {profile.education.map((edu) => (
               <div key={edu.institution} className="flex flex-col gap-4 sm:flex-row">
                 {edu.image && (
-                  <div className="w-36 shrink-0 self-start">
-                    <PlaceholderImage src={edu.image} alt={`${edu.institution} crest`} aspect="1/1" />
-                  </div>
+                  <PictureFrame
+                    src={edu.image}
+                    alt={`${edu.institution} crest`}
+                    className="w-36 shrink-0 self-start"
+                  />
                 )}
                 <div className="min-w-0 flex-1">
                   <p className="font-medium text-ink">{edu.institution}</p>

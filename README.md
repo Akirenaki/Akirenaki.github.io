@@ -345,7 +345,7 @@ build-time validation used by the application.
    `scripts/build-images.mjs` uses Sharp to resize them into
    `public/assets/` and creates WebP plus browser fallback formats. The logo
    is converted from a white background to transparency, and favicons are
-   derived from it. `.svg` sources (the framed education crests) are copied
+   derived from it. `.svg` sources (the education crests) are copied
    across unchanged. Everything in `public/assets/` except `fonts/` and its
    README, plus `public/favicon.ico`, is regenerated on every `dev` and
    `build` and is git-ignored: commit only `assets-src/`. The widths live in

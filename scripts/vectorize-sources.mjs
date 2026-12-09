@@ -24,7 +24,7 @@
 //      assets-archive/ whenever you like.
 //
 // An .svg that already exists beside a raster of the same name (such as the
-// hand-framed education crests) is never overwritten; the pair is skipped with a
+// hand-edited education crests) is never overwritten; the pair is skipped with a
 // warning so the two files cannot fight over one output name.
 //
 // Tracing is done by imagetracerjs (pure JavaScript, no native binary beyond
