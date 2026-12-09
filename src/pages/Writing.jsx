@@ -7,8 +7,22 @@ import { TagLabel } from "../components/TagLabel";
 import { CATEGORIES, EMPTY_SELECTION, countFor, matches, paramsFromSelection, selectionCount, selectionFromParams, categoriesFromParams, usedFilterTree } from "../lib/writing-filter";
 import { FACETS, TAGS_BY_ID } from "../data/writing-taxonomy";
 import { InfoTooltip } from "../components/InfoTooltip";
+import { WritingEmblem } from "../components/WritingEmblem";
 import { notes } from "../lib/notes";
 import { buildMeta } from "../lib/seo";
+
+// One heading block per section: a heavy rule, then the plain name, its emblem, the
+// decorative name and a one-line explainer. The plain name stays the primary label.
+function SectionHeader({ id, section }) {
+  return <div className="border-t-2 border-ink pt-6">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+      <h2 id={`${id}-heading`} className="font-display text-3xl font-medium text-ink">{section.label}</h2>
+      <WritingEmblem id={section.emblem} className="text-ink-soft" />
+      <span className="font-display text-lg italic text-ink-soft/70">{section.decorativeName}</span>
+    </div>
+    <p className="mt-2 mb-5 max-w-xl text-sm leading-relaxed text-ink-soft">{section.description}</p>
+  </div>;
+}
 
 const CATEGORY_INFO = {
   academic: { label: "Academic Writing", id: "academic-writing" },
@@ -85,9 +99,9 @@ export function Writing() {
     <h1 className="font-display text-4xl font-medium text-ink">Writing</h1>
     <p className="mt-3 max-w-xl text-ink-soft">Essays, stories and personal notes: a record of ideas, imagination and reflection.</p>
 
-    <nav aria-label="Jump to a writing section" className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-blush/70 py-3 text-sm">
+    <nav aria-label="Jump to a writing section" className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 border-y border-blush/70 py-3.5 text-[15px]">
       <span className="text-xs font-medium uppercase tracking-wide text-ink-soft">Jump to section</span>
-      {CATEGORIES.map((category) => <a key={category} href={`#${CATEGORY_INFO[category].id}`} onClick={() => jump(category)} className="font-medium text-ink-soft underline decoration-blush underline-offset-4 transition-colors hover:text-accent-deep hover:decoration-accent-deep">{CATEGORY_INFO[category].label}<span aria-hidden="true" className="ml-1 text-xs">↓</span></a>)}
+      {CATEGORIES.map((category) => <a key={category} href={`#${CATEGORY_INFO[category].id}`} onClick={() => jump(category)} className="inline-flex items-center gap-2.5 font-medium text-ink-soft transition-colors hover:text-accent-deep"><WritingEmblem id={(category === "notes" ? NOTES_SECTION : SECTIONS[category]).emblem} size="nav" /><span className="underline decoration-blush underline-offset-4 hover:decoration-accent-deep">{CATEGORY_INFO[category].label}</span></a>)}
     </nav>
 
     {!noteOnly && <div className="mt-6 flex flex-wrap items-center gap-2" role="group" aria-label="Order writing"><span className="mr-1 text-xs font-medium uppercase tracking-wide text-ink-soft">Order by:</span>{ORDER_OPTIONS.map((option) => <button key={option.id} type="button" onClick={() => setOrderBy(option.id)} aria-pressed={orderBy === option.id} className={`rounded-full px-3 py-1 text-xs font-medium ${orderBy === option.id ? "bg-accent-deep text-paper" : "border border-blush/70 bg-surface/80 text-ink-soft"}`}>{option.label}</button>)}<InfoTooltip content="“Content last edited” is the date the file was last committed to the site’s repository, not necessarily the date the content itself was last changed."><span className="text-xs text-ink-soft underline decoration-dotted underline-offset-4">About this date</span></InfoTooltip></div>}
@@ -105,19 +119,19 @@ export function Writing() {
       </>}
     </div>
 
-    <div className="mt-10 flex flex-col gap-12">
+    <div className="mt-12 flex flex-col gap-16">
       {["academic", "creative"].map((category) => {
         if (!activeCategories.includes(category)) return null;
         const entries = visible.filter((entry) => entry.section === category);
         const section = SECTIONS[category];
         return <section id={CATEGORY_INFO[category].id} key={category} aria-labelledby={`${CATEGORY_INFO[category].id}-heading`}>
-          <div className="mb-2 flex flex-wrap items-baseline gap-x-3"><h2 id={`${CATEGORY_INFO[category].id}-heading`} className="font-display text-2xl font-medium text-ink">{section.label}</h2><span className="font-display text-lg italic text-ink-soft/70">{section.decorativeName}</span></div>
-          {entries.length ? <div className="border-b border-blush">{entries.map((entry) => <WritingCard key={entry.slug} entry={entry} />)}</div> : <p className="border-b border-blush py-5 text-sm text-ink-soft">Nothing is here yet.</p>}
+          <SectionHeader id={CATEGORY_INFO[category].id} section={section} />
+          {entries.length ? <div>{entries.map((entry) => <WritingCard key={entry.slug} entry={entry} />)}</div> : <p className="border-t border-blush py-5 text-sm text-ink-soft">Nothing is here yet.</p>}
         </section>;
       })}
       {activeCategories.includes("notes") && <section id={CATEGORY_INFO.notes.id} aria-labelledby="personal-notes-heading">
-        <div className="mb-2 flex flex-wrap items-baseline gap-x-3"><h2 id="personal-notes-heading" className="font-display text-2xl font-medium text-ink">{NOTES_SECTION.label}</h2><span className="font-display text-lg italic text-ink-soft/70">{NOTES_SECTION.decorativeName}</span></div>
-        {notesMatch.length ? <div>{notesMatch.map((note) => <NoteItem key={note.id} note={note} />)}</div> : <p className="border-b border-blush py-5 text-sm text-ink-soft">Nothing is here yet.</p>}
+        <SectionHeader id={CATEGORY_INFO.notes.id} section={NOTES_SECTION} />
+        {notesMatch.length ? <div className="border-t border-blush">{notesMatch.map((note) => <NoteItem key={note.id} note={note} />)}</div> : <p className="border-t border-blush py-5 text-sm text-ink-soft">Nothing is here yet.</p>}
       </section>}
     </div>
   </div></section>;

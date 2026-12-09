@@ -74,10 +74,26 @@
 import { FACETS, GROUP_KEYS, TAGS_BY_ID } from "./writing-taxonomy.js";
 
 export const SECTIONS = {
-  academic: { label: "Academic Writing", decorativeName: "Nous Temple" },
-  creative: { label: "Creative Writing", decorativeName: "Land of the Dreams" },
+  academic: {
+    label: "Academic Writing",
+    decorativeName: "Nous Temple",
+    emblem: "key-of-nous",
+    description: "Academic essays, research and analysis, and other academic writing.",
+  },
+  creative: {
+    label: "Creative Writing",
+    decorativeName: "Land of the Dreams",
+    emblem: "halo-of-dream",
+    description: "Short stories, poems, and other imaginative writing.",
+  },
 };
-export const NOTES_SECTION = { key: "notes", label: "Personal Notes", decorativeName: "Eden of Blessed Insight" };
+export const NOTES_SECTION = {
+  key: "notes",
+  label: "Personal Notes",
+  decorativeName: "Eden of Blessed Insight",
+  emblem: "quill-of-insight",
+  description: "Insight that come to mind, which I think are worth sharing and preserving.",
+};
 
 export const STATUSES = {
   finished: "Finished",
