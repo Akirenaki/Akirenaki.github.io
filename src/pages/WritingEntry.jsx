@@ -10,6 +10,7 @@ import {
 import { FACETS, TAGS_BY_ID } from "../data/writing-taxonomy";
 import { TagLabel } from "../components/TagLabel";
 import { InfoTooltip } from "../components/InfoTooltip";
+import { DocumentBody } from "../components/DocumentBody";
 import { essayHtml } from "../lib/essay-text";
 import { articleJsonLd, breadcrumbJsonLd, pageUrl, SITE_URL, buildMeta } from "../lib/seo";
 
@@ -186,6 +187,9 @@ export function WritingEntry() {
             <div className="essay-prose" dangerouslySetInnerHTML={{ __html: textHtml }} />
           </section>
         )}
+
+        {/* No Markdown text but a PDF: embed it where the device can show it, else a download notice. */}
+        {!textHtml && pdfHref && <DocumentBody entry={entry} pdfHref={pdfHref} />}
 
         {versions.length > 0 && (
           <section aria-labelledby="other-versions" className="mt-14 print:hidden">

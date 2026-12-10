@@ -55,8 +55,12 @@
 // The full text is normally src/writing/<section folder>/<slug>.md
 // (src/writing/academic-writing/ or src/writing/creative-writing/, by `section`; see
 // lib/writing-source.js), rendered on the entry page (see lib/essay-text.js).
-// For documents with formatting that Markdown cannot preserve, use docxPath and
-// googleDocUrl instead. Markdown wordCount values are checked by scripts/check-writing.mjs.
+// For documents with formatting that Markdown cannot preserve (cover pages, tables, page
+// numbering), skip the Markdown file, commit the PDF under the matching public folder and set
+// pdf.path. The entry page then embeds that PDF on devices that can show one inline, and
+// shows a notice with a download button on the rest (components/DocumentBody.jsx,
+// lib/pdf-embed.js). docxPath and googleDocUrl are still offered alongside as buttons.
+// Markdown wordCount values are checked by scripts/check-writing.mjs.
 //   otherVersions  [{ label, language, url, embedUrl?, note }]. Versions not shown
 //                above (translations, alternative drafts). A version without a
 //                `url` is not rendered, so a missing link never shows as a dead
@@ -322,7 +326,7 @@ export const writing = [
       characterFictional: [],
       characterReal: [],
     },
-    pdf: { path: null, lastEdited: "2026-12-09T20:38:27+07:00" },
+    pdf: { path: "/academic-writing/fishcom-optimalisasi-limbah-ikan-kompos-organik.pdf", lastEdited: "2026-12-09T20:38:27+07:00" },
     docxPath: "/academic-writing/fishcom-optimalisasi-limbah-ikan-kompos-organik.docx",
     googleDocUrl: "https://docs.google.com/document/d/1R0dAcxLPMbcEnnX94fn_tGCD5EA6XCZ5N7tAJ9ujUc0/edit?usp=sharing",
     otherVersions: [],

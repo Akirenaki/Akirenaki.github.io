@@ -5,9 +5,9 @@ import { EMBLEMS } from "../data/writing-emblems";
 // rather than boxed to one common size. Class names are written out in full so
 // Tailwind can see them.
 const SIZES = {
-  "key-of-nous": { heading: "h-8", nav: "h-[18px]" },
-  "quill-of-insight": { heading: "w-[4.5rem]", nav: "w-9" },
-  "halo-of-dream": { heading: "h-9", nav: "h-5" },
+  "key-of-nous": { heading: "h-8", nav: "h-[18px]", panel: "h-20" },
+  "quill-of-insight": { heading: "w-[4.5rem]", nav: "w-9", panel: "w-40" },
+  "halo-of-dream": { heading: "h-9", nav: "h-5", panel: "h-24" },
 };
 
 // Purely decorative: hidden from assistive technology, never focusable.
