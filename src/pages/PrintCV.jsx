@@ -15,6 +15,10 @@ import {
 } from "../data/cv";
 import { isLikelyInAppBrowser } from "../utils/browserDetect";
 import { SITE_URL } from "../lib/seo";
+import { projects } from "../data/projects";
+import { awards, certifications } from "../data/awards";
+import { experience } from "../data/experience";
+import { ContentGate } from "../components/ContentGate";
 
 function PrinterIcon({ className = "h-4 w-4" }) {
   return (
@@ -203,7 +207,8 @@ export function PrintCV() {
         <section aria-labelledby="cv-projects">
           <h2 id="cv-projects" className="cv-h2">Selected Projects &amp; Research</h2>
           {cvProjects.map((entry) => (
-            <div key={entry.slug} className="cv-entry">
+            <ContentGate key={entry.slug} item={projects.find((project) => project.slug === entry.slug)} title={entry.title}>
+            <div className="cv-entry">
               <div className="cv-head">
                 <p className="cv-head-main">
                   <a href={caseStudyUrl(entry.slug)}>{entry.title}</a>
@@ -225,6 +230,7 @@ export function PrintCV() {
               </div>
               <Bullets items={entry.bullets} />
             </div>
+            </ContentGate>
           ))}
         </section>
 
@@ -232,10 +238,12 @@ export function PrintCV() {
           <h2 id="cv-service" className="cv-h2">Teaching, Leadership &amp; Service</h2>
           {cvExperience.map((role) =>
             role.group ? (
-              <div key={role.org} className="cv-entry">
+              <ContentGate key={role.org} item={experience.find((item) => item.title === role.sourceTitle)} title={role.org}>
+              <div className="cv-entry">
                 <p className="cv-group-title">{role.org}</p>
                 {role.group.map((sub) => (
-                  <div key={sub.title} className="cv-subentry">
+                  <ContentGate key={sub.title} item={experience.find((item) => item.title === role.sourceTitle)?.children?.find((item) => item.title === sub.sourceTitle)} title={sub.title}>
+                  <div className="cv-subentry">
                     <div className="cv-head">
                       <p className="cv-head-main" style={{ fontWeight: 400 }}>
                         <strong style={{ fontWeight: 700 }}>{sub.title}</strong>
@@ -244,14 +252,18 @@ export function PrintCV() {
                     </div>
                     <Bullets items={sub.bullets} />
                   </div>
+                  </ContentGate>
                 ))}
               </div>
+              </ContentGate>
             ) : (
-              <div key={role.title} className="cv-entry">
+              <ContentGate key={role.title} item={experience.find((item) => item.title === role.sourceTitle)} title={role.title}>
+              <div className="cv-entry">
                 <EntryHead title={role.title} date={role.date} />
                 <p className="cv-role">{role.org}</p>
                 <Bullets items={role.bullets} />
               </div>
+              </ContentGate>
             ),
           )}
         </section>
@@ -260,20 +272,26 @@ export function PrintCV() {
           <h2 id="cv-awards" className="cv-h2">Awards &amp; Selected Credentials</h2>
           <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
             {cvAwards.map((award) => (
-              <li key={`${award.title}-${award.date}`} className="cv-head" style={{ marginTop: "2pt", breakInside: "avoid" }}>
-                <p>
-                  <strong>{award.title}</strong>, {award.detail}
-                </p>
-                <p className="cv-date">{award.date}</p>
+              <li key={`${award.title}-${award.date}`} style={{ listStyle: "none" }}>
+                <ContentGate item={awards.find((item) => item.title === award.sourceTitle)} title={award.title}>
+                  <div className="cv-head" style={{ marginTop: "2pt", breakInside: "avoid" }}>
+                    <p>
+                      <strong>{award.title}</strong>, {award.detail}
+                    </p>
+                    <p className="cv-date">{award.date}</p>
+                  </div>
+                </ContentGate>
               </li>
             ))}
           </ul>
+          <ContentGate item={certifications.find((item) => item.onCV)} title={cvCertification.title}>
           <div className="cv-head" style={{ marginTop: "5pt", breakInside: "avoid" }}>
             <p>
               <strong>Selected certification:</strong> {cvCertification.title} — {cvCertification.issuer}
             </p>
             <p className="cv-date">{formatCvDate(cvCertification.date)}</p>
           </div>
+          </ContentGate>
         </section>
 
         <section aria-labelledby="cv-skills">
@@ -284,6 +302,10 @@ export function PrintCV() {
             </p>
           ))}
         </section>
+
+        <p className="cv-line" style={{ marginTop: "8pt", fontSize: "7.5pt", color: "#555" }}>
+          © {new Date().getFullYear()} {profile.namePreferred} ({profile.nameLegal}). All rights reserved. This CV may not be copied or redistributed without permission.
+        </p>
       </div>
     </div>
   );

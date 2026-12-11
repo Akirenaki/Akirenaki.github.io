@@ -1,9 +1,12 @@
+import { useEffect } from "react";
 import { profile } from "../data/profile";
 import { experience } from "../data/experience";
 import { awards, certifications, technicalStack, testScores } from "../data/awards";
 import { PlaceholderImage } from "../components/PlaceholderMedia";
 import { PictureFrame } from "../components/PictureFrame";
 import { InfoTooltip } from "../components/InfoTooltip";
+import { ContentGate } from "../components/ContentGate";
+import { useGlobalLocks } from "../components/useGlobalLocks";
 import { buildMeta } from "../lib/seo";
 
 const SECTIONS = [
@@ -54,6 +57,12 @@ function RoleText({ role }) {
 // logos get only a hairline border (see the Experience block), because they are
 // flat screenshots whose own background would otherwise melt into the page.
 export function About() {
+  const { onRead } = useGlobalLocks();
+
+  useEffect(() => {
+    onRead("about", "about");
+  }, [onRead]);
+
   return (
     <section className="px-5 py-16 md:px-8 md:py-24">
       <div className="mx-auto max-w-3xl">
@@ -150,13 +159,15 @@ export function About() {
               );
               return (
                 <li key={c.title} className="min-w-0">
-                  {c.credentialUrl ? (
-                    <a href={c.credentialUrl} target="_blank" rel="noreferrer" aria-label={`Open credential for ${c.title}`}>
-                      {card}
-                    </a>
-                  ) : (
-                    card
-                  )}
+                  <ContentGate item={c} title={c.title}>
+                    {c.credentialUrl ? (
+                      <a href={c.credentialUrl} target="_blank" rel="noreferrer" aria-label={`Open credential for ${c.title}`}>
+                        {card}
+                      </a>
+                    ) : (
+                      card
+                    )}
+                  </ContentGate>
                 </li>
               );
             })}
@@ -254,7 +265,8 @@ export function About() {
             <div className="absolute bottom-2 left-[7px] top-2 w-px bg-blush" aria-hidden="true" />
             <div className="flex flex-col gap-8">
               {experience.map((role) => (
-                <div key={role.title}>
+                <ContentGate key={role.title} item={role} title={role.title}>
+                <div>
                   <div className="relative flex flex-col gap-4 pl-6 sm:flex-row sm:pl-8">
                     <span
                       className="absolute left-0 top-1.5 h-3.5 w-3.5 rounded-full border-2 border-paper bg-accent-deep"
@@ -283,12 +295,15 @@ export function About() {
                             className="absolute -left-[26px] top-2 h-2.5 w-2.5 rounded-full border-2 border-accent-deep bg-paper"
                             aria-hidden="true"
                           />
-                          <RoleText role={child} />
+                          <ContentGate item={child} title={child.title}>
+                            <RoleText role={child} />
+                          </ContentGate>
                         </li>
                       ))}
                     </ul>
                   )}
                 </div>
+                </ContentGate>
               ))}
             </div>
           </div>
@@ -299,7 +314,8 @@ export function About() {
           <h2 className="font-display text-2xl font-medium text-ink">Awards &amp; competitions</h2>
           <div className="mt-5 flex flex-col gap-6">
             {awards.map((award) => (
-              <div key={award.title} className="flex flex-col gap-4 sm:flex-row">
+              <ContentGate key={award.title} item={award} title={award.title}>
+              <div className="flex flex-col gap-4 sm:flex-row">
                 {award.image && (
                   (award.imageLink || award.credentialUrl) ? (
                     <a
@@ -346,6 +362,7 @@ export function About() {
                   {award.detail && <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{award.detail}</p>}
                 </div>
               </div>
+              </ContentGate>
             ))}
           </div>
         </div>

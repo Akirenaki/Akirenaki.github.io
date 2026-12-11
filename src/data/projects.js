@@ -23,6 +23,8 @@
 // Optional fields:
 //   highlight  one line of recognition shown on the card ("Top 5 finalist ...")
 //   scaleNote  one line on the case-study page about why the project is that size
+//   readFirst  optional lock requirements for its card and case study. See
+//              lib/content-locks.js for the supported requirement types.
 //
 // summary = short card text (what it is + the problem it addresses). It is also
 // the page's meta description, so keep it to a few sentences.

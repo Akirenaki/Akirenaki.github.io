@@ -1,6 +1,7 @@
 import { StrictMode, useEffect } from "react";
 import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation } from "react-router";
 import { CorruptedScreen } from "./components/CorruptedScreen";
+import { GlobalLocksProvider } from "./components/GlobalLocks";
 import "./index.css";
 
 // Layout wraps both the page (the default export below) and any error
@@ -80,8 +81,10 @@ function Analytics() {
 export default function Root() {
   return (
     <StrictMode>
-      <Analytics />
-      <Outlet />
+      <GlobalLocksProvider>
+        <Analytics />
+        <Outlet />
+      </GlobalLocksProvider>
     </StrictMode>
   );
 }

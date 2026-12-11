@@ -1,8 +1,12 @@
+import { useEffect } from "react";
 import { Link, useParams } from "react-router";
 import { projects, SCALES } from "../data/projects";
 import { ProjectMedia } from "../components/ProjectMedia";
 import { TechStack } from "../components/TechStack";
 import { ScaleBadge } from "../components/ScaleBadge";
+import { ContentGate } from "../components/ContentGate";
+import { useGlobalLocks } from "../components/useGlobalLocks";
+import { isContentOpen } from "../lib/content-locks";
 import { buildMeta, breadcrumbJsonLd, pageUrl, SITE_URL } from "../lib/seo";
 
 // meta() gets `params` directly - the same :slug the component reads via
@@ -32,6 +36,11 @@ export function meta({ params }) {
 export function ProjectCaseStudy() {
   const { slug } = useParams();
   const project = projects.find((p) => p.slug === slug);
+  const { progress, onRead } = useGlobalLocks();
+
+  useEffect(() => {
+    if (project && isContentOpen(project, progress)) onRead("work", project.slug);
+  }, [project, progress, onRead]);
 
   if (!project) {
     return (
@@ -45,6 +54,7 @@ export function ProjectCaseStudy() {
   }
 
   return (
+    <ContentGate item={project} title={project.title}>
     <article className="px-5 py-16 md:px-8 md:py-24">
       <div className="mx-auto max-w-3xl">
         <Link to="/work" className="text-sm text-ink-soft hover:text-accent-deep">
@@ -144,6 +154,7 @@ export function ProjectCaseStudy() {
         </div>
       </div>
     </article>
+    </ContentGate>
   );
 }
 

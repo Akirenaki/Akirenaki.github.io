@@ -6,6 +6,9 @@
 // file exists the page shows a "Photo pending" placeholder. Optional
 // `imageLink` sets the destination when the award image is clicked; otherwise
 // the image links to `credentialUrl` when available.
+// An item can also carry `readFirst` to gate its About-page entry. Add a
+// unique `lockId` whenever `readFirst` is set. See lib/content-locks.js
+// for the supported requirement types.
 export const awards = [
   {
     title: "OSIFOG / BIRST 2026 (Level III, International) - Silver Tier, Rank 16",

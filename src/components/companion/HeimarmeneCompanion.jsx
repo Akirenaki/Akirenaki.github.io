@@ -44,8 +44,9 @@ import {
 } from "../../lib/companion-position";
 import { COMPANION_QUESTIONS, GROUPS, QUESTIONS_BY_ID } from "../../data/companion";
 import { RIPPLES_BY_ID } from "../../data/past-reverie";
-import { emptyProgress, isRippleOpen, markRead } from "../../lib/past-reverie-locks";
+import { isContentOpen } from "../../lib/content-locks";
 import { PastReverie } from "./PastReverie";
+import { useGlobalLocks } from "../useGlobalLocks";
 
 const POSITION_KEY = "heimarmene-position-v1";
 const SLOW_KEY = "heimarmene-3d-slow-v1";
@@ -177,7 +178,7 @@ function QuestionsTab({ closePanel, reverie }) {
   function pick(id) {
     // A sealed ripple cannot be picked, whatever the interface shows.
     const ripple = RIPPLES_BY_ID.get(id);
-    if (ripple && !(reverie.unlocked && isRippleOpen(ripple, reverie.progress))) return;
+    if (ripple && !(reverie.unlocked && isContentOpen(ripple, reverie.progress))) return;
     reverie.onRead("question", id);
     setHistory((current) => [...current.filter((x) => x !== id), id]);
     setShowAll(false);
@@ -187,7 +188,7 @@ function QuestionsTab({ closePanel, reverie }) {
   // open (data/past-reverie.js), and have no follow-ups.
   const resolveRipple = (id) => {
     const ripple = RIPPLES_BY_ID.get(id);
-    return ripple && reverie.unlocked && isRippleOpen(ripple, reverie.progress) ? ripple : undefined;
+    return ripple && reverie.unlocked && isContentOpen(ripple, reverie.progress) ? ripple : undefined;
   };
   const exchanges = history
     .map((id) => QUESTIONS_BY_ID.get(id) ?? resolveRipple(id))
@@ -484,6 +485,7 @@ function CompanionPanel({ prefs, update, close, onResetPosition, onResetPanelSiz
 export function HeimarmeneCompanion() {
   const { prefs, ready, update } = useCompanionPrefs();
   const location = useLocation();
+  const { progress: reverieProgress, onRead } = useGlobalLocks();
   const panelId = useId();
   const helpId = useId();
 
@@ -508,9 +510,6 @@ export function HeimarmeneCompanion() {
   // Held here, above the conditionally mounted panel, so the collection stays
   // open while Heimarmene is closed and reopened. Memory only: a reload relocks it.
   const [reverieUnlocked, setReverieUnlocked] = useState(false);
-  // What the visitor has read so far, for the locks on individual ripples
-  // (lib/past-reverie-locks.js). Memory only, like the unlock above.
-  const [reverieProgress, setReverieProgress] = useState(emptyProgress);
 
   const dockRef = useRef(null);
   const wanderRef = useRef(null);
@@ -581,12 +580,6 @@ export function HeimarmeneCompanion() {
     const interval = window.setInterval(place, 200);
     return () => window.clearInterval(interval);
   }, [introVisible, open]);
-
-  // Opening an essay page counts towards the locks on ripples.
-  useEffect(() => {
-    const match = /^\/writing\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/.exec(location.pathname);
-    if (match) setReverieProgress((current) => markRead(current, "essay", match[1]));
-  }, [location.pathname]);
 
   useEffect(() => {
     if (previousPath.current === location.pathname) return;
@@ -912,7 +905,7 @@ export function HeimarmeneCompanion() {
                 unlocked: reverieUnlocked,
                 onUnlock: () => setReverieUnlocked(true),
                 progress: reverieProgress,
-                onRead: (kind, id) => setReverieProgress((current) => markRead(current, kind, id)),
+                onRead,
               }}
             />
           </div>

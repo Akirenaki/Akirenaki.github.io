@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { ProjectMedia } from "./ProjectMedia";
 import { TechStack } from "./TechStack";
 import { ScaleBadge } from "./ScaleBadge";
+import { ContentGate } from "./ContentGate";
 
 // size="lg" is used for exactly one featured slot per row so the grid reads
 // as curated rather than a uniform card kit - see Home.jsx / Work.jsx.
@@ -12,6 +13,7 @@ export function ProjectCard({ project, size = "md" }) {
   const isMini = project.scale === "mini";
 
   return (
+    <ContentGate item={project} title={project.title} className={isLarge ? "md:col-span-2" : ""}>
     <article
       className={`group flex flex-col overflow-hidden border border-blush bg-surface transition-colors hover:border-accent-deep ${
         isLarge ? "md:col-span-2" : ""
@@ -79,5 +81,6 @@ export function ProjectCard({ project, size = "md" }) {
         </div>
       </div>
     </article>
+    </ContentGate>
   );
 }

@@ -405,12 +405,17 @@ scripts/             Image, sitemap, essay-check, and PDF build tools
 
 ## V. Legal notes
 
-- This repository does not currently include a `LICENSE` file. Do not assume
-  that the source code, writing, photography, credentials, or personal
-  information may be reused without permission.
-- Essay text, profile information, project descriptions, and visual assets are
-  personal or third-party material. Confirm ownership and attribution before
-  copying or redistributing them.
+- The website's source code is licensed under the MIT licence (`LICENSE`).
+  Writing, project descriptions, profile and CV information, images and other
+  personal content are **all rights reserved** and are not covered by that
+  licence. `CONTENT-NOTICE.md` lists exactly which files fall on each side;
+  the footer tooltip on the site summarises the same split.
+- Third-party material (fonts, icon paths, dependencies, and certificates or
+  logos issued by other organisations) keeps its own licence or ownership.
+- To use this repository as a template, replace the content listed in
+  `CONTENT-NOTICE.md` with your own before publishing. The template marker on
+  GitHub does not change any licence, and anyone who generates a repository
+  from it receives every file in the default branch.
 - External links (including Formspree, Google Docs, social networks, project
   demos, and repositories) are third-party services. Their availability,
   privacy practices, and terms are outside this repository.

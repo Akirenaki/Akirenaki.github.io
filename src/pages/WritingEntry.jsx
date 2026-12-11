@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Link, useParams } from "react-router";
 import {
   LANGUAGE_CODES,
@@ -13,6 +14,9 @@ import { InfoTooltip } from "../components/InfoTooltip";
 import { DocumentBody } from "../components/DocumentBody";
 import { essayHtml } from "../lib/essay-text";
 import { articleJsonLd, breadcrumbJsonLd, pageUrl, SITE_URL, buildMeta } from "../lib/seo";
+import { ContentGate } from "../components/ContentGate";
+import { useGlobalLocks } from "../components/useGlobalLocks";
+import { isContentOpen } from "../lib/content-locks";
 
 // Same pattern as ProjectCaseStudy: meta() reads the :slug from `params`, so the
 // tags are baked into each prerendered file. Falls back to the site default for
@@ -48,6 +52,11 @@ const withBase = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\//, "")
 export function WritingEntry() {
   const { slug } = useParams();
   const entry = writing.find((w) => w.slug === slug);
+  const { progress, onRead } = useGlobalLocks();
+
+  useEffect(() => {
+    if (entry && isContentOpen(entry, progress)) onRead("writing", entry.slug);
+  }, [entry, progress, onRead]);
 
   if (!entry) {
     return (
@@ -83,6 +92,7 @@ export function WritingEntry() {
   );
 
   return (
+    <ContentGate item={entry} title={entry.title}>
     <article className="px-5 py-16 md:px-8 md:py-24 print:p-0">
       <div className="mx-auto max-w-3xl print:max-w-none">
         <Link to="/writing" className="text-sm text-ink-soft hover:text-accent-deep print:hidden">
@@ -273,6 +283,7 @@ export function WritingEntry() {
         )}
       </div>
     </article>
+    </ContentGate>
   );
 }
 

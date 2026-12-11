@@ -1,7 +1,8 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { projects, isLive, hasRepo, SCALES } from "../data/projects";
 import { ProjectCard } from "../components/ProjectCard";
 import { buildMeta } from "../lib/seo";
+import { useGlobalLocks } from "../components/useGlobalLocks";
 
 export function meta() {
   return buildMeta({
@@ -62,10 +63,15 @@ function CloseIcon({ className = "h-3 w-3" }) {
 }
 
 export function Work() {
+  const { onRead } = useGlobalLocks();
   const [selected, setSelected] = useState(EMPTY);
   const [panelOpen, setPanelOpen] = useState(false);
   const [orderBy, setOrderBy] = useState("scale");
   const [sortDirection, setSortDirection] = useState("desc");
+
+  useEffect(() => {
+    onRead("work", "work");
+  }, [onRead]);
 
   const options = useMemo(
     () =>

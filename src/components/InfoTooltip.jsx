@@ -17,8 +17,8 @@ export function InfoTooltip({ children, content, interactiveTrigger = false }) {
     const triggerRect = trigger.getBoundingClientRect();
     const tooltipHeight = tooltip.getBoundingClientRect().height;
     const left = Math.max(20, Math.min(triggerRect.left, viewportWidth - 20 - tooltipWidth));
-    const above = triggerRect.top - tooltipHeight - 8;
-    const top = above >= 8 ? above : triggerRect.bottom + 8;
+    const above = triggerRect.top - tooltipHeight;
+    const top = above >= 8 ? above : triggerRect.bottom;
 
     setPosition({ left, top, maxWidth });
   }

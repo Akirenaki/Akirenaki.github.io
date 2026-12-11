@@ -104,6 +104,7 @@
   .info-tooltip:hover .info-tooltip-content,
   .info-tooltip:focus-within .info-tooltip-content {
     opacity: 1;
+    pointer-events: auto;
     transform: translateY(0);
   }
 

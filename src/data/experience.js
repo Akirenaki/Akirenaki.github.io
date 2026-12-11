@@ -1,3 +1,5 @@
+// An item can carry `readFirst` to gate its About-page entry. Add a unique
+// `lockId` whenever `readFirst` is set; nested child roles work the same way.
 export const experience = [
   {
     title: "Astronomy Olympiad Mentor",

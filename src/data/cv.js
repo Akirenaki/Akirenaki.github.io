@@ -161,6 +161,7 @@ export const LINK_LABELS = {
 // the event's funding, not an amount raised or managed personally.
 export const cvExperience = [
   {
+    sourceTitle: "Astronomy Olympiad Mentor",
     title: "Astronomy Olympiad Mentor",
     org: "SMA Negeri 1 Yogyakarta",
     date: "July 2026 – Present",
@@ -170,6 +171,7 @@ export const cvExperience = [
     ],
   },
   {
+    sourceTitle: "Competitive Academic Representative",
     title: "Astronomy Olympiad Class Member & School Representative",
     org: "SMA Negeri 1 Yogyakarta",
     date: "July 2024 – August 2026",
@@ -178,9 +180,11 @@ export const cvExperience = [
     ],
   },
   {
+    sourceTitle: "Community Advocacy & Liturgical Communications Officer - POH 1445 H",
     org: "Pengurus Oeamat Harian (POH) — School Student Organisation",
     group: [
       {
+        sourceTitle: "Community Advocacy & Liturgical Communications Officer - POH 1445 H",
         title: "Community Advocacy & Liturgical Communications Officer",
         date: "November 2024 – Present",
         bullets: [
@@ -188,6 +192,7 @@ export const cvExperience = [
         ],
       },
       {
+        sourceTitle: "Supply Chain & Distribution Chief - GIAT 1446 H",
         title: "Supply Chain & Distribution Chief, GIAT 1446 H",
         date: "May 2025 – June 2025",
         bullets: [
@@ -195,6 +200,7 @@ export const cvExperience = [
         ],
       },
       {
+        sourceTitle: "Master of Ceremonies - GRT 1446 H",
         title: "Master of Ceremonies, GRT 1446 H",
         date: "February 2025 – March 2025",
         bullets: [
@@ -218,6 +224,7 @@ function dateKey(text = "") {
 export const cvAwards = awards
   .filter((award) => award.cv !== false)
   .map((award, index) => ({
+    sourceTitle: award.title,
     title: award.cv?.title ?? award.title,
     detail: award.cv?.detail ?? award.issuer,
     date: formatCvDate(award.date),
@@ -225,7 +232,7 @@ export const cvAwards = awards
     index,
   }))
   .sort((a, b) => b.key - a.key || a.index - b.index)
-  .map(({ title, detail, date }) => ({ title, detail, date }));
+  .map(({ sourceTitle, title, detail, date }) => ({ sourceTitle, title, detail, date }));
 
 const cvCertifications = certifications.filter((certification) => certification.onCV);
 if (cvCertifications.length !== 1) {

@@ -71,8 +71,12 @@
 //                When null the section is not rendered (no dead links).
 //   sources      four or five key references, plain text. Omitted from the page
 //                when empty.
-//   rights       one-line notice; keep in step with the site footer unless a
-//                licence is chosen for that piece.
+//   rights       one-line notice shown on the entry page. The default matches
+//                the site-wide rule in CONTENT-NOTICE.md (writing is all rights
+//                reserved). Change it only if a different licence is
+//                deliberately chosen for that piece.
+//   readFirst    optional lock requirements: arrays named questions, writings,
+//                work, about, and/or sites. See lib/content-locks.js.
 //
 // The writing index orders by newest `pdf.lastEdited` by default ("Content last
 // edited"), or by newest `firstWritten` ("First created"), or alphabetically by
@@ -143,7 +147,7 @@ export const writing = [
       "HoYoverse, ‘Truth Amongst the Pages of Purana’, Genshin Impact, Version Luna VII",
       "HoYoverse, ‘Where the Boat of Consciousness Lies’, Genshin Impact, Version 3.2",
     ],
-    rights: "All rights reserved",
+    rights: "© Renee Astraea. All rights reserved",
   },
   {
     slug: "gender-analysis-middle-way",
@@ -169,7 +173,7 @@ export const writing = [
     googleDocUrl: "https://docs.google.com/document/d/1vZzpQCYP4Pf7bGEqacgNBI1Z3k7A5ZqZMwfuJf_-_nI/edit?usp=sharing",
     // The supplied document has no reference list, so there is nothing to show yet.
     sources: [],
-    rights: "All rights reserved",
+    rights: "© Renee Astraea. All rights reserved",
   },
   {
     slug: "quran-barrier-between-two-seas",
@@ -207,7 +211,7 @@ export const writing = [
       "Pliny the Elder, Natural History, on the Bosphorus currents",
       "Ibn Kathir, tafsir of 55:19",
     ],
-    rights: "All rights reserved",
+    rights: "© Renee Astraea. All rights reserved",
   },
   {
     slug: "artificial-consciousness-nature-of-mind",
@@ -249,7 +253,7 @@ export const writing = [
       "G. Tononi and C. Koch, ‘Consciousness: Here, There and Everywhere?’ (2015)",
       "B. Milinkovic and J. Aru, ‘On Biological and Artificial Consciousness: A Case for Biological Computationalism’ (2026)",
     ],
-    rights: "All rights reserved",
+    rights: "© Renee Astraea. All rights reserved",
   },
   {
     slug: "response-seven-heavens-universe-of-angels",
@@ -274,7 +278,7 @@ export const writing = [
     otherVersions: [],
     googleDocUrl: 'https://docs.google.com/document/d/13gl4IWrYuKGjJxRLMHAtM5eb5-O1INSBP-TUfWEV7yY/edit?usp=sharing',
     sources: [],
-    rights: "All rights reserved",
+    rights: "© Renee Astraea. All rights reserved",
   },
   {
     slug: "politik-kambing-hitam-krisis-akuntabilitas",
@@ -305,7 +309,7 @@ export const writing = [
       "Human Rights Watch, ‘Indonesia: Surge in abuse against LGBT students’ (2026)",
       "Komnas Perempuan, ‘Mendesak penghentian persekusi dan penegakan hukum atas kekerasan terhadap transpuan’ (2026)",
     ],
-    rights: "All rights reserved",
+    rights: "© Renee Astraea. All rights reserved",
   },
   {
     slug: "fishcom-optimalisasi-limbah-ikan-kompos-organik",
@@ -331,7 +335,7 @@ export const writing = [
     googleDocUrl: "https://docs.google.com/document/d/1R0dAcxLPMbcEnnX94fn_tGCD5EA6XCZ5N7tAJ9ujUc0/edit?usp=sharing",
     otherVersions: [],
     sources: [],
-    rights: "All rights reserved",
+    rights: "© Renee Astraea. All rights reserved",
   },
   {
     slug: "cerita-tanpa-judul",
@@ -361,7 +365,7 @@ export const writing = [
     otherVersions: [],
     googleDocUrl: "https://docs.google.com/document/d/1IvrucgJN8r4nBDFZwTPUBVOnKeleRKmvkzirZ9Gv3OI/edit?usp=sharing",
     sources: [],
-    rights: "All rights reserved",
+    rights: "© Renee Astraea. All rights reserved",
   },
 ];
 

@@ -8,7 +8,7 @@ export const profile = {
 
   // Shown on Home, About and the printable CV. One value, so the three
   // pages cannot drift apart. Delete this line to remove it everywhere.
-  pronouns: "she/they/he",
+  pronouns: "she/they",
 
   tagline: "If they do not call me a Heretic, how can they be deemed righteous?",
   roleSummary: "Aspiring Astrophysicist, Independent Web Developer, Human Rights Activist",
@@ -52,7 +52,7 @@ export const profile = {
   // assets-src/credentials/ (see README, "Adding and Uploading Media").
   education: [
     {
-      institution: "SMA Negeri 1 Yogyakarta · AMS Afd. A",
+      institution: "SMA Negeri 1 Yogyakarta",
       degree: "High School Diploma",
       graduation: "May 2027",
       dateLabel: "Expected May 2027",

@@ -21,17 +21,18 @@
 //   answer()  returns { text, links }, the same shape as data/companion.js.
 //             `text` is plain text. A link is { label, to } for a page on this
 //             site or { label, href } for an external address.
-//   readFirst optional lock, by id only (see lib/past-reverie-locks.js):
+//   readFirst optional content lock, by id only (see lib/content-locks.js):
 //               readFirst: {
 //                 questions: [],  // ripple ids, or public question ids from companion.js
-//                 essays: [],     // slugs from data/writing.js
-//                 sites: [],      // keys of RIPPLE_SITES below
+//                 writings: [],  // slugs from data/writing.js or personal-note ids
+//                 work: [],      // project slugs or "work" for the Work index
+//                 about: [],     // "about" for the About page
+//                 sites: [],     // keys of data/lock-sites.js
 //               }
-//             Everything listed must be done before the ripple opens. Any of
-//             the three lists may be left out. A question counts once it has
-//             been picked, an essay once its page has been opened, a site once
-//             its link has been clicked (honour system). Progress lives in
-//             memory only, so a reload starts again.
+//             Everything listed must be done before the ripple opens. A
+//             question counts once picked; a writing, work or About page counts
+//             when opened; a site counts when its link is clicked. Progress is
+//             an honour system, lives in memory, and resets on reload.
 //
 // Ripples are independent of each other's answers: there is deliberately no
 // `related` field. Locks are the only link between them.
@@ -39,13 +40,9 @@
 // then add new ripples to the `ripples` array. 
 // The order of ripples in the array is the order they appear in the interface.
 
-import { findLockProblems, findSiteProblems } from "../lib/past-reverie-locks.js";
-import { writing } from "./writing.js";
-
-// Websites a ripple can ask the visitor to open first, by id. Shown as a link in
-// the sealed ripple's checklist. Example:
-//   "some-site": { label: "Name shown to the visitor", href: "https://example.org/page" },
-export const RIPPLE_SITES = {};
+import { findContentLockProblems, findSiteProblems } from "../lib/content-locks.js";
+import { LOCK_SITES } from "./lock-sites.js";
+import { projects } from "./projects.js";
 
 export const PAST_REVERIE = {
   access: {
@@ -61,7 +58,7 @@ export const PAST_REVERIE = {
       id: "ripple-01",
       question: "What is this section about?",
       answer: () => ({
-        text: "“This is Renee speaking—not Heimarmene. In this questions, lies secrets that I wish my comrades would know, yet often would be to dangerous for the world to know.”",
+        text: "“This is Renee speaking—not Heimarmene. This section is full of secrets, that I want my comrades to know, but which I cannot reveal to the world yet, because of how dangreous the consequences are.”",
         links: [],
       }),
     },
@@ -70,7 +67,11 @@ export const PAST_REVERIE = {
       question: "What do you think defines a woman?",
       answer: () => ({
         text: "“The category ‘woman’ is not reducible to a single necessary-and-sufficient biological property that cleanly includes all cis women while simultaenously exclude trans women.”",
-        links: [],
+        links: [
+          {
+            label: "Gender Analysis Essay from the Lens of the Middle Way",
+            to: "/writing/gender-analysis-middle-way",}
+        ],
       }),
     },
     {
@@ -78,12 +79,16 @@ export const PAST_REVERIE = {
       question: "So, What is your gender identity?",
       readFirst: {
         questions: ["ripple-02"],
-        essays: ["gender-analysis-middle-way"],
+        writings: ["gender-analysis-middle-way"],
         sites: [],
       },
       answer: () => ({
-        text: "“Regardless, there is also the conventional truth: I am a non-binary trans woman and I use she/they pronouns; the ‘he’ pronoun is only for camouflage. ”",
-        links: [],
+        text: "“Though, in Buddhism, there is also the conventional truth. In fact, in a practical and soteriological sense, Nāgārjuna treats conventional truth as indispensable alongside ultimate truth, even though the two truths play different roles. I am a non-binary trans woman and I use she/they pronouns, meaning I am comfortable with being referred to using the pronouns she or her, lest it cause me distress.”",
+        links: [
+          {
+            label: "Wikipedia Page on Nāgārjuna",
+            to: "https://en.wikipedia.org/wiki/Nagarjuna",}
+        ],
       }),
     },
   ],
@@ -97,10 +102,11 @@ export const RIPPLES_BY_ID = new Map(PAST_REVERIE.ripples.map((r) => [r.id, r]))
 
 (function validatePastReverie() {
   const problems = [
-    ...findSiteProblems(RIPPLE_SITES),
-    ...findLockProblems(PAST_REVERIE.ripples, {
-      essaySlugs: new Set(writing.map((w) => w.slug)),
-      siteIds: new Set(Object.keys(RIPPLE_SITES)),
+    ...findSiteProblems(LOCK_SITES),
+    ...findContentLockProblems(PAST_REVERIE.ripples.map((ripple) => ({ ...ripple, kind: "question" })), {
+      work: new Set([...projects.map((project) => project.slug), "work"]),
+      about: new Set(["about"]),
+      site: new Set(Object.keys(LOCK_SITES)),
     }),
   ];
   if (problems.length > 0) throw new Error(`past-reverie.js: ${problems.join("; ")}`);
