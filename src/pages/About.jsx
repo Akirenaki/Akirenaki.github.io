@@ -81,7 +81,7 @@ export function About() {
           <span>{profile.location}</span>
           {profile.pronouns && (
             <span>
-              <InfoTooltip content="Pronouns are listed in order of preference: she/they/he means she is preferred over they, then he.">
+              <InfoTooltip content="Pronouns are listed in order of preference: she/they means she is preferred over they.">
                 Pronouns: {profile.pronouns}
               </InfoTooltip>
             </span>
@@ -151,8 +151,11 @@ export function About() {
                     <p className="truncate text-xs text-ink-soft">
                       {c.issuer} · {c.date}
                     </p>
-                    {c.credentialId && (
-                      <p className="mt-0.5 truncate font-mono text-xs text-accent-deep">{c.credentialId}</p>
+                    {(c.credentialId || c.credentialUrl) && (
+                      <p className="mt-0.5 break-all font-mono text-xs text-accent-deep">
+                        {c.credentialId ? "Credential ID: " : "Credential URL: "}
+                        {c.credentialId || c.credentialUrl}
+                      </p>
                     )}
                   </div>
                 </div>

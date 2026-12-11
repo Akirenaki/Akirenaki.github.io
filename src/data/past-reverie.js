@@ -19,7 +19,7 @@
 //             data/companion.js
 //   question  the text on the button, and the visitor's side of the exchange
 //   answer()  returns { text, links }, the same shape as data/companion.js.
-//             `text` is plain text. A link is { label, to } for a page on this
+//             `text` supports Markdown. A link is { label, to } for a page on this
 //             site or { label, href } for an external address.
 //   readFirst optional content lock, by id only (see lib/content-locks.js):
 //               readFirst: {
@@ -56,9 +56,9 @@ export const PAST_REVERIE = {
   ripples: [
     {
       id: "ripple-01",
-      question: "What is this section about?",
+      question: "What are Ripples of Past Reverie?",
       answer: () => ({
-        text: "“This is Renee speaking—not Heimarmene. This section is full of secrets, that I want my comrades to know, but which I cannot reveal to the world yet, because of how dangreous the consequences are.”",
+        text: "> This is Renee speaking—not Heimarmene. This section contains secrets I want my comrades to know, but cannot reveal to the world yet because the consequences could be dangerous.",
         links: [],
       }),
     },
@@ -66,28 +66,30 @@ export const PAST_REVERIE = {
       id: "ripple-02",
       question: "What do you think defines a woman?",
       answer: () => ({
-        text: "“The category ‘woman’ is not reducible to a single necessary-and-sufficient biological property that cleanly includes all cis women while simultaenously exclude trans women.”",
+        text: "> The category *woman* cannot be reduced to a single necessary-and-sufficient biological property that includes all cis women while excluding trans women.",
         links: [
           {
             label: "Gender Analysis Essay from the Lens of the Middle Way",
-            to: "/writing/gender-analysis-middle-way",}
+            to: "/writing/gender-analysis-middle-way",
+          },
         ],
       }),
     },
     {
       id: "ripple-03",
-      question: "So, What is your gender identity?",
+      question: "So, what is your gender identity?",
       readFirst: {
         questions: ["ripple-02"],
         writings: ["gender-analysis-middle-way"],
         sites: [],
       },
       answer: () => ({
-        text: "“Though, in Buddhism, there is also the conventional truth. In fact, in a practical and soteriological sense, Nāgārjuna treats conventional truth as indispensable alongside ultimate truth, even though the two truths play different roles. I am a non-binary trans woman and I use she/they pronouns, meaning I am comfortable with being referred to using the pronouns she or her, lest it cause me distress.”",
+        text: "> In Buddhism, conventional truth also matters. In a practical and soteriological sense, Nāgārjuna treats it as indispensable alongside ultimate truth, though the two truths play different roles.\n>\n> I am a non-binary trans woman and use she/they pronouns. I am comfortable with she/her pronouns; using other pronouns may cause me distress.",
         links: [
           {
-            label: "Wikipedia Page on Nāgārjuna",
-            to: "https://en.wikipedia.org/wiki/Nagarjuna",}
+            label: "Wikipedia page on Nāgārjuna",
+            href: "https://en.wikipedia.org/wiki/Nagarjuna",
+          },
         ],
       }),
     },

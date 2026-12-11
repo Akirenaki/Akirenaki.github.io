@@ -462,6 +462,31 @@
   border-radius: 9999px;
 }
 
+.companion-answer > * + * { margin-top: 0.65em; }
+.companion-answer ul,
+.companion-answer ol { padding-left: 1.4em; }
+.companion-answer ul { list-style: disc; }
+.companion-answer ol { list-style: decimal; }
+.companion-answer li + li { margin-top: 0.25em; }
+.companion-answer blockquote {
+  border-left: 2px solid var(--color-blush);
+  padding-left: 0.75em;
+  color: var(--color-ink-soft);
+}
+.companion-answer a {
+  color: var(--color-accent-deep);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+.companion-answer a:hover { text-decoration-thickness: 2px; }
+.companion-answer code {
+  border-radius: 0.2em;
+  background: color-mix(in oklab, var(--color-blush) 35%, transparent);
+  padding: 0.05em 0.25em;
+  font-family: var(--font-mono);
+}
+
 /* ---------------------------------------------------------------
    Ripples of Past Reverie - the gated section at the foot of Heimarmene's
    Questions tab (src/components/companion/PastReverie.jsx). Everything is

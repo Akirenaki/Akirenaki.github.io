@@ -16,7 +16,7 @@ const licenceSummary = (
       <strong>All rights reserved:</strong> the essays and notes, work and project write-ups, About text, the CV, profile details, photographs, logo and credential images. Please do not copy, republish or redistribute them without permission.
     </span>
     <span className="mt-1.5 block">
-      Brief quotation with credit is fine where the law allows it. Full details are in             
+      Brief quotation with credit is fine where the law allows it. Full details are in&nbsp;      
             <a
               href={LICENCE_NOTICE_URL}
               target="_blank"
@@ -43,14 +43,6 @@ export function Footer() {
                 Source code MIT; content all rights reserved.
               </span>
             </InfoTooltip>{" "}
-            <a
-              href={LICENCE_NOTICE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-accent-deep hover:underline"
-            >
-              Licence details
-            </a>
           </p>
           {typeof __BUILD_DATE__ !== "undefined" && __BUILD_DATE__ && (
             <p className="mt-0.5 text-xs text-ink-soft">

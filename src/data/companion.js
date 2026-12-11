@@ -10,7 +10,7 @@
 //   group     one of GROUPS below
 //   question  the text on the button, and the visitor's side of the exchange
 //   related   up to three ids offered as follow-ups after the answer
-//   answer()  returns { text, links }. `text` is plain text. Each link is
+//   answer()  returns { text, links }. `text` supports Markdown. Each link is
 //             { label, to } for a page on this site (a #section is fine) or
 //             { label, href } for an external address.
 
@@ -25,7 +25,7 @@ export const GROUPS = [
   { id: "work", label: "Projects" },
   { id: "writing", label: "Writing" },
   { id: "contact", label: "Contact" },
-  { id: "heimarmene", label: "About Heimarmene" },
+  { id: "heimarmene", label: "About Heimarmene and the Site" },
 ];
 
 const firstName = profile.namePreferred.split(" ")[0];
@@ -43,10 +43,10 @@ export const COMPANION_QUESTIONS = [
   {
     id: "about-page",
     group: "about",
-    question: "What is the About page about?",
+    question: "What can I find on the About page?",
     related: ["about-focus", "about-study", "about-tests"],
     answer: () => ({
-      text: "The About page brings together Renee's background, education, test scores, experience, awards and technical stack.",
+      text: "The About page brings together Renee's background, education, test scores, experience, awards, and technical stack.",
       links: [{ label: "Explore the About page", to: "/about" }],
     }),
   },
@@ -56,7 +56,7 @@ export const COMPANION_QUESTIONS = [
     question: `What does ${firstName} work on?`,
     related: ["work-start", "about-study", "contact-how"],
     answer: () => ({
-      text: `${profile.roleSummary.split(" | ").join(", ")}. The core areas are ${profile.coreDomains.join("; ")}.`,
+      text: `**Role:** ${profile.roleSummary.split(" | ").join(", ")}.\n\n**Core areas:** ${profile.coreDomains.join(", ")}.`,
       links: [{ label: "Read the About page", to: "/about" }],
     }),
   },
@@ -68,7 +68,7 @@ export const COMPANION_QUESTIONS = [
     answer: () => {
       const current = profile.education[0];
       return {
-        text: `${current.institution}: ${current.degree} (${current.dateLabel}). ${current.description}`,
+        text: `**${current.institution}** — ${current.degree} (${current.dateLabel}).\n\n${current.description}`,
         links: [{ label: "See education", to: "/about#education" }],
       };
     },
@@ -76,12 +76,12 @@ export const COMPANION_QUESTIONS = [
   {
     id: "about-tests",
     group: "about",
-    question: "What are the test scores?",
+    question: "What test scores are listed?",
     related: ["about-study", "about-tools", "contact-how"],
     answer: () => ({
       text: testScores
-        .map((t) => `${t.name}: ${t.value.toFixed(t.decimals)} out of ${t.max.toFixed(t.decimals)} (${t.date})`)
-        .join(". ") + ".",
+        .map((t) => `- **${t.name}:** ${t.value.toFixed(t.decimals)} out of ${t.max.toFixed(t.decimals)} (${t.date})`)
+        .join("\n"),
       links: [{ label: "See the section breakdown", to: "/about#test-scores" }],
     }),
   },
@@ -91,7 +91,7 @@ export const COMPANION_QUESTIONS = [
     question: "Which tools are used day to day?",
     related: ["work-start", "work-all", "about-focus"],
     answer: () => ({
-      text: `Daily: ${technicalStack.daily.join(", ")}.`,
+      text: `**Daily tools:** ${technicalStack.daily.join(", ")}.`,
       links: [{ label: "See the full stack", to: "/about#stack" }],
     }),
   },
@@ -101,7 +101,7 @@ export const COMPANION_QUESTIONS = [
     question: "What is the Work page about?",
     related: ["work-start", "work-cherenkov", "work-all"],
     answer: () => ({
-      text: `The Work page presents ${projects.length} project${projects.length === 1 ? "" : "s"} through summaries and case studies. You can browse and filter the projects by their details.`,
+      text: `The Work page presents ${projects.length} project${projects.length === 1 ? "" : "s"} as summaries and case studies. You can filter them by domain, type, framework, or language.`,
       links: [{ label: "Browse the Work page", to: "/work" }],
     }),
   },
@@ -113,7 +113,7 @@ export const COMPANION_QUESTIONS = [
     answer: () => {
       const big = getBigFeaturedProject();
       return {
-        text: `The lead project is “${big.title}”. Role: ${big.role}. ${lead(big.summary, 1)}`,
+        text: `**${big.title}**\n\n**Role:** ${big.role}\n\n${lead(big.summary, 1)}`,
         links: [{ label: "Open the case study", to: `/work/${big.slug}` }],
       };
     },
@@ -131,7 +131,7 @@ export const COMPANION_QUESTIONS = [
   {
     id: "work-astro",
     group: "work",
-    question: "What has been built with astronomical data?",
+    question: "Which project uses astronomical data?",
     related: ["work-cherenkov", "work-start", "about-tools"],
     answer: () => {
       const p = projectBySlug("astronomical-multi-catalog-identifier-matcher");
@@ -146,7 +146,7 @@ export const COMPANION_QUESTIONS = [
     answer: () => {
       const featured = projects.filter((p) => p.featured).length;
       return {
-        text: `${projects.length} projects so far, ${featured} of them featured. The Work page can be filtered by domain, type, framework and language.`,
+        text: `There are **${projects.length} projects**, including ${featured} featured. Filter them by domain, type, framework, or language.`,
         links: [{ label: "Browse all projects", to: "/work" }],
       };
     },
@@ -157,7 +157,7 @@ export const COMPANION_QUESTIONS = [
     question: "What is the Writing page about?",
     related: ["writing-about", "writing-start", "work-page"],
     answer: () => ({
-      text: "The Writing page brings together Academic Writing, Creative Writing and Personal Notes. Essays and stories have their own pages; notes appear in full on the Writing page.",
+      text: "The Writing page brings together *Academic Writing*, *Creative Writing*, and *Personal Notes*. Essays and stories have their own pages; notes appear in full on the Writing page.",
       links: [{ label: "Browse the Writing page", to: "/writing" }],
     }),
   },
@@ -172,7 +172,7 @@ export const COMPANION_QUESTIONS = [
       ].map((s) => s.toLowerCase());
       const list = subjects.length > 1 ? `${subjects.slice(0, -1).join(", ")} and ${subjects.at(-1)}` : subjects.join("");
       return {
-        text: `${writing.length} essays so far, covering ${list}. Each essay has its full text on its own page, with a PDF and a Google Docs link.`,
+        text: `The Writing collection has **${writing.length} entries**, covering ${list}. Essays and stories have their own pages, while personal notes appear in full on the Writing page.`,
         links: [{ label: "Browse the writing", to: "/writing" }],
       };
     },
@@ -185,7 +185,7 @@ export const COMPANION_QUESTIONS = [
     answer: () => {
       const big = getBigFeaturedWriting();
       return {
-        text: `The featured essay is “${big.title}” (${big.wordCount} words).`,
+        text: `The featured essay is **“${big.title}”** (${big.wordCount} words).`,
         links: [{ label: "Read the essay", to: `/writing/${big.slug}` }],
       };
     },
@@ -196,7 +196,7 @@ export const COMPANION_QUESTIONS = [
     question: "What is the Contact page about?",
     related: ["contact-how", "contact-elsewhere", "about-page"],
     answer: () => ({
-      text: "The Contact page has ways to reach Renee for professional inquiries or casual conversation, plus a message form.",
+      text: "The Contact page has ways to reach Renee for professional inquiries or casual conversation, along with a message form.",
       links: [{ label: "Open the Contact page", to: "/contact" }],
     }),
   },
@@ -206,7 +206,7 @@ export const COMPANION_QUESTIONS = [
     question: `How can I get in touch with ${firstName}?`,
     related: ["contact-elsewhere", "work-start", "writing-about"],
     answer: () => ({
-      text: `The quickest way is email: ${profile.contact.email}. The Contact page also has a message form.`,
+      text: `**Email:** ${profile.contact.email}\n\nThe Contact page also has a message form.`,
       links: [
         { label: "Open the Contact page", to: "/contact" },
         { label: "Send an email", href: `mailto:${profile.contact.email}` },
@@ -216,10 +216,10 @@ export const COMPANION_QUESTIONS = [
   {
     id: "contact-elsewhere",
     group: "contact",
-    question: "Where else can I find the work online?",
+    question: "Where can I find Renee's work online?",
     related: ["contact-how", "work-start", "about-tools"],
     answer: () => ({
-      text: "Code is on GitHub, data work is on Kaggle, and the professional profile is on LinkedIn.",
+      text: "Renee's code is on GitHub, data-analysis work is on Kaggle, and her professional profile is on LinkedIn.",
       links: [
         { label: "GitHub", href: profile.contact.github.url },
         { label: "Kaggle", href: profile.contact.kaggle.url },
@@ -233,7 +233,7 @@ export const COMPANION_QUESTIONS = [
     question: "What are you, Heimarmene?",
     related: ["heimarmene-reference", "about-focus", "contact-how"],
     answer: () => ({
-      text: "I, Heimarmene (she/her), am this portfolio's draggable interactive guide. I list pre-written questions about Renee, including her projects, her writing, and how to get in touch with her.",
+      text: "I’m Heimarmene (she/her), this portfolio’s draggable guide. I answer prewritten questions about Renee and the site, including her projects, writing, and ways to get in touch.",
       links: [
         { label: "Explore the About page", to: "/about" },
         { label: "Browse the projects", to: "/work" },
@@ -243,12 +243,12 @@ export const COMPANION_QUESTIONS = [
   {
     id: "heimarmene-reference",
     group: "heimarmene",
-    question: "What is the reference for Heimarmene?",
+    question: "What is Heimarmene named after?",
     related: ["heimarmene-what", "about-tools", "contact-how"],
     answer: () => ({
-      text: "Heimarmene is the predetermined, inescapable destiny of Teyvat imposed by the Heavenly Principles. Renee granted me this name because I can only answer prewritten answers",
+      text: "In *Genshin Impact*, Heimarmene is the predetermined fate of Teyvat imposed by the Heavenly Principles. Renee gave me this name because I can only provide prewritten answers.",
       links: [
-        { label: "Genshin Page on Heimarmene", href: "https://genshin-impact.fandom.com/wiki/Fate" },
+        { label: "Genshin Impact Wiki — Fate", href: "https://genshin-impact.fandom.com/wiki/Fate" },
       ],
     }),
   },
@@ -258,9 +258,24 @@ export const COMPANION_QUESTIONS = [
     question: "Where is the source code?",
     related: ["contact-elsewhere", "heimarmene-what", "about-tools"],
     answer: () => ({
-      text: "The source code for this portfolio is available on GitHub at https://github.com/Akirenaki/Akirenaki.github.io.",
+      text: "The source code for this portfolio is available on **GitHub**.",
       links: [
         { label: "Source Code on GitHub", href: "https://github.com/Akirenaki/Akirenaki.github.io" },
+      ],
+    }),
+  },
+  {
+    id: "heimarmene-license",
+    group: "heimarmene",
+    question: "What does this site's licence let me reuse?",
+    related: ["heimarmene-source", "heimarmene-what", "contact-elsewhere"],
+    answer: () => ({
+      text: "**Free to reuse (MIT licence):**\n\n- Components, layout, styling, and colour palette as written in code.\n- Scripts and build configuration.\n- Keep the copyright and MIT notice with any copy.\n\n**All rights reserved:** essays and notes, work and project write-ups, About text, the CV, profile details, photographs, logo, and credential images. Please do not copy, republish, or redistribute these without permission.\n\nBrief quotation with credit is fine where the law allows it. See the full licence notice in the repository.",
+      links: [
+        {
+          label: "Read the full licence notice",
+          href: "https://github.com/Akirenaki/Akirenaki.github.io/blob/main/CONTENT-NOTICE.md",
+        },
       ],
     }),
   },

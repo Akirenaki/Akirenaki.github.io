@@ -44,6 +44,7 @@ import {
 } from "../../lib/companion-position";
 import { COMPANION_QUESTIONS, GROUPS, QUESTIONS_BY_ID } from "../../data/companion";
 import { RIPPLES_BY_ID } from "../../data/past-reverie";
+import { companionMarkdownHtml } from "../../lib/companion-markdown";
 import { isContentOpen } from "../../lib/content-locks";
 import { PastReverie } from "./PastReverie";
 import { useGlobalLocks } from "../useGlobalLocks";
@@ -211,7 +212,10 @@ function QuestionsTab({ closePanel, reverie }) {
             <div key={q.id} ref={index === exchanges.length - 1 ? latestRef : undefined} className="scroll-mt-4 space-y-2">
               <p className="ml-8 rounded-xl rounded-br-sm bg-ink p-3 text-sm text-paper">{q.question}</p>
               <div className="mr-4 rounded-xl rounded-bl-sm border border-blush bg-paper p-3 text-sm text-ink">
-                <p className="whitespace-pre-wrap break-words">{a.text}</p>
+                <div
+                  className="companion-answer break-words"
+                  dangerouslySetInnerHTML={{ __html: companionMarkdownHtml(a.text) }}
+                />
                 <AnswerLinks links={a.links} onNavigate={closePanel} />
               </div>
             </div>
