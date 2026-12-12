@@ -11,6 +11,8 @@ server or database: structured data is stored in source files under `src/data/`,
 Markdown writing lives in `src/writing/`, and the build produces deployable HTML
 files and assets under `build/client/`.
 
+This repository is the source of truth for the clean placeholder-only starter template: https://github.com/Akirenaki/portfolio-template
+
 ## Table of contents
 
 1. [Short description](#i-short-description)
