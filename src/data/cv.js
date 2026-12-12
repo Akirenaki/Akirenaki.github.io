@@ -75,6 +75,14 @@ export const cvTestScores = testScores.map((test) => ({
 // is the order in projects.js.
 const CV_SCALES = ["flagship", "standard"];
 
+export const LINK_LABELS = {
+  repo: "Source Code",
+  demo: "Demo",
+  presentation: "Presentation",
+  document: "Report",
+  video: "Video",
+};
+
 // Optional condensed wording, keyed by project slug. `role` replaces the
 // broader role string in projects.js; `bullets` replace the automatic text;
 // `links` lists the project links to print, keyed by projects.js `links`
@@ -99,6 +107,7 @@ const cvProjectWording = {
     bullets: [
       "Designed and built a custom React portfolio and publishing platform, separating structured project and profile data from reusable page components.",
       "One data model powers project filters, case studies, page metadata, and the print-ready CV; the site also publishes essays as web pages and downloadable PDFs on GitHub Pages.",
+      "Built an allowlisted generator that creates a separate, placeholder-only GitHub Pages template while excluding personal content.",
     ],
   },
   fishcom: {
@@ -146,14 +155,6 @@ export const cvProjects = CV_SCALES.flatMap((scale) =>
     bullets: wording.bullets ?? automaticBullets(project),
   };
 });
-
-export const LINK_LABELS = {
-  repo: "Repository",
-  demo: "Demo",
-  presentation: "Presentation",
-  document: "Report",
-  video: "Video",
-};
 
 // Newest first. `group` entries are rendered under one organisation heading
 // with compact sub-entries, so the organisation is not repeated on every line.

@@ -73,7 +73,8 @@ function parseArgs(argv) {
 }
 
 const exists = async (p) => stat(p).then(() => true, () => false);
-const read = (rel, base = ROOT) => readFile(path.join(base, rel), "utf8");
+const read = async (rel, base = ROOT) =>
+  (await readFile(path.join(base, rel), "utf8")).replace(/\r\n/g, "\n");
 
 async function ensureOutDir(out, clean) {
   const rel = path.relative(ROOT, out);
@@ -133,7 +134,7 @@ function replaceExact(source, find, replacement, where, expected = 1) {
 
 async function edit(out, rel, fn) {
   const file = path.join(out, rel);
-  const before = await readFile(file, "utf8");
+  const before = (await readFile(file, "utf8")).replace(/\r\n/g, "\n");
   const after = fn(before, rel);
   await writeFile(file, after);
 }
@@ -143,10 +144,7 @@ async function edit(out, rel, fn) {
 const PLACEHOLDER_REPO = "https://github.com/YOUR-USERNAME/YOUR-REPO";
 
 const SUBSTITUTIONS = {
-  "react-router.config.js": (s, w) => replaceExact(s, "(akirenaki.github.io)", "(USERNAME.github.io)", w),
-  "vite.config.js": (s, w) => replaceExact(s, "(akirenaki.github.io)", "(USERNAME.github.io)", w),
   "src/lib/seo.js": (s, w) => {
-    s = replaceExact(s, "User Site (akirenaki.github.io)", "User Site (USERNAME.github.io)", w);
     s = replaceExact(s, 'export const SITE_ORIGIN = "https://akirenaki.github.io";', 'export const SITE_ORIGIN = "https://YOUR-USERNAME.github.io"; // TEMPLATE: set your own address', w);
     s = replaceExact(s, 'export const SITE_NAME = "Renee Astraea";', 'export const SITE_NAME = "Your Name"; // TEMPLATE: set your own name', w);
     const start = s.indexOf("      alternateName:");
@@ -298,7 +296,7 @@ for (const name of WHOLE_FILE_OVERLAYS) {
 for (const [rel, blocks] of Object.entries(BLOCKS)) {
   await edit(out, rel, (source) => {
     for (const [name, blockFile] of Object.entries(blocks)) {
-      const replacement = readFileSync(path.join(CONTENT, "blocks", blockFile), "utf8");
+      const replacement = readFileSync(path.join(CONTENT, "blocks", blockFile), "utf8").replace(/\r\n/g, "\n");
       source = spliceBlock(source, name, replacement, rel);
     }
     return source;

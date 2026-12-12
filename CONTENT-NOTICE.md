@@ -61,10 +61,12 @@ If you fork this repository, replace everything listed in section 2 with your
 own material before publishing. Your copy of the code is yours to use under MIT;
 the content is not part of that grant.
 
-A separate template repository, containing the code and placeholder content
-only, is generated from this one by `npm run template`. Use that one if you want
-a clean starting point. This repository is not meant to be used as a GitHub
-template, because doing so would copy the content listed in section 2.
+A separate [portfolio template repository](https://github.com/Akirenaki/portfolio-template),
+containing the code and placeholder content only, is generated from this
+[source repository](https://github.com/Akirenaki/Akirenaki.github.io) by
+`npm run template`. Use the template if you want a clean starting point. This
+repository is not meant to be used as a GitHub template, because doing so would
+copy the content listed in section 2.
 
 ## Quotation and permissions
 

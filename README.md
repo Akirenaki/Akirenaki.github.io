@@ -388,6 +388,13 @@ from this one, so other people can reuse the structure without receiving any
 personal content. GitHub's template feature cannot exclude files, which is why
 this repository is not marked as a template itself.
 
+Use the [portfolio template](https://github.com/Akirenaki/portfolio-template)
+for a clean starting point. This repository is the
+[source code and template generator](https://github.com/Akirenaki/Akirenaki.github.io).
+When changing placeholder content in this repository, edit `template-content/`;
+the sync workflow regenerates the separate template repository, so edits made
+directly in its clone will be overwritten.
+
 - `npm run template -- --out ../portfolio-template-build` writes the template
   to a folder outside this repository (add `--clean` to empty a non-empty
   folder; a `.git` folder is kept).
@@ -397,6 +404,9 @@ this repository is not marked as a template itself.
   analytics, form id, repository links), and then scans its output for personal
   identifiers. If an edit no longer matches, or an identifier is found, the script
   stops with an error, so a change to those files is noticed instead of leaking.
+- The template's GitHub Pages base path is derived from `GITHUB_REPOSITORY`.
+  The source repository deploys at `/`, while project repositories deploy under
+  `/<repository>/`; local development still uses `/`.
 - `.github/workflows/sync-template.yml` runs the script on every push to `main`,
   checks that the generated template installs, passes its tests and builds, and
   pushes it to the template repository as a new commit. History is never copied.

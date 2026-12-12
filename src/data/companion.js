@@ -258,9 +258,10 @@ export const COMPANION_QUESTIONS = [
     question: "Where is the source code?",
     related: ["contact-elsewhere", "heimarmene-what", "about-tools"],
     answer: () => ({
-      text: "The source code for this portfolio is available on **GitHub**.",
+      text: "The source code for this portfolio is on GitHub. For a clean starter with placeholder content instead of this site's personal material, use the separate portfolio template repository.",
       links: [
-        { label: "Source Code on GitHub", href: "https://github.com/Akirenaki/Akirenaki.github.io" },
+        { label: "This portfolio's source code", href: "https://github.com/Akirenaki/Akirenaki.github.io" },
+        { label: "Clean portfolio template", href: "https://github.com/Akirenaki/portfolio-template" },
       ],
     }),
   },
@@ -270,8 +271,12 @@ export const COMPANION_QUESTIONS = [
     question: "What does this site's licence let me reuse?",
     related: ["heimarmene-source", "heimarmene-what", "contact-elsewhere"],
     answer: () => ({
-      text: "**Free to reuse (MIT licence):**\n\n- Components, layout, styling, and colour palette as written in code.\n- Scripts and build configuration.\n- Keep the copyright and MIT notice with any copy.\n\n**All rights reserved:** essays and notes, work and project write-ups, About text, the CV, profile details, photographs, logo, and credential images. Please do not copy, republish, or redistribute these without permission.\n\nBrief quotation with credit is fine where the law allows it. See the full licence notice in the repository.",
+      text: "**Free to reuse (MIT licence):**\n\n- Components, layout, styling, and colour palette as written in code.\n- Scripts and build configuration.\n- Keep the copyright and MIT notice with any copy.\n\n**All rights reserved:** essays and notes, work and project write-ups, About text, the CV, profile details, photographs, logo, and credential images. Please do not copy, republish, or redistribute these without permission.\n\nFor a clean starting point, use the separate portfolio template repository. Brief quotation with credit is fine where the law allows it. See the full licence notice in the repository.",
       links: [
+        {
+          label: "Portfolio template (placeholder content)",
+          href: "https://github.com/Akirenaki/portfolio-template",
+        },
         {
           label: "Read the full licence notice",
           href: "https://github.com/Akirenaki/Akirenaki.github.io/blob/main/CONTENT-NOTICE.md",

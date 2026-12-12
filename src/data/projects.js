@@ -242,14 +242,14 @@ export const projects = [
       video: null,
     },
     summary:
-      "A custom, data-driven portfolio and publishing platform built without a pre-existing template. Structured content powers project filters, detailed case studies, independent writing, downloadable PDFs, and a CV generated from shared records, bringing technical work and its context together in one maintainable site.",
+      "A custom, data-driven portfolio and publishing platform built without a pre-existing template. Structured content powers project filters, case studies, independent writing, downloadable PDFs, and a CV generated from shared records. Its reusable code also powers a separate, placeholder-only GitHub Pages template.",
     cv: {
       problem:
         "I needed one place to present software projects with their technical context, independent writing, and a CV without duplicating core information across pages.",
       approach:
         "Designed and built a custom React and React Router site. Structured project and profile data power work filters, detailed case studies, and a print-ready CV; writing entries are published as web pages and downloadable PDFs. The site is statically prerendered and deployed to GitHub Pages.",
       impact:
-        "Creates a public, navigable record of projects and writing while shared data keeps key details consistent across cards, case studies, and the CV. The public repository makes the implementation available for review.",
+        "Creates a public, navigable record of projects and writing while shared data keeps key details consistent across cards, case studies, and the CV. Its reusable implementation also powers a separate, placeholder-only GitHub Pages template.",
     },
     stack: {
       visible: ["React", "React Router", "Vite", "Tailwind CSS"],
@@ -275,6 +275,10 @@ export const projects = [
       {
         heading: "Open implementation",
         text: "The source repository is public. It gives reviewers and other developers a direct way to examine how the content model, reusable page components, and publishing build fit together.",
+      },
+      {
+        heading: "A clean template from the same platform",
+        text: "After building the portfolio for my own work, I generated a separate GitHub Pages template from its reusable code. An allowlisted generator replaces personal records and writing with neutral placeholders, then checks the result for personal identifiers, so others can reuse the platform without copying my personal content. Access it on https://github.com/Akirenaki/portfolio-template.",
       },
     ],
   },
