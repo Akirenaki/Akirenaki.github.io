@@ -1,4 +1,4 @@
-# Renee Astraea — Portfolio
+# Renee Astraea (Raden Bagus Narendra Tsaqiif Aryasuta Maldini) | Portfolio
 
 This repository contains the personal portfolio and online CV of Renee
 Astraea, legally known as Raden Bagus Narendra Tsaqiif Aryasuta Maldini,an aspiring astrophysicist, independent web developer, and human
@@ -11,7 +11,8 @@ server or database: structured data is stored in source files under `src/data/`,
 Markdown writing lives in `src/writing/`, and the build produces deployable HTML
 files and assets under `build/client/`.
 
-This repository is the source of truth for the clean placeholder-only starter template: https://github.com/Akirenaki/portfolio-template
+Do not mistake this repo for the template created from this repo.
+This repository is the source of truth of the clean placeholder-only starter template: https://github.com/Akirenaki/portfolio-template
 
 ## Table of contents
 
