@@ -242,7 +242,7 @@ export const projects = [
       video: null,
     },
     summary:
-      "A custom, data-driven portfolio and publishing platform built without a pre-existing template. Structured content powers project filters, case studies, independent writing, downloadable PDFs, and a CV generated from shared records. Its reusable code also powers a separate, placeholder-only GitHub Pages template.",
+      "A custom, data-driven portfolio and publishing platform built without a pre-existing template. Structured content powers project filters, case studies, independent writing, downloadable PDFs, and a CV generated from shared records. A generator also builds a separate, placeholder-only GitHub Pages template from the same code, with an automated check that no personal content reaches it.",
     cv: {
       problem:
         "I needed one place to present software projects with their technical context, independent writing, and a CV without duplicating core information across pages.",
@@ -277,8 +277,8 @@ export const projects = [
         text: "The source repository is public. It gives reviewers and other developers a direct way to examine how the content model, reusable page components, and publishing build fit together.",
       },
       {
-        heading: "A clean template from the same platform",
-        text: "After building the portfolio for my own work, I generated a separate GitHub Pages template from its reusable code. An allowlisted generator replaces personal records and writing with neutral placeholders, then checks the result for personal identifiers, so others can reuse the platform without copying my personal content. Access it on https://github.com/Akirenaki/portfolio-template.",
+        heading: "Generating a clean template without leaking personal content",
+        text: "After building the portfolio for my own work, I generated a separate GitHub Pages template from its reusable code. An allowlisted generator copies only approved code, replaces personal records and writing with neutral placeholders, and then scans the result for personal identifiers, failing the build if any remain. The one deliberate exception is a marked attribution block in the template's README, which the scan skips so that the original author can still be credited while the rest of the file stays checked. A workflow regenerates, tests and builds the template on every push to the source repository, so the two cannot drift apart. The result is [portfolio-template](https://github.com/Akirenaki/portfolio-template), which others can reuse without copying my personal content.",
       },
     ],
   },
