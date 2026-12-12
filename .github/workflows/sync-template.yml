@@ -1,0 +1,95 @@
+name: Sync template repository
+
+# Builds the placeholder-content template from this repository (see
+# scripts/build-template.mjs), checks that it builds and passes its tests, and
+# pushes it to the separate template repository as a new commit. The template
+# repository never receives this repository's history or any personal content.
+#
+# One-time setup (see README, "Template repository"):
+#   1. Create the template repository on GitHub and put its name in TEMPLATE_REPO below.
+#   2. Add a deploy key with write access to it, and store the private half in
+#      this repository's secrets as TEMPLATE_DEPLOY_KEY.
+#   3. In the template repository's settings, tick "Template repository".
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  # >>> FILL IN: the template repository, as OWNER/REPO (for example "your-name/portfolio-template").
+  TEMPLATE_REPO: "Akirenaki/portfolio-template"
+  TEMPLATE_BRANCH: main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-template
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    # Forks of this repository do not run the sync.
+    if: github.repository == 'Akirenaki/Akirenaki.github.io'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the configuration
+        env:
+          DEPLOY_KEY: ${{ secrets.TEMPLATE_DEPLOY_KEY }}
+        run: |
+          if [ "$TEMPLATE_REPO" = "OWNER/REPO" ]; then
+            echo "::error::Set TEMPLATE_REPO at the top of .github/workflows/sync-template.yml to the template repository (OWNER/REPO)."
+            exit 1
+          fi
+          if [ -z "$DEPLOY_KEY" ]; then
+            echo "::error::The TEMPLATE_DEPLOY_KEY secret is missing. Add the private deploy key under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      # The generator refuses to finish if any personal identifier is left in the output.
+      - name: Generate the template
+        run: |
+          node scripts/build-template.mjs --out "$RUNNER_TEMP/template" --clean
+          cp -r "$RUNNER_TEMP/template" "$RUNNER_TEMP/template-check"
+
+      - name: Check that the template installs, passes its tests and builds
+        working-directory: ${{ runner.temp }}/template-check
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npm test
+          npm run build
+
+      - name: Push to the template repository
+        env:
+          DEPLOY_KEY: ${{ secrets.TEMPLATE_DEPLOY_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/template_key
+          chmod 600 ~/.ssh/template_key
+          ssh-keyscan github.com >> ~/.ssh/known_hosts
+          export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/template_key -o IdentitiesOnly=yes"
+
+          git clone "git@github.com:${TEMPLATE_REPO}.git" "$RUNNER_TEMP/target"
+          cd "$RUNNER_TEMP/target"
+          git checkout -B "$TEMPLATE_BRANCH"
+
+          # Make the target match the generated template exactly, keeping only its own .git folder.
+          rsync -a --delete --exclude '.git' "$RUNNER_TEMP/template/" "$RUNNER_TEMP/target/"
+
+          git add -A
+          if git diff --cached --quiet; then
+            echo "The template is already up to date."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Sync template (source commit ${GITHUB_SHA::7})"
+          git push origin "HEAD:${TEMPLATE_BRANCH}"

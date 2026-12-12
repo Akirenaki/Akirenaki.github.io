@@ -27,6 +27,7 @@ files and assets under `build/client/`.
    - [Local commands](#local-commands)
    - [Content workflow](#content-workflow)
    - [Build and deployment pipelines](#build-and-deployment-pipelines)
+   - [Template repository](#template-repository)
    - [Project structure](#project-structure)
 5. [Legal notes](#v-legal-notes)
 
@@ -380,6 +381,34 @@ The site is a GitHub Pages **User Site**, so the base path is `/`. Keep the
 base/basename values in `vite.config.js`, `react-router.config.js`, and
 `src/lib/seo.js` consistent if the deployment domain changes.
 
+### Template repository
+
+A separate repository with the same code and **placeholder content** is generated
+from this one, so other people can reuse the structure without receiving any
+personal content. GitHub's template feature cannot exclude files, which is why
+this repository is not marked as a template itself.
+
+- `npm run template -- --out ../portfolio-template-build` writes the template
+  to a folder outside this repository (add `--clean` to empty a non-empty
+  folder; a `.git` folder is kept).
+- `scripts/build-template.mjs` works from an allowlist of code and configuration,
+  replaces the personal data files with those in `template-content/`, applies
+  small exact-match edits to code that hard-codes personal details (site address,
+  analytics, form id, repository links), and then scans its output for personal
+  identifiers. If an edit no longer matches, or an identifier is found, the script
+  stops with an error, so a change to those files is noticed instead of leaking.
+- `.github/workflows/sync-template.yml` runs the script on every push to `main`,
+  checks that the generated template installs, passes its tests and builds, and
+  pushes it to the template repository as a new commit. History is never copied.
+- Setup: create the template repository, set `TEMPLATE_REPO` at the top of the
+  workflow, add a write-enabled deploy key to the template repository and store
+  its private half here as the `TEMPLATE_DEPLOY_KEY` secret, then tick
+  "Template repository" in the template repository's settings.
+- When a data file gains a field, add it to the matching file in
+  `template-content/` too. A new file in `src/data/` is left out of the template
+  until it is listed in `scripts/build-template.mjs`, and the template's build
+  then fails, which is the intended warning.
+
 ### Project structure
 
 ```text
@@ -412,10 +441,10 @@ scripts/             Image, sitemap, essay-check, and PDF build tools
   the footer tooltip on the site summarises the same split.
 - Third-party material (fonts, icon paths, dependencies, and certificates or
   logos issued by other organisations) keeps its own licence or ownership.
-- To use this repository as a template, replace the content listed in
-  `CONTENT-NOTICE.md` with your own before publishing. The template marker on
-  GitHub does not change any licence, and anyone who generates a repository
-  from it receives every file in the default branch.
+- This repository is not meant to be used as a GitHub template: the template
+  marker does not change any licence, and anyone who generates a repository
+  from it receives every file in the default branch, including the content.
+  Use the generated template repository instead (see "Template repository").
 - External links (including Formspree, Google Docs, social networks, project
   demos, and repositories) are third-party services. Their availability,
   privacy practices, and terms are outside this repository.

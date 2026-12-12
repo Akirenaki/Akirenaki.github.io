@@ -19,6 +19,8 @@ This covers:
   `src/root.jsx` and `src/index.css`
 - `scripts/`, `.github/`, and the configuration files in the repository root
   (`package.json`, `vite.config.js`, `react-router.config.js`, and similar)
+- `template-content/`, the placeholder data, sample essays and notice that
+  `scripts/build-template.mjs` uses to generate the template (see below)
 - the structure, field names and logic of the files in `src/data/`, such as
   `writing-taxonomy.js` and `writing-emblems.js`, which hold no personal content
 
@@ -55,9 +57,14 @@ fonts carry their own licence files. Nothing in this notice changes those terms.
 
 ## Using this repository as a template
 
-If you use this repository as a GitHub template or fork it, replace everything
-listed in section 2 with your own material before publishing. Your copy of the
-code is yours to use under MIT; the content is not part of that grant.
+If you fork this repository, replace everything listed in section 2 with your
+own material before publishing. Your copy of the code is yours to use under MIT;
+the content is not part of that grant.
+
+A separate template repository, containing the code and placeholder content
+only, is generated from this one by `npm run template`. Use that one if you want
+a clean starting point. This repository is not meant to be used as a GitHub
+template, because doing so would copy the content listed in section 2.
 
 ## Quotation and permissions
 
