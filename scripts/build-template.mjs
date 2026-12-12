@@ -59,6 +59,11 @@ const LEAK_PATTERNS = [
 ];
 // LICENSE keeps the author's copyright line (the MIT licence requires it).
 const LEAK_SCAN_SKIP = new Set(["LICENSE"]);
+// The template README may credit the original author, but only inside this
+// marked block. The block is removed before scanning; the rest of the README is
+// still checked, and the markers are ignored in every other file.
+const ATTRIBUTION_FILE = "README.md";
+const ATTRIBUTION_BLOCK = /<!-- attribution:start -->[\s\S]*?<!-- attribution:end -->/g;
 
 // ---- helpers ---------------------------------------------------------------
 
@@ -269,7 +274,9 @@ async function leakCheck(out) {
     if (LEAK_SCAN_SKIP.has(rel)) continue;
     const buf = await readFile(path.join(out, rel));
     if (buf.includes(0)) continue; // binary
-    const text = buf.toString("utf8").toLowerCase();
+    let text = buf.toString("utf8");
+    if (rel === ATTRIBUTION_FILE) text = text.replace(ATTRIBUTION_BLOCK, "");
+    text = text.toLowerCase();
     for (const pattern of LEAK_PATTERNS) {
       if (text.includes(pattern)) problems.push(`${rel}: contains "${pattern}"`);
     }
