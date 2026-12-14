@@ -26,6 +26,7 @@ This repository is the source of truth of the clean placeholder-only starter tem
    - [Contact — `/contact`](#e-contact--contact)
    - [Print CV — `/print`](#f-print-cv--print)
    - [Heimarmene, the floating guide](#g-heimarmene-the-floating-guide)
+   - [Site search](#h-site-search)
 4. [How to run and what to understand](#iv-how-to-run-and-what-to-understand)
    - [Local commands](#local-commands)
    - [Content workflow](#content-workflow)
@@ -290,6 +291,32 @@ nothing is generated, nothing is sent anywhere, and there is no server.
   loaded in the browser, so the prerendered HTML is identical for everyone, and
   it is hidden in print so it never appears in the essay PDFs made at build time.
 
+### H. Site search
+
+A magnifier button in the navbar (beside the menu button on phones) opens a
+search dialog. `/` and Ctrl/Cmd+K open it too; `/` is ignored while typing in a
+field. Results are grouped by Work, Writing, Personal notes, About and Pages, with
+the group holding the best match first, and are found by title, tags, summary and
+full text. Prefixes, typos, case and accents are forgiven.
+
+- **How it works.** `src/lib/search-index.js` builds a
+  [MiniSearch](https://lucaong.github.io/minisearch/) index in the browser from
+  the same data modules and Markdown files the pages use, so it cannot drift from
+  them. Nothing is sent anywhere. The library and the content load only when the
+  dialog is first opened (`src/lib/search-sources.js`, a dynamic import), so the
+  initial page load is unchanged. `src/components/SearchDialog.jsx` is the
+  interface, built on the native `<dialog>` element.
+- **Locked content.** An item whose lock is closed appears by title only, marked
+  "Sealed"; none of its other text is indexed, so a query cannot probe it. The
+  index is rebuilt from the visitor's current lock progress each time the dialog
+  opens, so unlocking something takes effect straight away.
+- **Never indexed.** Contact details, and everything belonging to Heimarmene
+  (the questions, answers and the sealed collection). `src/lib/search-index.test.js`
+  fails if the search modules import any of that data or if any of it appears in
+  the index.
+- **Nothing to configure.** A new project, essay, note, About entry or award is
+  searchable as soon as it is added to its data file or `src/writing/` folder.
+
 ## IV. How to run and what to understand
 
 ### Local commands
@@ -426,15 +453,16 @@ directly in its clone will be overwritten.
 
 ```text
 src/
-  components/       Shared layout, navigation, cards, media, and CV controls
+  components/       Shared layout, navigation, search dialog, cards, media, and CV controls
     companion/      Heimarmene: mascot, floating panel, settings hook, footer button
   data/             Single-source content modules
   writing/          Markdown writing source, grouped by section
     academic-writing/ Academic writing
     creative-writing/ Creative writing
     personal-notes/   One Markdown file per personal note
-  lib/              SEO, essay rendering, filtering, shared helpers, and
-                    Heimarmene's geometry, position and settings modules
+  lib/              SEO, essay rendering, filtering, shared helpers,
+                    Heimarmene's geometry, position and settings modules, and
+                    the site search (search-index, search-sources, search-kinds)
   pages/            Route-level page components
   routes.js         React Router route table
   root.jsx          Document shell and site-wide metadata
