@@ -8,7 +8,7 @@ export function meta() {
   return buildMeta({
     title: "Work",
     description:
-      "Selected projects by Renee Astraea spanning astronomical data pipelines, full-stack web systems, and applied statistics.",
+      "Case studies in astronomy software, education, research and modelling, with the questions and decisions behind each project.",
     path: "/work",
   });
 }
@@ -132,8 +132,9 @@ export function Work() {
       <div className="mx-auto max-w-5xl">
         <h1 className="font-display text-4xl font-medium text-ink">Work</h1>
         <p className="mt-3 max-w-xl text-ink-soft">
-          Everything from full-stack astronomy tools to a trebuchet built for a physics grade. Start with the big
-          ones or the quick experiments, browse by field, or dig into the tech. Open any project for the full write-up.
+          Project Cherenkov and Taraka Sutra began with questions I met while preparing for OSN Astronomy. Other entries
+          cover a publishing platform, research and engineering projects. Browse by scale or filter by field, format
+          and tools.
         </p>
 
         <div className="mt-6 flex flex-wrap items-center gap-2" role="group" aria-label="Order projects">

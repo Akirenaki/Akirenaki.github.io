@@ -98,8 +98,8 @@ const cvProjectWording = {
   "project-cherenkov": {
     role: "Co-founder & Lead Developer",
     bullets: [
-      "Co-founded a five-person team and lead development of an open-source, bilingual platform for Indonesian Science Olympiad preparation, pairing informatics, physics, and astronomy editorials with interactive visualisations.",
-      "Led development of a platform with seven interactive visualisation engines and a topic-based study planner using a time-decaying Bayesian Beta model; the planner's mastery parameters remain provisional and have not been calibrated against student outcomes.",
+      "Co-founded a five-person team and lead development of an open-source, bilingual platform for Indonesian Science Olympiad preparation in informatics, physics, and astronomy.",
+      "Built interactive learning content and a study planner that combines topic self-ratings with quiz answers to guide review.",
     ],
   },
   "independent-portfolio-publishing-platform": {
@@ -114,13 +114,13 @@ const cvProjectWording = {
     role: "Researcher & Co-author",
     bullets: [
       "Co-authored an exploratory study using a nine-stage Borg & Gall R&D framework; sampled soil across three coastal zones at Pantai Baron and fermented fish viscera for 14 days to produce liquid organic fertiliser.",
-      "Recorded a fertiliser pH change from 6 to 4 after fermentation. The sampled soil's initial pH was 8; the report does not document a post-treatment soil-pH measurement or a crop-growth trial.",
+      "Recorded a fertiliser pH change from 6 to 4 and an initial soil pH of 8. The report describes a qualitative litmus shift towards neutral after treatment.",
     ],
   },
   corgein: {
-    role: "Research & Prototype Contributor",
+    role: "Research & Presentation Contributor",
     bullets: [
-      "Contributed to research, construction, and testing of a household-scale electrostatic-precipitator prototype; prepared the demonstration and presentation, and primarily answered the expert panel's questions at ITB.",
+      "Researched electrostatic precipitation and the Deutsch–Anderson model, prepared the slides and speech, and primarily answered the ITB expert panel's questions. The three-person team completed the physical prototype by 9 May 2026.",
     ],
   },
 };

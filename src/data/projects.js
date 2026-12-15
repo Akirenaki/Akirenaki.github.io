@@ -9,13 +9,15 @@
 //   filters.type      what kind of thing it is (web app, prototype, ...); can have several
 //   filters.framework frameworks / orchestration libraries it is built on
 //   filters.language  programming languages it is written in
-//   Live and Repo are not stored: they come from links.demo and links.repo
-//   (see isLive / hasRepo below), so they can never drift out of sync.
+//   Live comes from links.demo; Repo comes from links.repo or sourceCodes
+//   (see isLive / hasRepo below), so the filters match the visible links.
 //   links             { repo, demo, presentation, document, video }; each is an https URL
 //                     or null. A null link renders no button, so a missing link
 //                     never shows as a dead one. `presentation` is a slide deck
 //                     (Google Slides, PDF, ...); `document` is a written report or
 //                     paper (Google Docs, PDF, ...); `video` is a project video.
+//   sourceCodes       optional labelled list of source-code links when one entry
+//                     covers more than one code project.
 // Leave a list empty when it doesn't apply (a physical prototype has no
 // language). Keep spellings identical across projects; the filter UI builds
 // its options from whatever values appear here.
@@ -56,7 +58,7 @@ export const SCALES = {
   },
   mini: {
     label: "Mini",
-    description: "A short build to test and prove a skill.",
+    description: "A compact experiment, model, or build focused on one question.",
   },
 };
 
@@ -77,14 +79,14 @@ export const projects = [
     priority: true,
     links: { repo: "https://github.com/project-cherenkov/project-cherenkov-app", demo: "https://www.projectcherenkov.dev/", presentation: null, document: null, video: null },
     summary:
-      "Olympiad editorials are easy to read and still hard to understand. Cherenkov, built by a team of five, pairs every informatics, physics and astronomy editorial with a visualisation you can operate, and adds a study planner that works backwards from the exam date. Open source, in English and Indonesian, for students preparing for the Indonesian Science Olympiad (OSN).",
+      "Project Cherenkov grew out of my OSN Astronomy preparation: I could follow the derivations without picturing the sky they described. I co-founded a bilingual, open-source learning platform built around interactive explanations, then drew on my experience teaching junior students to shape its study planner.",
     cv: {
       problem:
         "Indonesian Science Olympiad (OSN) editorials in informatics, physics and astronomy are written as proofs that can be followed line by line without the underlying idea ever landing, and students have little guidance on which topic deserves the next hour of limited study time.",
       approach:
-        "Co-founded a five-person team and lead development of an open-source platform in Next.js 15 and TypeScript. The platform currently has seven interactive visualisation engines: five purpose-built engines and two scene-authoring engines, including a sandboxed programmable-scene engine. A study planner estimates topic mastery with a time-decaying Bayesian Beta posterior, schedules reviews around the exam date using Region of Proximal Learning principles, and warns when the workload does not fit the time left. The estimator's parameters are provisional placeholders and have not been calibrated against real student-outcome data; it is not an empirically validated predictor. Equations are compiled to static HTML at build time, and the whole site is available in English and Indonesian.",
+        "Co-founded a five-person team and lead development of an open-source, bilingual OSN learning platform. Its interactive materials make scientific and mathematical ideas easier to explore; its study planner uses topic self-ratings and quiz answers to estimate mastery.",
       impact:
-        "Gives olympiad students something to operate instead of only something to read, and a plan that adapts to what they have actually learned. Writers add new scenes through a visual builder and a CMS without touching the rendering code, so content can grow beyond what the developers write themselves, and the public repository lets the platform be adapted to other olympiad subjects.",
+        "The platform pairs written explanations with interactive learning materials and helps students organise review around their OSN stage and exam date. Its open-source code and visual content editor let other writers add materials without changing the rendering code.",
     },
     stack: {
       visible: ["Next.js", "TypeScript", "Drizzle ORM", "PostgreSQL"],
@@ -99,40 +101,28 @@ export const projects = [
     },
     caseStudy: [
       {
-        heading: "The problem",
-        text: "Preparing for the Indonesian Science Olympiad (OSN) in informatics, physics or astronomy means working through proofs and derivations that you can follow line by line without the idea ever clicking. A projectile derivation shows that a range formula is true; it rarely lets you feel why a steeper launch angle trades distance for height. Study time is also short, and without any measure of what you already know it is hard to tell which topic deserves the next hour. I have sat in the school Astronomy Olympiad class and now mentor its younger members, so both problems are familiar to me from the student side and the teaching side.",
+        heading: "A geometry I could not picture",
+        text: "Project Cherenkov began with a problem I met while preparing for OSN Astronomy. I knew Betelgeuse's declination was about +7°24′ and that declination worked like latitude, but I could not form a clear picture of the celestial geometry. I learn by deriving relationships, yet the derivations did not help when I could not visualise the system they described. The free material I found was mostly textbooks; many interactive tools were behind paywalls. I wanted to make the geometry something a learner could inspect.",
       },
       {
-        heading: "The idea",
-        text: "The project is named after Cherenkov radiation, the blue glow that makes fast particles you cannot see detectable, and its principle is the same: make the invisible detectable. Every editorial is paired with something you can operate, so the structure behind a result becomes visible. The second half of the idea is measurement. If the platform can tell how well you know a topic, it can plan your time around it instead of leaving you to guess.",
+        heading: "From a quick prototype to a team project",
+        text: "I tried Lovable expecting a quick prototype, but got a generic science-themed page rather than the interactive learning tool I had pictured. I took the idea to a five-person team and now lead software development and the main astronomy content editing. My teammates lead informatics and physics content and frontend design. I began shaping the project in June 2026; the shared repository's first commits are from August.",
       },
       {
-        heading: "What students get",
-        text: "Each editorial comes with a visualisation you can operate: step through a graph algorithm or change a projectile's launch conditions and watch what happens. The study planner estimates how well you know each topic from quiz results and builds a calendar of reviews ahead of the exam. When the workload does not fit the time left, it warns you instead of quietly producing a schedule that cannot be followed.",
+        heading: "Make the reasoning visible",
+        text: "Cherenkov radiation lets a detector infer a particle interaction from the light it produces. I liked that idea for the platform: its visualisations should let students see why a result follows and test the steps for themselves. The tagline, “From Curiosity to Vision”, captures that aim. I also made the platform open source because I had struggled to find interactive resources I could use freely.",
       },
       {
-        heading: "Interactive visualisations",
-        text: "The platform currently has seven interactive visualisation engines: five purpose-built engines (a graph/array stepper, trajectory sandbox, orbital sandbox, blackbody-spectrum comparison, and relative-period sandbox) and two scene-authoring engines (a template-driven composed-scene engine and a programmable-scene engine). The programmable mode runs visual Blockly programs in a sandboxed interpreter with execution budgets and element caps. The scene builder allows contributors to author scenes without writing the rendering code themselves.",
+        heading: "Explanations students can explore",
+        text: "The platform now pairs OSN materials and editorials with interactive explanations across informatics, physics and astronomy, in English and Indonesian. I lead software development and the main astronomy content editing; my teammates lead informatics and physics content and frontend design.",
       },
       {
-        heading: "Adaptive study planner",
-        text: "Each topic's self-rating provides a weak starting prior for the estimated probability of answering a related question correctly. Recorded quiz answers then update a Beta-posterior estimate, while older answers receive less weight over time. The scheduler uses the resulting estimates to prioritise reviews around the exam date, with an RPL-inspired approach. OSN-stage difficulty ranges determine which quiz questions are selected; question difficulty is not itself a direct weight in the posterior update. The current mastery parameters are provisional placeholders and have not been calibrated against real student-outcome data, so the implemented estimator should not be described as an empirically validated predictor.",
+        heading: "Teaching shaped the study planner",
+        text: "In an August 2026 Astronomy Olympiad lesson, I assumed students knew more trigonometry than they did. When they could not connect sine and cosine to circular motion, I returned to the geometry and set aside the planned integral section. I began using short questions to check what students could explain, which raised a question for the planner: how could a study plan account for the gap between a student's confidence and what they could answer?",
       },
       {
-        heading: "Full-stack architecture",
-        text: "Built with Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS and shadcn/ui. Neon Serverless Postgres, Drizzle ORM and Better Auth handle authentication, personalised study plans and progress tracking.",
-      },
-      {
-        heading: "Content pipeline and performance",
-        text: "Equations are compiled to static HTML at build time with KaTeX and Velite typed MDX schemas, so readers never wait on client-side math rendering. Keystatic CMS runs in a local mode and a GitHub OAuth mode, with authorization checked in edge middleware, so editors can publish through a familiar interface while access stays controlled.",
-      },
-      {
-        heading: "Localisation and team",
-        text: "The site, in-app documentation, and syllabus mapping are available in English and Indonesian through next-intl. I co-founded the project and lead development on a five-person team; the repository is public.",
-      },
-      {
-        heading: "Impact and where it can go",
-        text: "Cherenkov is open source and bilingual, so a student needs only a browser. Because writers add scenes through the visual builder and the CMS rather than through the rendering code, the amount of content is limited by how many people contribute and not by how many developers there are. The visualisation engines are general (graph steppers, trajectory and orbital sandboxes) and the mastery model is organised per topic, so extending the platform to other olympiad subjects should be mostly a content task.",
+        heading: "A plan that responds to quiz answers",
+        text: "In October I added a Bayesian mastery estimate to the planner. It starts with a student's rating of each topic and updates that estimate with quiz answers. The planner then organises review around the selected OSN stage and exam date, and flags when the available study time is too short. The feature is part of the working site; its starting parameters remain provisional.",
       },
     ],
   },
@@ -158,14 +148,14 @@ export const projects = [
       video: "https://drive.google.com/file/d/1cWTQCo0t_UkGv3tUrxnidvWAXmcYBr4j/view?usp=sharing",
     },
     summary:
-      "One star can have several names: 51 Peg is also 51 Pegasi and HD 217014, and searching under the wrong one can miss its planets. Taraka Sutra resolves an object's identifiers through SIMBAD, matches it against the NASA Exoplanet Archive, and states plainly how sure it is, so that a failed lookup is never mistaken for a star with no planets.",
+      "While studying exoplanets for OSN, I became curious about how different catalogues name the same object. Taraka Sutra resolves an identity through SIMBAD before matching its aliases against NASA's Exoplanet Archive, distinguishing a genuine no-match from an uncertain name or failed lookup.",
     cv: {
       problem:
-        "Astronomical catalogues name the same object differently (a Bayer designation in one, a Henry Draper number in another), so a lookup under the wrong name returns nothing even when the data exists, and reconciling entries by hand is slow and easy to get wrong.",
+        "Astronomical catalogues can describe the same object with different identifiers, so a search under one name may miss data filed under another.",
       approach:
-        "Built a full-stack asynchronous web application (FastAPI, httpx, SQLAlchemy, Alembic, PostgreSQL) that resolves an object through SIMBAD, expands its aliases, and matches planet hosts in the NASA Exoplanet Archive by identifier rather than by sky position. A five-state resolution engine reports exactly how certain each match is and sits behind a two-tier TTL cache (14 days for verified results, 1 hour for network failures). A strict boundary keeps the Gemini narrative and the Three.js 3D coordinate view from ever altering the scientific data. Also includes session authentication (bcrypt, CSRF protection), Fernet-encrypted personal API keys, sliding-window rate limiting and an automated pytest suite.",
+        "Developed an asynchronous application that resolves an object through SIMBAD, expands its aliases and then matches those identifiers against NASA's Exoplanet Archive. Its result states whether the identity was resolved, partial, ambiguous, unresolved or blocked by a failed lookup.",
       impact:
-        "Replaces a manual cross-checking chore with one lookup whose confidence is stated and whose failures are visible, which matters most to students and hobbyists who cannot judge an unexplained match. Grew from a CS50x final project into a portfolio-scale system, and is the foundation for a planned conversational layer.",
+        "The public repository grew from a CS50x final project into an inspectable catalogue-matching workflow. A separate AI summary helps explain returned records but cannot change the deterministic match.",
     },
     stack: {
       visible: ["FastAPI", "Async Python", "PostgreSQL", "Three.js"],
@@ -179,44 +169,28 @@ export const projects = [
     },
     caseStudy: [
       {
-        heading: "One star, many names",
-        text: "Astronomical catalogues each name objects in their own system. The same star can be a Bayer designation in one place and a Henry Draper number in another, so a lookup under the wrong name returns nothing even though the data exists. Anyone combining two catalogues has to work out by hand which entries describe the same object, and a mistake is quiet: a star looks planet-free because its planets are filed under a name nobody searched. Taraka Sutra, whose name pairs the Sanskrit words for star and thread, is built to tie those names together for students and hobbyists.",
+        heading: "A catalogue question from OSN",
+        text: "While studying exoplanets and their detection for OSN Astronomy, I became interested in the records behind the discoveries. Different catalogues can assign different identifiers to the same star: 51 Pegasi, 51 Peg and HD 217014, for example. If a search stops at the name first entered, an existing planet record can be missed. I wanted to see whether I could connect those records with a deterministic workflow rather than a language model guessing that two names referred to the same object.",
       },
       {
-        heading: "What it does",
-        text: "You enter a name. The app resolves it through SIMBAD, expands the object's known aliases, and looks up matching planet hosts in the NASA Exoplanet Archive. Matching is by identifier and alias, not by position on the sky. Every result carries an explicit confidence state, so an uncertain match never passes for a certain one. Optional plain-language summaries and a 3D coordinate view are there for readers who are not specialists.",
+        heading: "Resolve the object before searching for planets",
+        text: "The order of the workflow matters. Taraka Sutra first asks SIMBAD to resolve the user's designation to an astronomical object, then retrieves the object's catalogue identifiers and aliases, and only then checks those names against the NASA Exoplanet Archive. I chose identifier-based matching for these two services; the application does not claim to do positional cross-matching by sky coordinates. This makes the question at each step explicit: which object did the input name resolve to, and does the archive associate a planet host with any of its identifiers?",
       },
       {
-        heading: "Honest about uncertainty",
-        text: "A lookup can fail for different reasons: the name matched nothing, two objects fit equally well, or the network simply did not answer. Reporting all of those as 'not found' would mislead, so an explicit five-state resolution engine separates them: RESOLVED, PARTIAL, AMBIGUOUS, UNRESOLVED and LOOKUP_FAILED. The distinction between 'no' and 'could not ask' matters most, and it also drives caching. A two-tier TTL cache keeps verified results for 14 days but network or transport failures for only 1 hour, so an upstream outage stays contained and a failed lookup is retried soon instead of being remembered for two weeks.",
+        heading: "A failed query is not a negative result",
+        text: "Testing exposed a distinction the interface needed to preserve. A name can resolve to no object, match more than one candidate, identify an object with no planet record, or fail because an upstream service did not answer. Treating all four situations as “not found” would turn a network problem into a false astronomical conclusion. I separated them into five result states: RESOLVED, PARTIAL, AMBIGUOUS, UNRESOLVED and LOOKUP_FAILED. The cache also keeps verified results longer than transient failures, so an outage is retried sooner.",
       },
       {
-        heading: "Asynchronous web architecture",
-        text: "FastAPI, Uvicorn and httpx run the name-based resolutions against external astronomical endpoints without blocking. It started as the CS50x final project, and I pushed it past the course's synchronous Flask and SQLite patterns into async execution, TAP/ADQL queries, client-side 3D rendering and production-style database migrations.",
+        heading: "Testing against real catalogue records",
+        text: "The repository history shows the resolver growing through identifier handling, timeouts, archive response fixes and regression tests. In the demonstration video, I run the local application against 51 Peg, show its SIMBAD identifiers, and retrieve the 51 Peg b record from the Exoplanet Archive. I also open the coordinate panel and switch between equatorial and horizontal views. The demonstration shows a working local test, not a publicly hosted application.",
       },
       {
-        heading: "Architectural decoupling",
-        text: "A language model is useful for explaining a result to a non-specialist, but it should never be the source of one. Deterministic SQL/ADQL resolution pipelines are therefore kept strictly apart from the presentation layers. The Gemini narrative and the Three.js visualisation sit on the presentation side, so neither can change the scientific data underneath, and a wrong sentence from the model can never become a wrong row in the database.",
+        heading: "Keep the explanation outside the match",
+        text: "I later added an optional Gemini-generated summary, but kept it separate from the catalogue pipeline. The archive values and resolution state come from the deterministic requests; the summary is a reading aid and cannot alter them. The coordinate display has the same boundary: it visualises returned coordinates rather than deciding which catalogue entries match. This separation lets me experiment with a conversational explanation without making it the authority for astronomical identity.",
       },
       {
-        heading: "A 3D view of the sky",
-        text: "The coordinate view is written with Three.js and uses custom transforms between equatorial, horizontal and ecliptic coordinates, so a reader can see where an object sits for an observer at a chosen latitude and local sidereal time. It belongs to the presentation layer: it displays what the resolver already established and never feeds anything back.",
-      },
-      {
-        heading: "Authentication and data protection",
-        text: "Session-based cookie authentication with bcrypt password hashing and CSRF verification on every mutating route. Users can supply their own Gemini API key, which is encrypted at rest with Fernet. Signed-in users can save favourite objects and keep their own AI summaries without disturbing the shared cached result.",
-      },
-      {
-        heading: "Database modelling and traffic control",
-        text: "An asynchronous relational schema built with SQLAlchemy and Alembic migrations. SIMBAD and the NASA Exoplanet Archive are shared public services, so the app is built to be a considerate client: sliding-window rate limiting, based on event logging, protects the upstream services and caps Gemini API usage.",
-      },
-      {
-        heading: "Testing and hardening",
-        text: "A substantial automated pytest suite covers the resolver, the cache, authentication, rate limiting and the front end. Repeated review passes have turned up real defects, among them a cache-expiry bug that would have re-queried the upstream services indefinitely and two routes that bypassed the rate limiter. Each was fixed together with a regression test.",
-      },
-      {
-        heading: "Impact and next steps",
-        text: "Taraka Sutra brings identifier resolution and alias-based catalogue matching into one workflow, while showing whether a result is resolved, partial, ambiguous, unresolved, or blocked by an upstream lookup failure. It is currently available as a public source repository, not as a hosted public application. A hosted demo is a planned next step; do not imply that the application is presently deployed for public use.",
+        heading: "A CS50x project that kept growing",
+        text: "I started the repository on 6 July 2026 for my CS50x final project. As I developed it, the small Python application grew to include asynchronous catalogue queries, explicit resolution states, caching and tests. The original question came from my exoplanet studies in May; July marks when I began building the application. The source is public, but the app is not hosted as a public service.",
       },
     ],
   },
@@ -242,7 +216,7 @@ export const projects = [
       video: null,
     },
     summary:
-      "A custom, data-driven portfolio and publishing platform built without a pre-existing template. Structured content powers project filters, case studies, independent writing, downloadable PDFs, and a CV generated from shared records. A generator also builds a separate, placeholder-only GitHub Pages template from the same code, with an automated check that no personal content reaches it.",
+      "I wanted a place to publish project case studies, essays and documents alongside a CV. One structured project record supplies each card, filter, case study and CV entry; an allowlisted generator also produces a reusable version without my personal content.",
     cv: {
       problem:
         "I needed one place to present software projects with their technical context, independent writing, and a CV without duplicating core information across pages.",
@@ -257,34 +231,26 @@ export const projects = [
     },
     caseStudy: [
       {
-        heading: "One place for work and writing",
-        text: "A list of project titles and links cannot show how a project was designed or what decisions shaped it. I wanted an independent portfolio that could also publish long-form writing, downloadable documents, and an accurate CV, without maintaining separate versions of the same information.",
+        heading: "A home for projects and writing",
+        text: "I wanted to publish technical case studies, essays, notes and downloadable documents alongside my CV. I built the site around those kinds of work so I could add to it as my interests changed.",
       },
       {
-        heading: "Content separated from presentation",
-        text: "Project, profile, and writing records are kept in structured data modules rather than embedded in page layouts. The same project records supply work cards, filters, individual case studies, page metadata, and the projects section of the printable CV. This makes the site easier to extend while keeping each view tied to the same underlying details.",
+        heading: "One project record, several views",
+        text: "A single project record supplies the Work card, filters, case study, page metadata and printable CV. I can update the details once and keep them consistent across the site; the case study keeps its context while the CV uses a shorter version.",
       },
       {
-        heading: "A publishing system, not just a landing page",
-        text: "The site brings together project case studies, essays, downloadable PDFs, and a print-ready CV generated from shared records. Visitors can explore the work by its subject and type, then move from a short overview into the methods, technical decisions, and limitations behind each project.",
+        heading: "Publishing without a running server",
+        text: "I chose static hosting so the pages could load without a running application server. A single build prepares the routes, search content and downloadable writing PDFs, and I publish updates through the repository.",
       },
       {
-        heading: "Built for static deployment",
-        text: "React Router and Vite prerender the site's routes for deployment on GitHub Pages. The build also generates the sitemap, 404 page, and downloadable writing PDFs, so the public site can serve its core content without depending on a running application server.",
-      },
-      {
-        heading: "Open implementation",
-        text: "The source repository is public. It gives reviewers and other developers a direct way to examine how the content model, reusable page components, and publishing build fit together.",
-      },
-      {
-        heading: "Generating a clean template without leaking personal content",
-        text: "After building the portfolio for my own work, I generated a separate GitHub Pages template from its reusable code. An allowlisted generator copies only approved code, replaces personal records and writing with neutral placeholders, and then scans the result for personal identifiers, failing the build if any remain. The one deliberate exception is a marked attribution block in the template's README, which the scan skips so that the original author can still be credited while the rest of the file stays checked. A workflow regenerates, tests and builds the template on every push to the source repository, so the two cannot drift apart. The result is [portfolio-template](https://github.com/Akirenaki/portfolio-template), which others can reuse without copying my personal content.",
+        heading: "A reusable template with personal material removed",
+        text: "I wanted others to reuse the site without inheriting my essays, project records or personal details. The template generator copies approved code, replaces my content with placeholders and checks the output for personal material. GitHub Actions repeats those checks when the source repository changes. The result is [portfolio-template](https://github.com/Akirenaki/portfolio-template), a reusable starting point with the personal records removed.",
       },
     ],
   },
   {
     slug: "fishcom",
-    title: "FISHCOM: Fish Waste Optimisation for Sustainable Agriculture on Alkaline Soils",
+    title: "FISHCOM: Fish-Waste Fertiliser for Alkaline Soils",
     dateRange: "Feb 2026 - Jun 2026",
     role: "Researcher & co-author",
     scale: "standard",
@@ -294,18 +260,18 @@ export const projects = [
       framework: [],
       language: [],
     },
-    featured: true,
+    featured: false,
     priority: false,
-    links: { repo: null, demo: null, presentation: "https://canva.link/mit94dhb6kk40uk", document: "https://docs.google.com/document/d/1R0dAcxLPMbcEnnX94fn_tGCD5EA6XCZ5N7tAJ9ujUc0/edit?usp=sharing", video: null },
+    links: { repo: null, demo: null, presentation: "https://www.canva.com/design/DAHYiiHjAYY/hSIGcRzfADT_DI9ReJU3dA/view", document: "https://docs.google.com/document/d/1R0dAcxLPMbcEnnX94fn_tGCD5EA6XCZ5N7tAJ9ujUc0/edit?usp=sharing", video: null },
     summary:
-      "FISHCOM investigated the use of fish viscera as a raw material for liquid organic fertiliser for alkaline soils in Gunungkidul. In the reported 14-day fermentation, the fertiliser's pH changed from 6 to 4; the sampled Pantai Baron soil had an initial pH of 8. The project proposes a circular-economy use for fish-processing waste, while further soil-treatment and crop-growth evidence is still needed to establish agricultural effectiveness.",
+      "FISHCOM tested whether fish viscera from Pantai Baron could be fermented into liquid fertiliser for alkaline soils. The report records the fertiliser's pH falling from 6 to 4 after 14 days. Litmus tests showed a qualitative shift towards neutral in treated soil, but the study gives no numeric final pH or crop-growth result.",
     cv: {
       problem:
         "The alkaline karst soil of Gunungkidul (about pH 8) is poor for crops, while fish remains are a disposal cost for the fishers and fish auction facilities (TPI) that produce them.",
       approach:
         "Co-authored an exploratory study using a nine-stage Borg & Gall R&D framework. The work sampled soil across three coastal hydrological zones at Pantai Baron and fermented fish viscera anaerobically for 14 days to produce liquid organic fertiliser. The report describes three 1 kg soil samples and viscera from two tuna.",
       impact:
-        "The report records the fertiliser's pH changing from 6 to 4 after 14 days and an initial soil pH of 8. It does not document a post-treatment soil-pH measurement or a crop-growth trial; therefore, do not claim that soil pH was reduced to 7 or that crop performance improved on the evidence of this report alone.",
+        "The report records the fertiliser's pH changing from 6 to 4 and the sampled soil's initial pH as 8. It describes a qualitative litmus shift towards neutral after treatment, but gives no numerical final soil pH or crop-growth result.",
     },
     stack: {
       visible: ["Field Research", "pH Analysis"],
@@ -313,32 +279,28 @@ export const projects = [
     },
     caseStudy: [
       {
-        heading: "Two problems, one idea",
-        text: "Gunungkidul sits on karst, limestone terrain whose soil is alkaline. In strongly alkaline soil many nutrients become harder for plants to absorb, which makes the land unsuitable for most crops. Meanwhile, the fish processed along the coast leaves viscera and other remains that fishers and fish auction facilities (TPI) usually have to pay to dispose of. FISHCOM asks whether the second problem can be used to treat the first.",
+        heading: "Waste from the fish market, alkaline soil inland",
+        text: "Fish processing near Pantai Baron leaves viscera that is not sold as food and must be disposed of. Inland, Gunungkidul's karst soils are alkaline. We asked whether the fish waste could be turned into liquid fertiliser for those soils.",
       },
       {
-        heading: "Why fermented fish waste",
-        text: "Fermenting organic material without oxygen produces organic acids, so the liquid that results is acidic. That is the property the project wants: an amendment that comes from material rich in organic matter and that also pulls soil pH down. Fish remains are also already produced locally, so the raw material does not have to be brought in.",
+        heading: "From field observations to a small experiment",
+        text: "We observed and interviewed people about waste management, then collected soil from three Pantai Baron sites: the shore, land beside the beach and a subterranean-river outlet. The team took three 1 kg soil samples and viscera from two tuna. We framed the research with the Borg and Gall development model and fermented the viscera in a closed container for 14 days, recording changes in colour, odour, sediment, volume and pH.",
       },
       {
-        heading: "Methodology",
-        text: "We followed a nine-stage Borg & Gall R&D framework. The reported work included sampling across three coastal hydrological zones at Pantai Baron, with three 1 kg soil samples, and a 14-day anaerobic fermentation using viscera from two tuna to produce liquid organic fertiliser (POC).",
+        heading: "What we measured",
+        text: "The fertiliser's pH fell from 6 to 4 during the 14-day fermentation. The sampled soil began at pH 8. Litmus tests after treatment shifted towards neutral, but the report gives no numerical final soil pH. The fertiliser's acidity alone does not show that it improved the soil for crops.",
       },
       {
-        heading: "Key results",
-        text: "The report records the liquid fertiliser's pH at 6 before fermentation and 4 after 14 days. The sampled soil was initially alkaline, at pH 8. The linked report does not provide a post-treatment soil-pH measurement showing a change to pH 7, nor does it report crop-growth results. The fertiliser's acidity is a measured result; improved soil chemistry and agricultural performance remain outcomes to test rather than established conclusions.",
-      },
-      {
-        heading: "Who benefits",
-        text: "The project proposes that fish-processing waste could become a useful input for farmers working with alkaline soils, while reducing the burden of disposing of that waste. Those are the intended benefits of the proposed circular-economy model, not outcomes demonstrated by a crop trial or a measured reduction in disposal costs. Further soil-treatment measurements and crop trials would be needed to establish the agricultural benefit.",
+        heading: "An exploratory result with unanswered questions",
+        text: "Fermentation changed the product's colour, odour, sediment, volume and pH. The study has no laboratory measurements of nitrogen, phosphorus or potassium, controlled crop-growth trial or numerical final soil pH, so it cannot establish agricultural effectiveness. The five of us are co-authors; the report lists me as a researcher but does not assign individual field or laboratory tasks.",
       },
     ],
   },
   {
     slug: "corgein",
-    title: "CORGEIN: Household-Scale Incinerator Filter Prototype Based on Electrostatic Precipitation",
+    title: "CORGEIN: Household Electrostatic Precipitator Prototype",
     dateRange: "Jan 2026 - May 2026",
-    role: "Research & Prototype Contributor · Three-person team",
+    role: "Research & presentation contributor · three-person team",
     scale: "standard",
     filters: {
       domain: ["Engineering", "Environmental Science"],
@@ -346,17 +308,17 @@ export const projects = [
       framework: [],
       language: [],
     },
-    featured: true,
+    featured: false,
     priority: false,
-    highlight: "Top 5 finalist out of ~200 teams",
-    links: { repo: null, demo: null, presentation: "https://canva.link/p34z80qun2pxlha", document: null, video: null },
+    highlight: "Team finalist: top five of ~200",
+    links: { repo: null, demo: null, presentation: "https://www.canva.com/design/DAHHk1lpO2Y/4w1368XzuAu0H8XoTlr0HA/view", document: null, video: null },
     summary:
-      "CORGEIN is a household-scale electrostatic-precipitator prototype developed by a three-person team for M-Fest 2026. It was designed to ionise particulate matter in smoke and collect charged particles on plates. The team reached the top five among approximately 200 teams and presented the prototype to an expert panel at ITB.",
+      "For HMM ITB's M-Fest 2026, our three-person team investigated a household electrostatic precipitator for smoke from burning leaves and paper. I researched the physics, prepared the slides and speech, and answered the judges' questions. My teammates led the wider research and physical prototype; our team placed in the top five of about 200.",
     cv: {
       problem:
         "Burning household waste is routine in my area, and the smoke and fly ash from incomplete combustion drift into neighbouring homes. A fix that depends on everyone stopping is unlikely to work, so the aim was to make the burning less harmful.",
       approach:
-        "Contributed to research, construction, and testing of a household-scale electrostatic-precipitator prototype. Prepared the demonstration and presentation, and primarily answered the judges' questions during the final presentation at ITB. The demonstration was qualitative rather than a quantified emissions test.",
+        "Researched electrostatic precipitation and the Deutsch–Anderson model, then prepared the presentation and speech and primarily answered the expert panel's questions. Teammates led the wider research and physical prototype work.",
       impact:
         "Reached the top five among approximately 200 teams in the M-Fest 2026 national STEM competition and presented to an expert panel at ITB. The prototype demonstrated the electrostatic-precipitation concept qualitatively; no quantitative particulate-capture efficiency or emissions-reduction result was established.",
     },
@@ -366,28 +328,20 @@ export const projects = [
     },
     caseStudy: [
       {
-        heading: "Why this one is personal",
-        text: "Burning trash is routine in my area, mostly in lower-income households, and the smoke drifts into everyone's homes. For most people that is an annoyance. For me it means getting sick, because of my dust allergy and a body that does not take much to knock down. We did not want a fix that depends on everyone stopping, so my team and I aimed at making the burning less harmful.",
+        heading: "A practical engineering question",
+        text: "CORGEIN began with a problem the team wanted to address through a STEM competition: smoke from household burning of dried leaves and paper. I was interested in the possibility of a lower-cost, household-scale response and in the broader question of whether an established industrial principle could be adapted to a smaller setting. The competition asked us to develop the idea through a Design Thinking process.",
       },
       {
-        heading: "What it does",
-        text: "CORGEIN is a prototype retrofit concept for a small-scale incinerator. Its design applies the principle of an electrostatic precipitator: high voltage is intended to ionise airborne particles, after which charged particles can be collected on plates. The demonstration showed the concept qualitatively. It did not measure a particulate-removal percentage or establish how much the prototype reduces emissions under controlled operating conditions.",
+        heading: "Research before the prototype",
+        text: "Our first proposal and report developed a digital design around electrostatic precipitation, airflow and the Deutsch–Anderson relationship between particle collection and operating conditions. I researched the physics so I could explain the idea, then prepared the slides and speech. The physical prototype came later.",
       },
       {
-        heading: "How the physics works",
-        text: "Power stations and factories have long used electrostatic precipitators to clean their exhaust. A high voltage creates ions that give the particles in the smoke an electric charge, and the charged particles are then pulled onto oppositely charged plates, where they stick instead of leaving with the air. The engineering question for this project was whether that principle could be shrunk to household scale without the cost and complexity of the industrial version.",
+        heading: "How the team divided the work",
+        text: "One teammate led the broader research, another led the physical prototype, and I focused on the physics explanation, slides and speech. I also answered the expert panel's questions. The team completed the prototype on 9 May 2026.",
       },
       {
-        heading: "Built for households, not labs",
-        text: "Household scale and affordability were design considerations from the beginning. The project researched the problem, mapped the system, and built and demonstrated a prototype. These design goals should not be presented as proof of residential readiness: the case study does not report a quantified capture-efficiency test, a field-reliability study, or a verified cost comparison with commercial equipment.",
-      },
-      {
-        heading: "M-Fest 2026",
-        text: "We built the prototype as a three-person team for M-Fest 2026, the national STEM competition run by HMM ITB. The preliminary round was a proctored nationwide elimination on mathematics and physics mechanics, and the final asked each team to develop a solution with a Design Thinking framework. The team reached the top five out of about 200 teams across Indonesia. I contributed to construction and testing, prepared the demonstration and presentation, and primarily answered the expert panel's questions at ITB Ganesha.",
-      },
-      {
-        heading: "Impact and what comes next",
-        text: "CORGEIN remains a prototype. Its contribution is a household-scale demonstration of an electrostatic-precipitation concept, not a measured reduction in household air pollution. The next stage would require controlled measurements of particulate capture across different waste mixes and operating conditions, alongside a transparent assessment of component costs and reliability. Until those tests exist, do not describe the prototype as proven effective, highly efficient, or ready for residential deployment.",
+        heading: "A top-five finish, without a measured capture rate",
+        text: "We passed the preliminary stage, which combined a proposal and prototype component with a physics and mathematics examination, and became one of five finalists among approximately 200 teams. Our final presentation at ITB was underprepared and did not go as we hoped; I answered the expert panel's questions. We did not measure particulate-capture efficiency or household emissions reductions, so the prototype demonstrated the concept without a quantified result.",
       },
     ],
   },
@@ -395,7 +349,7 @@ export const projects = [
     slug: "starship-rocket",
     title: "Starship V3: Two-Stage Retropropulsive Landing Study",
     dateRange: "Aug 2026 - Sep 2026",
-    role: "Co-designer",
+    role: "Co-designer · two-person team",
     scale: "mini",
     filters: {
       domain: ["Aerospace", "Physics", "Engineering"],
@@ -403,8 +357,8 @@ export const projects = [
       framework: [],
       language: [],
     },
-    highlight: "Silver Tier, Ranked 16th, Level III international Falcon Rocket challenge",
-    featured: true,
+    highlight: "Team achievement: Silver Tier, 16th in Level III international",
+    featured: false,
     priority: false,
     scaleNote: "A focused simulation project with a clear question: how close can pre-timed burns alone get to a soft landing? Made for the BIRST 2026 Level 3 challenge.",
     links: { repo: "https://github.com/Akirenaki/Starship-V3-Rocket", demo: null, presentation: null, document: null, video: null },
@@ -424,36 +378,28 @@ export const projects = [
     },
     caseStudy: [
       {
-        heading: "The question",
-        text: "The BIRST 2026 Level 3 (Falcon Rocket) task is to simulate a Falcon 9 Crew-9 launch from Cape Canaveral, reach a 3,000 m apogee and land both stages on their own engines. We designed and simulated a two-stage vehicle in OpenRocket. Real landings close a loop: sensors measure the descent and the vehicle adjusts continuously. We took the strictest version of the task and removed that loop, with no parachutes, no active stability control and only burns timed in advance, to ask what the loop is worth. I designed the simulation with one teammate.",
+        heading: "What can fixed timing achieve?",
+        text: "For the BIRST 2026 Level III Falcon Rocket challenge, my teammate and I simulated a two-stage vehicle following a Falcon 9 Crew-9 mission profile. The target was a 3,000 m apogee followed by propulsive landings. We chose to examine the most constrained version: no parachutes, no active stability control and burns timed before launch. That let us ask how far a planned sequence alone could get towards a soft landing, and what was lost without feedback during descent.",
       },
       {
-        heading: "What we found",
-        text: "The OpenRocket simulation reached 2,999.97 m against the 3,000.00 m target and peaked at Mach 0.973, so it stayed subsonic. Simulated landing missed the 5.0 m/s speed specification: the upper stage reached 16.7 m/s and the booster 14.9 m/s, roughly three times the target, because fixed-delay ignition over-corrected the vertical momentum. Uncompensated crosswinds produced 0.86 to 0.95 km of simulated downwind drift.",
+        heading: "Representing the launch and descent",
+        text: "We built the vehicle in OpenRocket and recreated the Cape Canaveral SLC-40 launch site in OpenWind with a 30-layer wind profile, including crosswinds from 3.1 to 14.4 m/s. OpenEarth let us inspect the resulting trajectories in Google Earth. Custom swept fins stood in for grid fins. The ignition delays were fixed inputs, so the model could not react to the simulated vehicle's actual descent or correct its drift as conditions changed.",
       },
       {
-        heading: "Why fixed timing falls short",
-        text: "We traced the touchdown miss to the ignition delays. They are chosen before launch, so no burn can respond to how the descent actually unfolds, and any small difference between the planned and the real fall goes straight into the touchdown speed. The wind result has the same cause: nothing in the vehicle senses the crosswind or actively steers against it, so the wind sets the drift.",
+        heading: "The simulation met one target and missed another",
+        text: "The model reached an apogee of 2,999.97 m against the 3,000 m target and peaked below Mach 1. Its simulated touchdown speeds were 16.7 m/s for the upper stage and 14.9 m/s for the booster, compared with a 5 m/s target. Crosswinds produced 0.86–0.95 km of downwind drift. We interpreted the landing miss as a consequence of fixed-delay burns and no active steering, rather than as evidence from a physical flight.",
       },
       {
-        heading: "How it was built",
-        text: "The OpenRocket simulation model used a Loki K627LR ascent-motor specification (1,526 N·s). The Cape Canaveral (SLC-40) site was recreated in OpenWind with a 30-layer extended ISA wind profile (crosswinds of 3.1 to 14.4 m/s), and simulated trajectories were viewed in Google Earth through OpenEarth. The model used AeroTech HP-H195NT and Cesaroni 168H410-14A motor specifications for the upper stage and booster, with fixed ignition delays of 51.5 s and 65.0 s and custom swept fins standing in for Falcon 9's grid fins. These are simulation inputs, not evidence of a physical launch.",
-      },
-      {
-        heading: "What the miss is worth",
-        text: "The simulated miss provides a baseline for examining the effects of fixed-delay burns and uncorrected crosswind: about three times the target touchdown speed and nearly a kilometre of drift. It is not a physical flight result.",
-      },
-      {
-        heading: "What we would try next",
-        text: "Better burn timing, different motor choices and launch-angle compensation for wind are the changes we would try next.",
+        heading: "A baseline for the next model",
+        text: "The results give us a baseline for changing burn timing, motor choices and launch-angle compensation for wind. The Silver Tier and 16th-place result belonged to our team in the international Level III challenge. This was a simulation project; no rocket was launched.",
       },
     ],
   },
   {
     slug: "trebuchet-mechanical-systems",
-    title: "Empirical & Theoretical Analysis of Multi-Variable Mechanical Systems",
+    title: "Trebuchet Mechanics: Model, Simulation and Prototype",
     dateRange: "May 2026 - Jun 2026",
-    role: "Co-developer",
+    role: "Co-developer · Grade 11 team project",
     scale: "mini",
     scaleNote: "A focused Grade 11 physics build pairing classical mechanics theory with an interactive simulator and an empirical prototype.",
     filters: {
@@ -472,7 +418,7 @@ export const projects = [
       video: null,
     },
     summary:
-      "A trebuchet's range depends on sling length, release angle and counterweight mass, and those interact in ways that are hard to see on paper. We modelled the physics, built a simulator anyone can tune in the browser, and tested a real prototype to find where the energy goes (43.8% efficiency).",
+      "We modelled how sling length, release angle and counterweight mass interact, built a browser simulator to explore the variables, then compared the ideal model with a physical trebuchet. The prototype's reported system efficiency was 43.8%.",
     cv: {
       problem:
         "A trebuchet's range depends on interacting variables (sling length, release angle and counterweight mass), and an ideal model ignores the energy a real machine loses.",
@@ -487,129 +433,91 @@ export const projects = [
     },
     caseStudy: [
       {
-        heading: "Theory versus the real machine",
-        text: "A trebuchet has several variables that affect each other: sling length, launch angle and counterweight mass. Working out their combined effect from equations alone is slow, and a real machine loses energy in ways an ideal model leaves out. For this Grade 11 physics project we wanted a way to explore those trade-offs and to check the theory against measurements from a machine we built.",
+        heading: "Three variables, one moving machine",
+        text: "For this Grade 11 physics project, we wanted to understand how sling length, release angle and counterweight mass combined to shape a trebuchet's motion. Changing one variable affects the conditions under which the others act, while an ideal calculation does not include every loss in a real machine. We paired a mechanics model with a physical prototype so that the predictions could be compared with measurements.",
       },
       {
-        heading: "Mathematical modelling",
-        text: "Classical mechanics (rotational torque, moment of inertia, conservation of energy and projectile motion) gave the theoretical trajectory and force equations, which in turn gave us a prediction to test.",
+        heading: "From mechanics to a simulator",
+        text: "We used rotational torque, moment of inertia, conservation of energy and projectile motion to derive trajectory and force relationships. I then helped turn the variables into a browser-based JavaScript simulator. Changing a sling length, release angle or counterweight mass updates the trajectory, making it easier to explore the combined effects before comparing them with the prototype.",
       },
       {
-        heading: "Interactive simulation",
-        text: "A web-based JavaScript simulation lets anyone change sling length, launch angle and counterweight mass in real time and watch the trajectory update, so the effect of each variable can be seen by changing it instead of re-solving the equations.",
-      },
-      {
-        heading: "Empirical data and efficiency",
-        text: "We built and tested a physical prototype to collect launch data. The reported system efficiency was η = 43.8%, defined as the share of the counterweight's energy transferred to the projectile. The team co-authored a presentation documenting the variables and reported results; a shareable dataset is not linked on this page.",
-      },
-    ],
-  },
-  {
-    slug: "exoplanet-data-insight-assistant",
-    title: "Exoplanet Data Insight Assistant Highlighter",
-    dateRange: "May 2026",
-    role: "Developer",
-    scale: "mini",
-    filters: {
-      domain: ["Astronomy", "AI & Machine Learning", "Data Science"],
-      type: ["AI Workflow"],
-      framework: ["Langflow"],
-      language: [],
-    },
-    featured: false,
-    priority: false,
-    highlight: "Scored 97.50/100 in the programme's judging",
-    scaleNote: "A one-month build to test designing an AI agent workflow in Langflow.",
-    links: { repo: null, demo: null, presentation: null, document: null, video: null },
-    summary:
-      "Exoplanet data comes as large tables that take time to analyse by hand. This AI agent workflow, built in Langflow for the IBM SkillsBuild University Education initiative with Hacktiv8, turns raw data inputs into structured analysis automatically.",
-    cv: {
-      problem:
-        "Raw exoplanet data arrives as large tables, and turning it into something a reader can use means repeating the same analysis steps by hand.",
-      approach:
-        "Designed an end-to-end AI agent workflow in Langflow, with prompt engineering and agent orchestration, that takes raw data in and returns structured analysis.",
-      impact:
-        "Scored 97.50/100 in the IBM SkillsBuild University Education programme's judging (with Hacktiv8), and was followed in August by the retrieval-based Astronomy Object Chat Assistant.",
-    },
-    stack: {
-      visible: ["Langflow", "AI Agent Orchestration"],
-      hidden: ["Prompt Engineering", "System Architecture", "Data Analysis"],
-    },
-    caseStudy: [
-      {
-        heading: "The problem",
-        text: "Raw exoplanet data arrives as big tables of measurements, and getting from there to something a reader can use means repeating the same analysis steps. This workflow automates that path, from raw data input to a structured output, with scalable agent logic that streamlines complex data-analysis workflows.",
-      },
-      {
-        heading: "What it does",
-        text: "The workflow is built in Langflow, a visual tool for assembling AI agent pipelines. Raw data goes in, an orchestrated agent works through it, and a structured analysis comes out, with prompt engineering shaping what the agent does at each step. It was built for the IBM SkillsBuild University Education initiative, in collaboration with Hacktiv8.",
-      },
-      {
-        heading: "Results",
-        text: "Final score of 97.50/100: 98.00 for Execution & Functionality, 98.00 for System Design & Architecture, 98.00 for Background & Impact and 96.00 for Creativity & Innovation. It exercised AI agent orchestration, workflow design in Langflow, prompt engineering, system architecture and data analysis. It was also the first of two AI builds on astronomical data: this agent workflow in May, and in August a retrieval-based chat assistant over star data.",
+        heading: "The prototype tests the ideal model",
+        text: "After modelling the ideal trajectory, we built a physical trebuchet and used its launch data to measure how much of the counterweight's energy reached the projectile. The reported system efficiency was 43.8%, so less than half of the input energy reached the projectile.",
       },
     ],
   },
   {
     slug: "astronomy-object-chat-assistant",
-    title: "Astronomy Object Chat Assistant",
-    dateRange: "Aug 2026",
-    role: "Developer",
+    title: "Astronomical Data and AI Experiments",
+    dateRange: "May 2026 - Aug 2026",
+    role: "Developer · two experiments",
     scale: "mini",
     filters: {
-      domain: ["Astronomy", "AI & Machine Learning"],
-      type: ["Web App"],
-      framework: ["LangChain", "Streamlit"],
+      domain: ["Astronomy", "AI & Machine Learning", "Data Science"],
+      type: ["AI Workflow", "Web App"],
+      framework: ["Langflow", "LangChain", "Streamlit"],
       language: ["Python"],
     },
     featured: false,
     priority: false,
-    scaleNote: "A short build to test a full retrieval-augmented generation (RAG) pipeline from data to chat interface.",
-    links: { 
-      repo: "https://github.com/Akirenaki/astronomy-rag-chatbot", 
-      demo: null, 
-      presentation: null, 
-      document: null, 
+    highlight: "Langflow workflow scored 97.50/100 in IBM SkillsBuild x Hacktiv8 programme",
+    scaleNote: "Two short experiments in presenting astronomy data through AI workflows and retrieval-grounded chat.",
+    sourceCodes: [
+      {
+        label: "Star chatbot",
+        url: "https://github.com/Akirenaki/astronomy-rag-chatbot",
+      },
+      {
+        label: "Exoplanet workflow",
+        url: "https://drive.google.com/file/d/1pXv6aLrtb_R9gHJckGTS_TaIc65dmF83/view?usp=sharing",
+      },
+    ],
+    links: {
+      repo: null,
+      demo: null,
+      presentation: null,
+      document: null,
       video: null },
     summary:
-      "General-purpose chatbots can make up details about a specific star. This assistant answers questions about the 50 brightest named stars in the HYG database using only the records it retrieves, and tells you when a star or fact is not in its data.",
+      "One experiment uses Langflow to turn exoplanet data into a structured analysis; the other retrieves records from a fixed HYG subset to answer questions about named stars. The workflow scored 97.50/100 in the IBM SkillsBuild programme with Hacktiv8. The chatbot answers from retrieved records and says when its dataset lacks the information.",
     cv: {
       problem:
-        "General-purpose chatbots can produce fluent, unsupported answers about a specific star, which is hard for a learner to spot and easy to repeat.",
+        "Astronomical data can be difficult to explore in tables, while general-purpose chatbots can produce unsupported details about a specific object.",
       approach:
-        "Built a retrieval-augmented generation pipeline in Python with LangChain, Chroma and the Gemini API over a subset of the HYG stellar database, with system-prompt guardrails that confine answers to retrieved records and a Streamlit chat that keeps session history for follow-up questions.",
+        "Built an initial Langflow workflow for structured exoplanet analysis, then a separate retrieval-based chat over 50 named stars in the HYG database. The second prototype prepares searchable star records and grounds responses in retrieved context.",
       impact:
-        "Every answer traces to a record in the dataset, and a missing record produces an honest refusal. Completed as the final project of the Hacktiv8 x AVPN course on LLM tools and the Gemini API, and serves as a decoupled prototype for a conversational layer on Taraka Sutra.",
+        "The Langflow workflow scored 97.50/100 in the IBM SkillsBuild University Education programme with Hacktiv8. The later chatbot demonstrates a retrieval-and-refusal pattern, but it remains a fixed-data experiment rather than a live catalogue service.",
     },
     stack: {
-      visible: ["Python", "LangChain", "Streamlit", "Chroma"],
-      hidden: ["Gemini API", "pandas", "HYG stellar database", "RAG"],
+      visible: ["Astronomy Data", "AI Workflows", "Retrieval"],
+      hidden: ["Langflow", "Python", "LangChain", "Streamlit", "Chroma", "HYG database"],
     },
     caseStudy: [
       {
-        heading: "The problem",
-        text: "Ask a language model about a specific star and it can produce a fluent answer that nothing supports. For someone learning astronomy that is hard to spot and easy to repeat. This assistant is built so that every answer comes from a record in its dataset, and a missing record produces an honest \"I don't have that\" instead of a guess.",
+        heading: "Two questions about presenting astronomical data",
+        text: "In May I built an Exoplanet Data Insight workflow in Langflow for the IBM SkillsBuild University Education initiative with Hacktiv8. It takes exoplanet data through an AI-agent workflow and returns a structured analysis. The programme score was 97.50/100.",
       },
       {
-        heading: "How it answers",
-        text: "pandas turns a subset of the HYG stellar database into one document per star, converting distance from parsecs to light-years, and Chroma stores the vectors. A question is embedded with gemini-embedding-001, the four most similar star records come back, and gemini-3.6-flash writes the answer from those records and the recent conversation. System-prompt guardrails keep it inside the retrieved context, and a Streamlit chat keeps session history so follow-up questions make sense.",
+        heading: "Retrieval for questions about individual stars",
+        text: "In August I tested a different problem: a chatbot can answer fluently about a specific star without reliable support. I prepared a fixed subset of the HYG stellar database as one searchable document per star and converted distances from parsecs to light-years. The application embeds a question, retrieves the four closest records, then asks a language model to respond from that context. I instructed it to say when the requested star or fact was absent instead of filling the gap from general knowledge.",
       },
       {
-        heading: "What it leaves out, on purpose",
-        text: "It runs over a fixed, curated dataset, with no live SIMBAD or Exoplanet Archive calls, no shared deployment and no per-user rate limiting. Those were kept out of scope to finish within the deadline of the Hacktiv8 x AVPN course on LLM-based tools and the Gemini API, for which this was the final project. The aim was to prove the retrieval-and-guardrail pattern in isolation before it goes near a larger system.",
-      },
-      {
-        heading: "Where it leads",
-        text: "The assistant is a decoupled prototype for a future chat layer on top of Taraka Sutra. The pattern it proves, answer only from retrieved records and say so when nothing is retrieved, is the one that would carry over.",
+        heading: "A bounded experiment alongside Taraka Sutra",
+        text: "The chatbot retrieves from a fixed dataset. It does not query SIMBAD or NASA's Exoplanet Archive. I used it to test how retrieved records could support answers about individual stars. Taraka Sutra tackles a different problem: resolving catalogue identifiers before matching planet records.",
       },
     ],
   },
 ];
 
-// Live / Repo are derived from links so the filter always matches the buttons
-// shown on each card.
+// Live / Repo filters derive from link data so they match the buttons shown on
+// each card.
 export const isLive = (project) => Boolean(project.links?.demo);
-export const hasRepo = (project) => Boolean(project.links?.repo);
+export const getProjectSourceCodes = (project) =>
+  project.sourceCodes?.filter((source) => source.url) ??
+  (project.links?.repo ? [{ label: "Source Code", url: project.links.repo }] : []);
+export const hasRepo = (project) => getProjectSourceCodes(project).length > 0;
+export const getProjectBySlug = (slug) =>
+  projects.find((project) => project.slug === slug);
 
 export const featuredProjects = projects.filter((p) => p.featured);
 

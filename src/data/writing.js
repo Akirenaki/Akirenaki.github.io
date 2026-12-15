@@ -131,7 +131,7 @@ export const writing = [
     wordCount: 514,
     language: "English",
     summary:
-      "Nietzsche's Zarathustra treats the will to truth as a form of will to power, and describes life as something that continually surpasses itself, even turning against its own creations. The essay asks whether Dottore's pursuit of knowledge changes who he is, or only makes him more ruthless in serving the same aim. It tests that question against three episodes: his erasure of his own Segments, his claimed calm towards setbacks, and his acceptance of the end of his final experiment. In each it finds a shift in priorities without clear proof that his understanding of himself has changed. The conclusion is that surpassing oneself need not mean abandoning an aim, but that it stays unresolved whether the aim has changed Dottore or has absorbed even the prospect of failure.",
+      "Nietzsche's Zarathustra treats the will to truth as a form of will to power, and describes life as something that continually surpasses itself. The essay asks whether Dottore's pursuit of knowledge changes who he is, or only makes him more ruthless in serving the same aim. His erasure of his Segments, his response to setbacks and his final experiment show shifts in priority, but leave open whether he has changed how he understands himself.",
     tags: {
       subject: ["philosophy"],
       topic: ["self-surpassing"],
@@ -161,7 +161,7 @@ export const writing = [
     wordCount: 586,
     language: "English",
     summary:
-      "A search for a single necessary and sufficient criterion of gender assumes that gender has an intrinsic nature such a criterion could capture. Using the Madhyamaka arguments from emptiness and dependent origination, the essay argues that every candidate criterion (chromosomes, anatomy, hormones, social role, self-identification) depends on further conditions and concepts, so none can be an ultimate foundation. Because dependence and intrinsic essence exclude each other, gender has no essence. Gender categories nonetheless remain valid and useful as conventions in law, medicine and everyday life. The position is therefore neither essentialism nor nihilism: gender tracks real patterns, but is a conventional designation rather than an intrinsically existing thing.",
+      "Can a single feature define gender? Drawing on Madhyamaka ideas of emptiness and dependent origination, this essay argues that proposed criteria such as anatomy, hormones, social role and self-identification all depend on context. Gender categories still have practical value in law, medicine and everyday life, though they do not rest on an intrinsic essence.",
     tags: {
       subject: ["philosophy", "sociology"],
       topic: ["dependent-origination", "madhyamaka-buddhism", "emptiness", "gender"],
@@ -187,7 +187,7 @@ export const writing = [
     wordCount: 2363,
     language: "English",
     summary:
-      "Fresh and salt water really can stratify, but a real phenomenon is not a prediction. This essay asks whether the “two seas” verses (Qur’an 55:19–20 and 25:53) are specific and non-obvious enough to count as scientific foreknowledge, and finds that the modern reading supplies most of the detail itself. It tests the claim against what ancient observers could see for themselves, against classical exegesis such as Ibn Kathir’s geographical reading of the separation, and against the meaning of barzakh, which is far broader than “halocline”. It concludes that the verses can reasonably be read as theological description of the natural world that is compatible with oceanography without predicting it.",
+      "Do the “two seas” verses (Qur’an 55:19–20 and 25:53) describe a separation specific enough to count as scientific foreknowledge? This essay examines the claim against what ancient observers could see for themselves, against classical exegesis such as Ibn Kathir’s, and against the meaning of barzakh. It concludes that the verses can reasonably be read as theological description of the natural world that is compatible with oceanography without necessarily be a prediction.",
     tags: {
       subject: ["religious-studies", "philosophy", "oceanography"],
       topic: [
@@ -226,7 +226,7 @@ export const writing = [
     wordCount: 539,
     language: "English",
     summary:
-      "If an artificial system could suffer, denying it moral consideration solely because it lacks a biological brain would be a moral failure, not merely a technical judgement. The essay asks whether that exclusion reflects a principled theory of mind or only the limits of current explanation. Surveying functionalism, biological naturalism and emergentism, it argues that none gives principled grounds for treating a biological substrate as metaphysically necessary rather than merely sufficient, given what we currently know. Because the uncertainty is real and the moral risk is asymmetric, it concludes that restraint is safer than dismissal, and that denying artificial consciousness reflects epistemic caution rather than philosophical necessity.",
+      "Would an artificial system's capacity to suffer warrant moral consideration? Surveying functionalism, biological naturalism and emergentism, it argues that none gives principled grounds for treating a biological substrate as necessary rather than merely sufficient, given what we currently know. Because the uncertainty is real, it concludes that restraint is safer than dismissal, and that denying artificial consciousness reflects epistemic caution rather than philosophical necessity.",
     tags: {
       subject: ["philosophy", "ethics"],
       topic: [
@@ -267,7 +267,7 @@ export const writing = [
     wordCount: 1067, // Indonesian text, after the redactions became "Anda"; excludes the title, the source line and the closing reading list
     language: "Indonesian",
     summary:
-      "This essay responds to a presentation that tries to reconcile Islamic cosmology with science, linking the seven heavens, the angels and the Isra’ Mi’raj to the Fermi paradox and the Kardashev scale. It argues that the case rests on a category error (applying a scale for physical civilisations to metaphysical beings), on equivocation over words such as energy and dimension, and on an argument from ignorance. It adds that the central claims are unfalsifiable and that the reading of the number seven is inconsistent. It closes by suggesting the presentation answers a sincere wish to hold faith and reason together, but does so at the cost of both.",
+      "This essay responds to a presentation that tries to reconcile Islamic cosmology with science, linking the seven heavens, the angel plane, and the Isra’ Mi’raj to the Fermi paradox and the Kardashev scale. It argues that the case rests on a category error, on equivocation over words such as energy and dimension, and on an argument from ignorance. It adds that the central claims are unfalsifiable and that the reading of the number seven is inconsistent. It closes by suggesting the presentation answers a sincere wish to hold faith and reason together, but does so at the cost of both.",
     tags: {
       subject: ["philosophy", "religious-studies"],
       topic: ["fermi-paradox", "kardashev-scale", "falsifiability", "scientific-miracle-claims", "kardashev-scale"],
@@ -292,7 +292,7 @@ export const writing = [
     wordCount: 710, // Indonesian text; excludes the title and the reference list
     language: "Indonesian",
     summary:
-      "Indonesia faces corruption, forest fires, air pollution and shrinking civil liberties, yet public debate keeps returning to the morality and existence of LGBTQ people. The essay reads this through scapegoating, comparing it with the anti-Chinese violence of May 1998, when official rhetoric and the redirection of public anger harmed a minority with little political protection. It points to Presidential Regulation 111 of 2025, which lists the spread of LGBTQ culture as a nonmilitary threat, and to the 2026 harassment of LGBTQ students and persecution of trans women in Bogor. It does not claim that every anti-LGBTQ campaign is a deliberate distraction, and it acknowledges that the 1998 comparison has limits. Its argument is that, whatever the intent, scapegoating works politically by directing anger at the powerless and narrowing scrutiny of those who hold power, and that ignorance does not remove responsibility for violence.",
+      "Why do LGBTQ people draw such attention in public debate while corruption, forest fires, pollution and civil liberties receive less? The essay reads this through scapegoating, comparing it with the anti-Chinese violence of May 1998, when official rhetoric and the redirection of public anger harmed a minority with little political protection, then discusses Presidential Regulation 111 of 2025 and attacks on LGBTQ students and trans women in Bogor in 2026. It argues scapegoating works politically by directing anger at the powerless and narrowing scrutiny of those who hold power, and that ignorance does not remove responsibility for violence.",
     tags: {
       subject: ["political-science", "sociology"],
       topic: ["scapegoating", "accountability", "lgbtq-rights", "may-1998-riots"],
@@ -323,7 +323,7 @@ export const writing = [
     wordCount: 6504,
     language: "Indonesian",
     summary:
-      "This experimental study examines whether fish viscera from the Pantai Baron fish auction site in Gunungkidul can be fermented into liquid organic fertiliser. Over 14 days, it tracks the product’s acidity and physical characteristics, then assesses its suitability as an environmentally friendly way to manage fishery waste. The paper concludes that the resulting fertiliser has characteristics that support its use as an organic fertiliser and could contribute to more sustainable agriculture.",
+      "FISHCOM examines whether fish viscera from the Pantai Baron fish auction site in Gunungkidul can be fermented into liquid organic fertiliser. Over 14 days, we track the product’s acidity and physical characteristics, then assesses its suitability as an environmentally friendly way to manage fishery waste. The paper concludes that the resulting fertilizer has characteristics that support its use as an organic fertiliser and could contribute to more sustainable agriculture.",
     tags: {
       subject: ["agriculture", "environmental-science"],
       topic: ["fish-waste", "liquid-organic-fertilizer", "sustainable-agriculture", "waste-management"],
@@ -349,7 +349,7 @@ export const writing = [
     wordCount: 1210, // Indonesian text; excludes the title
     language: "Indonesian",
     summary:
-      "In the land of Ekleipsis, a church burns heretics in the name of its god, and Neikos, a student of Natural Philosophy, sees nothing worth questioning in it at first. A page that slips out of Professor Skemma's lecture notes suggests that the sky does not behave as doctrine says, and that the god's light may be something other than divine; this causes a torrent of doubt to stir within Neikos' mind. Neikos, Skemma and two fellow students decide how far to push that knowledge, and what each of them is willing to risk. The story is told in retrospect, and asks what freedom is worth when truth, restraint and silence each fail to protect anyone.",
+      "In the land of Ekleipsis, a church burns what it labelled as the heretics in the name of its god, and Neikos, a student of Natural Philosophy, sees nothing worth questioning in it at first. A page that slips out of Professor Skemma's lecture notes suggests that the sky does not behave as doctrine says, and that the god's light may be something other than divine; this causes a torrent of doubt to stir within Neikos' mind. Neikos, Skemma, Eleos, and Epieikeia decide how far to push that knowledge, and what each of them is willing to risk. ",
     tags: {
       genre: ["philosophical-science-fantasy", "social-science-fiction", "dystopian-science-fiction", "dark-fantasy"],
       theme: [

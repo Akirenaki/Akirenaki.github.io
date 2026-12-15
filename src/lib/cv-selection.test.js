@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { projects } from "../data/projects.js";
+import { getProjectSourceCodes, projects } from "../data/projects.js";
 import { awards, certifications, testScores } from "../data/awards.js";
 import { profile } from "../data/profile.js";
 import {
@@ -11,6 +11,28 @@ import {
   cvTestScores,
   formatCvDate,
 } from "../data/cv.js";
+test("a project can expose multiple labelled source code links", () => {
+  const project = {
+    sourceCodes: [
+      { label: "First project", url: "https://github.com/example/first" },
+      { label: "Second project", url: "https://github.com/example/second" },
+    ],
+    links: { repo: null },
+  };
+  assert.deepEqual(getProjectSourceCodes(project), project.sourceCodes);
+});
+
+test("the merged astronomy AI entry links to both source-code files", () => {
+  const project = projects.find((entry) => entry.slug === "astronomy-object-chat-assistant");
+  assert.deepEqual(
+    getProjectSourceCodes(project).map(({ label }) => label),
+    ["Star chatbot", "Exoplanet workflow"],
+  );
+  assert.equal(
+    getProjectSourceCodes(project)[1].url,
+    "https://drive.google.com/file/d/1pXv6aLrtb_R9gHJckGTS_TaIc65dmF83/view?usp=sharing",
+  );
+});
 
 test("CV lists every flagship and standard project, and no mini project", () => {
   const expected = projects.filter((p) => p.scale !== "mini").map((p) => p.slug).sort();

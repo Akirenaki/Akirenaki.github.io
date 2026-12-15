@@ -49,7 +49,7 @@ export const awards = [
     credentialUrl: "https://drive.google.com/file/d/1xIl2_sEP3sWdrcppraIfLBayJEv6iGi8/view?usp=sharing",
     imageLink: "https://drive.google.com/file/d/1xIl2_sEP3sWdrcppraIfLBayJEv6iGi8/view?usp=sharing",
     detail:
-      "Top-five national finalist among approximately 200 teams as team Gottderphysik. Contributed to a three-person team's Design Thinking project: researched, helped construct and test a household-scale electrostatic-precipitator prototype, prepared its demonstration and presentation, and primarily answered the expert panel's questions at ITB Ganesha.",
+      "Top-five national finalist among approximately 200 teams as team Gottderphysik. In the three-person Design Thinking project, I researched electrostatic precipitation and the Deutsch–Anderson model, prepared the slides and speech, and primarily answered the expert panel's questions at ITB Ganesha. My teammates led the physical prototype work.",
     cv: {
       title: "Top-five finalist",
       detail: "HMM ITB Mechanical Festival STEM Competition — among approximately 200 teams",
