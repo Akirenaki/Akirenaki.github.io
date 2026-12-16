@@ -188,8 +188,8 @@ const SUBSTITUTIONS = {
     return s;
   },
   "src/pages/Work.jsx": (s, w) => {
-    s = replaceExact(s, "Selected projects by Renee Astraea spanning astronomical data pipelines, full-stack web systems, and applied statistics.", "Selected projects, with case studies and technical write-ups.", w);
-    s = replaceExact(s, "Everything from full-stack astronomy tools to a trebuchet built for a physics grade. Start with the big\n          ones or the quick experiments", "Everything from large flagship projects to quick experiments. Start with the big\n          ones or the quick experiments", w);
+    s = replaceExact(s, "Case studies in astronomy software, education, research and modelling, with the questions and decisions behind each project.", "Selected projects, with case studies and technical write-ups.", w);
+    s = replaceExact(s, "Project Cherenkov and Taraka Sutra began with questions I met while preparing for OSN Astronomy. Other entries\n          cover a publishing platform, research and engineering projects. Browse by scale or filter by field, format\n          and tools.", "Selected projects, from large flagship builds to quick experiments. Browse by scale or filter by field, format\n          and tools.", w);
     return s;
   },
   "src/pages/Writing.jsx": (s, w) => replaceExact(s, "Academic writing, creative writing and personal notes by Renee Astraea.", "Academic writing, creative writing and personal notes.", w),
