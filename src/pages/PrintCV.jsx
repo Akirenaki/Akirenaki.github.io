@@ -68,7 +68,7 @@ function Bullets({ items }) {
 // to fetch the page to see the tag.
 export function meta() {
   return [
-    { title: `${cvProfile.displayName} — CV` },
+    { title: `${cvProfile.legalName} — Curriculum Vitae` },
     { name: "robots", content: "noindex" },
   ];
 }

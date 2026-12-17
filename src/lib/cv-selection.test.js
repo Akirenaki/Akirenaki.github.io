@@ -8,9 +8,16 @@ import {
   cvAwards,
   cvCertification,
   cvEducation,
+  cvProfile,
   cvTestScores,
   formatCvDate,
 } from "../data/cv.js";
+
+test("CV keeps the preferred display name and exposes the legal name", () => {
+  assert.equal(cvProfile.displayName, profile.namePreferred);
+  assert.equal(cvProfile.legalName, profile.nameLegal);
+});
+
 test("a project can expose multiple labelled source code links", () => {
   const project = {
     sourceCodes: [
