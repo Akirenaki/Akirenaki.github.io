@@ -10,7 +10,7 @@
 //     "standard" is included automatically; "mini" projects never are. Titles,
 //     date ranges and links are read from the project record. Condensed
 //     wording lives in `cvProjectWording` below (optional; a project without an
-//     entry falls back to its own `cv` lines, then to its `summary`).
+//     entry falls back to its `summary`).
 //   - Awards: every entry in awards.js is included automatically, newest
 //     first. An entry can set `cv: { title, detail }` for tighter CV wording,
 //     or `cv: false` to leave it off the CV.
@@ -125,16 +125,8 @@ const cvProjectWording = {
   },
 };
 
-// Fallback for a project with no condensed wording: its own CV lines from
-// projects.js, or its summary if it has none.
+// Use the project summary when no tailored CV bullets are provided.
 function automaticBullets(project) {
-  if (project.cv) {
-    return [
-      project.cv.problem && `Problem: ${project.cv.problem}`,
-      project.cv.approach && `Approach: ${project.cv.approach}`,
-      project.cv.impact && `Impact: ${project.cv.impact}`,
-    ].filter(Boolean);
-  }
   return [project.summary];
 }
 

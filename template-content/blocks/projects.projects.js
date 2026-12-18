@@ -16,11 +16,6 @@
     links: { repo: "https://github.com/your-username/example-flagship-project", demo: null, presentation: null, document: null, video: null },
     summary:
       "A placeholder summary: say what the project is and what problem it addresses, in a few sentences. This text is also the page's meta description.",
-    cv: {
-      problem: "One or two sentences on what was wrong or missing.",
-      approach: "What you built or did, with the specifics that matter.",
-      impact: "What changed, or could change, and the evidence for it.",
-    },
     stack: {
       visible: ["React", "JavaScript", "Node.js"],
       hidden: ["Tailwind CSS", "PostgreSQL"],
@@ -56,11 +51,6 @@
     priority: false,
     links: { repo: null, demo: null, presentation: null, document: null, video: null },
     summary: "A placeholder summary for a focused project with a clear goal.",
-    cv: {
-      problem: "What was missing.",
-      approach: "What you did.",
-      impact: "What changed.",
-    },
     stack: { visible: ["Python", "pandas"], hidden: [] },
     caseStudy: [
       { heading: "The problem", text: "Describe the problem in a paragraph." },

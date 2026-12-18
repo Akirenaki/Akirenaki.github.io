@@ -37,15 +37,8 @@
 // what is the problem, what was done about it, and what difference it makes (or
 // could make). Where a result is a prototype or a first measurement, say so.
 //
-// cv = the same three answers, compressed for the printable CV (/print):
-//   problem   one or two sentences on what was wrong or missing
-//   approach  what was built or done, with the specifics that matter
-//   impact    what changed, or could change, and the evidence for it
-// The printable CV (/print) includes every flagship and standard project
-// automatically, and never a mini one. It uses condensed bullets from cv.js when
-// that file has them for the slug; otherwise it prints these three lines, and
-// falls back to `summary` if a project has no `cv`. Keep personal details out of
-// `cv`: it is a document people forward.
+// The printable CV includes flagship and standard projects. It uses tailored
+// bullets from cv.js when available, or the project summary otherwise.
 
 export const SCALES = {
   flagship: {
@@ -66,7 +59,7 @@ export const projects = [
   {
     slug: "project-cherenkov",
     title: "Project Cherenkov",
-    dateRange: "Jun 2026 - Present",
+    dateRange: "August 2026 - Present",
     role: "Co-creator & lead developer",
     scale: "flagship",
     filters: {
@@ -79,15 +72,7 @@ export const projects = [
     priority: true,
     links: { repo: "https://github.com/project-cherenkov/project-cherenkov-app", demo: "https://www.projectcherenkov.dev/", presentation: null, document: null, video: null },
     summary:
-      "Project Cherenkov grew out of my OSN Astronomy preparation: I could follow the derivations without picturing the sky they described. I co-founded a bilingual, open-source learning platform built around interactive explanations, then drew on my experience teaching junior students to shape its study planner.",
-    cv: {
-      problem:
-        "Indonesian Science Olympiad (OSN) editorials in informatics, physics and astronomy are written as proofs that can be followed line by line without the underlying idea ever landing, and students have little guidance on which topic deserves the next hour of limited study time.",
-      approach:
-        "Co-founded a five-person team and lead development of an open-source, bilingual OSN learning platform. Its interactive materials make scientific and mathematical ideas easier to explore; its study planner uses topic self-ratings and quiz answers to estimate mastery.",
-      impact:
-        "The platform pairs written explanations with interactive learning materials and helps students organise review around their OSN stage and exam date. Its open-source code and visual content editor let other writers add materials without changing the rendering code.",
-    },
+      "Project Cherenkov grew out of my July OSN Astronomy preparation: I could follow the derivations without picturing the sky they described. I co-founded a bilingual, open-source learning platform built around interactive explanations, then drew on my experience teaching junior students to shape its study planner.",
     stack: {
       visible: ["Next.js", "TypeScript", "Drizzle ORM", "PostgreSQL"],
       hidden: [
@@ -102,7 +87,7 @@ export const projects = [
     caseStudy: [
       {
         heading: "A geometry I could not picture",
-        text: "Project Cherenkov began with a problem I met while preparing for OSN Astronomy. I knew Betelgeuse's declination was about +7°24′ and that declination worked like latitude, but I could not form a clear picture of the celestial geometry. I learn by deriving relationships, yet the derivations did not help when I could not visualise the system they described. The free material I found was mostly textbooks; many interactive tools were behind paywalls. I wanted to make the geometry something a learner could inspect.",
+        text: "Project Cherenkov began with a problem I met while preparing for OSN Astronomy in July 2026. I knew Betelgeuse's declination was about +7°24′ and that declination worked like latitude, but I could not form a clear picture of the celestial geometry. I learn by deriving relationships, yet the derivations did not help when I could not visualise the system they described. The free material I found was mostly textbooks; many interactive tools were behind paywalls. I wanted to make the geometry something a learner could inspect.",
       },
       {
         heading: "From a quick prototype to a team project",
@@ -129,7 +114,7 @@ export const projects = [
   {
     slug: "astronomical-multi-catalog-identifier-matcher",
     title: "Taraka Sutra: Astronomy Multi-Catalog Identifier Matcher",
-    dateRange: "May 2026 - Present",
+    dateRange: "Jul 2026 - Present",
     role: "Developer (CS50x capstone project)",
     scale: "flagship",
     filters: {
@@ -148,15 +133,7 @@ export const projects = [
       video: "https://drive.google.com/file/d/1cWTQCo0t_UkGv3tUrxnidvWAXmcYBr4j/view?usp=sharing",
     },
     summary:
-      "While studying exoplanets for OSN, I became curious about how different catalogues name the same object. Taraka Sutra resolves an identity through SIMBAD before matching its aliases against NASA's Exoplanet Archive, distinguishing a genuine no-match from an uncertain name or failed lookup.",
-    cv: {
-      problem:
-        "Astronomical catalogues can describe the same object with different identifiers, so a search under one name may miss data filed under another.",
-      approach:
-        "Developed an asynchronous application that resolves an object through SIMBAD, expands its aliases and then matches those identifiers against NASA's Exoplanet Archive. Its result states whether the identity was resolved, partial, ambiguous, unresolved or blocked by a failed lookup.",
-      impact:
-        "The public repository grew from a CS50x final project into an inspectable catalogue-matching workflow. A separate AI summary helps explain returned records but cannot change the deterministic match.",
-    },
+      "In mid-June, while studying exoplanets for OSN, I became curious about how different catalogues name the same object. Taraka Sutra resolves an identity through SIMBAD before matching its aliases against NASA's Exoplanet Archive, distinguishing a genuine no-match from an uncertain name or failed lookup.",
     stack: {
       visible: ["FastAPI", "Async Python", "PostgreSQL", "Three.js"],
       hidden: [
@@ -170,7 +147,7 @@ export const projects = [
     caseStudy: [
       {
         heading: "A catalogue question from OSN",
-        text: "While studying exoplanets and their detection for OSN Astronomy, I became interested in the records behind the discoveries. Different catalogues can assign different identifiers to the same star: 51 Pegasi, 51 Peg and HD 217014, for example. If a search stops at the name first entered, an existing planet record can be missed. I wanted to see whether I could connect those records with a deterministic workflow rather than a language model guessing that two names referred to the same object.",
+        text: "In mid-June, while studying exoplanets and their detection for OSN Astronomy, I became interested in the records behind the discoveries. Different catalogues can assign different identifiers to the same star: 51 Pegasi, 51 Peg and HD 217014, for example. If a search stops at the name first entered, an existing planet record can be missed. I wanted to see whether I could connect those records with a deterministic workflow rather than a language model guessing that two names referred to the same object.",
       },
       {
         heading: "Resolve the object before searching for planets",
@@ -217,14 +194,6 @@ export const projects = [
     },
     summary:
       "I wanted a place to publish project case studies, essays and documents alongside a CV. One structured project record supplies each card, filter, case study and CV entry; an allowlisted generator also produces a reusable version without my personal content.",
-    cv: {
-      problem:
-        "I needed one place to present software projects with their technical context, independent writing, and a CV without duplicating core information across pages.",
-      approach:
-        "Designed and built a custom React and React Router site. Structured project and profile data power work filters, detailed case studies, and a print-ready CV; writing entries are published as web pages and downloadable PDFs. The site is statically prerendered and deployed to GitHub Pages.",
-      impact:
-        "Creates a public, navigable record of projects and writing while shared data keeps key details consistent across cards, case studies, and the CV. Its reusable implementation also powers a separate, placeholder-only GitHub Pages template.",
-    },
     stack: {
       visible: ["React", "React Router", "Vite", "Tailwind CSS"],
       hidden: ["JavaScript", "GitHub Pages", "Static Prerendering", "Structured Content"],
@@ -265,14 +234,6 @@ export const projects = [
     links: { repo: null, demo: null, presentation: "https://www.canva.com/design/DAHYiiHjAYY/hSIGcRzfADT_DI9ReJU3dA/view", document: "https://docs.google.com/document/d/1R0dAcxLPMbcEnnX94fn_tGCD5EA6XCZ5N7tAJ9ujUc0/edit?usp=sharing", video: null },
     summary:
       "FISHCOM tested whether fish viscera from Pantai Baron could be fermented into liquid fertiliser for alkaline soils. The report records the fertiliser's pH falling from 6 to 4 after 14 days. Litmus tests showed a qualitative shift towards neutral in treated soil, but the study gives no numeric final pH or crop-growth result.",
-    cv: {
-      problem:
-        "The alkaline karst soil of Gunungkidul (about pH 8) is poor for crops, while fish remains are a disposal cost for the fishers and fish auction facilities (TPI) that produce them.",
-      approach:
-        "Co-authored an exploratory study using a nine-stage Borg & Gall R&D framework. The work sampled soil across three coastal hydrological zones at Pantai Baron and fermented fish viscera anaerobically for 14 days to produce liquid organic fertiliser. The report describes three 1 kg soil samples and viscera from two tuna.",
-      impact:
-        "The report records the fertiliser's pH changing from 6 to 4 and the sampled soil's initial pH as 8. It describes a qualitative litmus shift towards neutral after treatment, but gives no numerical final soil pH or crop-growth result.",
-    },
     stack: {
       visible: ["Field Research", "pH Analysis"],
       hidden: ["Borg & Gall R&D Model", "Circular Economy Design"],
@@ -314,14 +275,6 @@ export const projects = [
     links: { repo: null, demo: null, presentation: "https://www.canva.com/design/DAHHk1lpO2Y/4w1368XzuAu0H8XoTlr0HA/view", document: null, video: null },
     summary:
       "For HMM ITB's M-Fest 2026, our three-person team investigated a household electrostatic precipitator for smoke from burning leaves and paper. I researched the physics, prepared the slides and speech, and answered the judges' questions. My teammates led the wider research and physical prototype; our team placed in the top five of about 200.",
-    cv: {
-      problem:
-        "Burning household waste is routine in my area, and the smoke and fly ash from incomplete combustion drift into neighbouring homes. A fix that depends on everyone stopping is unlikely to work, so the aim was to make the burning less harmful.",
-      approach:
-        "Researched electrostatic precipitation and the Deutsch–Anderson model, then prepared the presentation and speech and primarily answered the expert panel's questions. Teammates led the wider research and physical prototype work.",
-      impact:
-        "Reached the top five among approximately 200 teams in the M-Fest 2026 national STEM competition and presented to an expert panel at ITB. The prototype demonstrated the electrostatic-precipitation concept qualitatively; no quantitative particulate-capture efficiency or emissions-reduction result was established.",
-    },
     stack: {
       visible: ["Hardware Prototyping", "Electrostatics"],
       hidden: ["High-Voltage Ionisation", "Design Thinking"],
@@ -364,14 +317,6 @@ export const projects = [
     links: { repo: "https://github.com/Akirenaki/Starship-V3-Rocket", demo: null, presentation: null, document: null, video: null },
     summary:
       "For the BIRST 2026 Level 3 challenge, we designed and simulated a two-stage vehicle in OpenRocket for a Falcon 9 Crew-9 mission profile. With no parachutes or active steering and only pre-timed burns, the simulation produced touchdown speeds of 14.9–16.7 m/s against a 5 m/s target and about 0.9 km of wind drift; this was a simulation, not a physical launch.",
-    cv: {
-      problem:
-        "Landing a rocket stage on its own engines normally relies on active guidance. The BIRST 2026 Level 3 challenge asks for a simulated Falcon 9 Crew-9 launch from Cape Canaveral that reaches a 3,000 m apogee and lands both stages propulsively.",
-      approach:
-        "Co-designed and simulated a two-stage vehicle in OpenRocket with one teammate, taking the strictest version of the task: no parachutes, no active stability control, only burns timed in advance. Recreated the SLC-40 launch site in OpenWind with a 30-layer wind profile (3.1 to 14.4 m/s), viewed the simulated trajectories in Google Earth through OpenEarth, and modelled custom swept fins as grid-fin analogues.",
-      impact:
-        "The OpenRocket simulation reached an apogee of 2,999.97 m against the 3,000.00 m target and stayed subsonic (peak Mach 0.973). Simulated landing missed the 5.0 m/s specification, at 16.7 m/s for the upper stage and 14.9 m/s for the booster, with 0.86 to 0.95 km of wind drift. These simulation outputs show the limits of fixed-delay burns and uncorrected crosswind.",
-    },
     stack: {
       visible: ["OpenRocket", "OpenWind"],
       hidden: ["OpenEarth / Google Earth", "Retropropulsive landing", "Wind modelling"],
@@ -419,14 +364,6 @@ export const projects = [
     },
     summary:
       "We modelled how sling length, release angle and counterweight mass interact, built a browser simulator to explore the variables, then compared the ideal model with a physical trebuchet. The prototype's reported system efficiency was 43.8%.",
-    cv: {
-      problem:
-        "A trebuchet's range depends on interacting variables (sling length, release angle and counterweight mass), and an ideal model ignores the energy a real machine loses.",
-      approach:
-        "Derived trajectory and force equations from classical mechanics, programmed a browser simulator for tuning the variables, and built and tested a physical prototype.",
-      impact:
-        "Measured a system efficiency of 43.8%, so more than half of the counterweight's energy never reaches the projectile; the simulator lets anyone explore the trade-offs.",
-    },
     stack: {
       visible: ["JavaScript", "Physics Modelling"],
       hidden: ["Trajectory Simulation", "Experimental Design"],
@@ -480,14 +417,6 @@ export const projects = [
       video: null },
     summary:
       "One experiment uses Langflow to turn exoplanet data into a structured analysis; the other retrieves records from a fixed HYG subset to answer questions about named stars. The workflow scored 97.50/100 in the IBM SkillsBuild programme with Hacktiv8. The chatbot answers from retrieved records and says when its dataset lacks the information.",
-    cv: {
-      problem:
-        "Astronomical data can be difficult to explore in tables, while general-purpose chatbots can produce unsupported details about a specific object.",
-      approach:
-        "Built an initial Langflow workflow for structured exoplanet analysis, then a separate retrieval-based chat over 50 named stars in the HYG database. The second prototype prepares searchable star records and grounds responses in retrieved context.",
-      impact:
-        "The Langflow workflow scored 97.50/100 in the IBM SkillsBuild University Education programme with Hacktiv8. The later chatbot demonstrates a retrieval-and-refusal pattern, but it remains a fixed-data experiment rather than a live catalogue service.",
-    },
     stack: {
       visible: ["Astronomy Data", "AI Workflows", "Retrieval"],
       hidden: ["Langflow", "Python", "LangChain", "Streamlit", "Chroma", "HYG database"],
