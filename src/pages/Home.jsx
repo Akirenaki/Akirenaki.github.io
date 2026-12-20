@@ -8,7 +8,7 @@ import { WritingCard } from "../components/WritingCard";
 import { PlaceholderImage } from "../components/PlaceholderMedia";
 import { PrintCVButton } from "../components/PrintCVButton";
 import { InfoTooltip } from "../components/InfoTooltip";
-import { buildMeta } from "../lib/seo";
+import { buildMeta, profilePageJsonLd } from "../lib/seo";
 
 // One deliberate motion moment for the whole site: the hero text and portrait
 // settle in on first load, staggered slightly. Framer Motion was already a
@@ -29,8 +29,9 @@ const portraitVariants = {
 export function meta() {
   return buildMeta({
     description:
-      "Aspiring astrophysicist and developer building astronomical data pipelines, statistical models, and interactive tools. Projects, case studies, and CV.",
+      "Portfolio of Renee Astraea (Raden Bagus Narendra Tsaqiif Aryasuta Maldini), aspiring astrophysicist and developer. Projects, case studies and CV.",
     path: "/",
+    jsonLd: [profilePageJsonLd("/")],
   });
 }
 
@@ -69,9 +70,12 @@ export function Home() {
             animate="visible"
             variants={textVariants}
           >
-            <p className="font-body text-sm tracking-wide text-ink-soft">{profile.nameLegal}</p>
-            <h1 className="mt-1 font-display text-5xl font-medium leading-[1.05] text-ink md:text-6xl">
-              {profile.namePreferred}
+            {/* Both names live inside the one <h1>, so the legal name counts as
+                heading text for search. The legal name is styled to look exactly as
+                it did when it was a separate paragraph above the heading. */}
+            <h1 className="font-display text-5xl font-medium leading-[1.05] text-ink md:text-6xl">
+              <span className="block font-body text-sm font-normal leading-normal tracking-wide text-ink-soft">{profile.nameLegal}</span>
+              <span className="mt-1 block">{profile.namePreferred}</span>
             </h1>
             {profile.pronouns && (
               <p className="mt-1.5 font-body text-sm tracking-wide text-ink-soft">

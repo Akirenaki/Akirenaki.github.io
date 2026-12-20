@@ -8,7 +8,7 @@ import { InfoTooltip } from "../components/InfoTooltip";
 import { ContentGate } from "../components/ContentGate";
 import { LinkedText } from "../components/LinkedText";
 import { useGlobalLocks } from "../components/useGlobalLocks";
-import { buildMeta } from "../lib/seo";
+import { buildMeta, profilePageJsonLd } from "../lib/seo";
 
 const SECTIONS = [
   { id: "stack", label: "Technical stack" },
@@ -24,8 +24,9 @@ const SECTIONS = [
 export function meta() {
   return buildMeta({
     title: "About & Credentials",
-    description: `${profile.roleSummary}. Technical stack, education, test scores, experience, and awards.`,
+    description: `${profile.namePreferred} (${profile.nameLegal}): ${profile.roleSummary}. Education, experience, test scores and awards.`,
     path: "/about",
+    jsonLd: [profilePageJsonLd("/about")],
   });
 }
 
