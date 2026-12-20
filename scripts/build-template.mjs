@@ -44,6 +44,8 @@ const COPY_DIRS = ["scripts", "src", ".github/workflows/deploy.yml", "public/ass
 // file that is not named here or provided by template-content/ is left out, so
 // the template build fails loudly instead of leaking it.
 const SRC_EXCLUDE_DIRS = ["src/writing"];
+// Tests that name the author's real entries; the generic version stays in the template.
+const SRC_EXCLUDE_FILES = ["src/lib/cv-selection.site.test.js"];
 const SRC_DATA_COPIED = new Set(["writing-taxonomy.js", "writing-emblems.js", "projects.js", "writing.js", "cv.js", "companion.js", "error-screen.js", "past-reverie.js", "lock-sites.js"]);
 // Replaced wholesale by template-content/data/<name>.
 const WHOLE_FILE_OVERLAYS = ["profile.js", "awards.js", "experience.js"];
@@ -106,6 +108,7 @@ async function copyInto(out, rel) {
     filter: (src) => {
       const r = path.relative(ROOT, src).split(path.sep).join("/");
       if (SRC_EXCLUDE_DIRS.some((d) => r === d || r.startsWith(d + "/"))) return false;
+      if (SRC_EXCLUDE_FILES.includes(r)) return false;
       if (r.startsWith("src/data/") && r !== "src/data") return SRC_DATA_COPIED.has(path.basename(r));
       if (r.startsWith("scripts/") && SCRIPTS_EXCLUDE.has(path.basename(r))) return false;
       return true;
@@ -203,7 +206,6 @@ const SUBSTITUTIONS = {
     return replaceExact(s, '<span className="hidden print:inline">Renee Astraea · </span>', '<span className="hidden print:inline">{SITE_NAME} · </span>', w);
   },
   // Tests that name the author's real entries are pointed at the placeholder entries instead.
-  "src/lib/cv-selection.test.js": (s, w) => replaceExact(s, 'assert.equal(cvCertification.title, "AI Agent for Data Analysis");', 'assert.equal(cvCertification.title, "Example Certificate in Data Analysis");', w),
   "src/lib/writing-source.test.js": (s, w) =>
     replaceExact(s, 'sourceFile(writing.find((w) => w.slug === "cerita-tanpa-judul")), "src/writing/creative-writing/cerita-tanpa-judul.md"', 'sourceFile(writing.find((w) => w.slug === "example-short-story")), "src/writing/creative-writing/example-short-story.md"', w),
   "src/lib/writing-filter.test.js": (s, w) => {
@@ -231,8 +233,6 @@ const BLOCKS = {
   "src/data/writing-taxonomy.js": { FACETS: "writing-taxonomy.FACETS.js" },
   "src/data/cv.js": {
     cvProfile: "cv.cvProfile.js",
-    cvProjectWording: "cv.cvProjectWording.js",
-    cvExperience: "cv.cvExperience.js",
     cvSkills: "cv.cvSkills.js",
   },
   "src/data/companion.js": { GROUPS: "companion.GROUPS.js", COMPANION_QUESTIONS: "companion.COMPANION_QUESTIONS.js" },

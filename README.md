@@ -133,10 +133,8 @@ hardware/engineering projects.
 5. Options within one filter group use OR logic; different groups use AND
    logic. Active filters appear as removable chips.
 6. Cards can expose repository, live demo, presentation, and document links.
-7. Case studies describe the problem, approach, and impact. The optional
-   `cv.problem`, `cv.approach`, and `cv.impact` values are the printable CV's
-   fallback text for a flagship or standard project that has no condensed
-   bullets in `src/data/cv.js`.
+7. Case studies describe the problem, approach, and impact. A project with
+   `inCV: true` needs a `CVRole` and `CVDescription` for the printable CV.
 
 The prerender list reads project slugs from the same data file, so adding a
 project does not require maintaining a second route list.
@@ -204,27 +202,35 @@ It is a curated two-page A4 academic–professional CV, not a dump of every
 record on the site. Most of it is read from the shared data files, so it stays
 current without a separate edit:
 
-- **Projects**: every `flagship` and `standard` project in `projects.js`
-  appears automatically (flagship first); `mini` projects never do. Titles,
-  dates and links come from the project record. `src/data/cv.js` can hold
-  condensed bullets and a shorter role per slug; without them the CV prints the
-  project's `cv` lines, or its `summary`.
-- **Awards**: every entry in `awards.js` appears automatically, newest first.
-  An award can set `cv: { title, detail }` for tighter wording, or `cv: false`
-  to stay off the CV.
-- **Contact fields and the SAT and IELTS results** come from `profile.js` and
-  `awards.js`.
+What the CV contains is set on each record where the fact lives. `/print` reads
+those records directly, in file order (keep each file newest first, and flagship
+projects first). Every record has an `inCV` boolean: `true` prints it, `false`
+leaves it off.
 
-Curated in `src/data/cv.js`: the display name and profile paragraph, the
-education line, the teaching, leadership and service entries, one selected
-certification, and the grouped skills.
+- **Projects** (`projects.js`): `inCV`, `CVRole` and `CVDescription` (a list of
+  condensed bullets). `CVRole` and `CVDescription` are required once `inCV` is
+  true; there is no fallback to `role` or `summary`.
+- **Experience** (`experience.js`): `inCV`, `CVTitle` and `CVDescription`
+  (required once `inCV` is true). A role with `children` prints as one
+  organisation block with its CV roles indented; `CVGroupTitle` on the parent is
+  the block heading and `CVOrg` the small line under it.
+- **Education** (`profile.js`) and **test scores** (`awards.js`): `inCV` and
+  `CVDescription` (bullets under an education entry; a short note after a test
+  score; empty for none).
+- **Awards** and **certifications** (`awards.js`): `inCV`. An award also needs
+  `cv: { title, detail }`, the wording the CV prints. Several certifications can
+  be on the CV. Each prints its credential ID (linked to `credentialUrl` when
+  both exist), or the URL when there is no ID.
+
+`src/data/cv.js` builds no entries. It holds the display name and profile
+paragraph, the grouped skills, and the date and credential formatting.
 
 Section order: Header, Profile, Education & Standardized Tests, Selected
 Projects & Research, Teaching, Leadership & Service, Awards & Selected
 Credentials, Technical Skills & Languages. Writing and the full certificate list
 are deliberately left out and remain on the website. To change what the CV
-shows, edit the shared record where the fact lives, or the CV-only wording in
-`cv.js`.
+shows, edit the record where the fact lives (`inCV`, `CVDescription`), or the
+profile paragraph and skills in `cv.js`.
 
 The page is styled for A4 output and hides browser-only notices and controls
 when printing. Visitors can click **Print / Save as PDF**, choose a printer,
@@ -357,7 +363,7 @@ Routine content changes should normally touch only `src/data/`:
 | `src/data/writing.js` | Essay metadata, ordering, PDFs, featured flags, and related versions |
 | `src/data/writing-taxonomy.js` | Writing facets and tag definitions |
 | `src/data/experience.js` | Experience and leadership entries |
-| `src/data/cv.js` | Curated, CV-only content for `/print` (selection, order, condensed wording) |
+| `src/data/cv.js` | CV profile paragraph, skills and formatting helpers for `/print`, which reads `inCV` / `CVDescription` straight from each record |
 | `src/data/awards.js` | Awards, certifications, scores, and technical-stack lists |
 | `src/data/error-screen.js` | Wording of the corrupted 404 / error screen, including the editable flavour lines |
 | `src/writing/academic-writing/`, `src/writing/creative-writing/` | Markdown source for each writing entry (folder follows its section), with generated text/PDF output |

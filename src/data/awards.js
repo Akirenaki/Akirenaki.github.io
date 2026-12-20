@@ -1,8 +1,11 @@
-// Awards & competitions, newest first. Shown in full on About; the printable CV
-// (/print) reads this list too, so a new entry here appears on the CV with no
-// further edit. Optional `cv: { title, detail }` sets tighter CV wording
-// (otherwise the CV prints `title` and `issuer`); `cv: false` keeps an entry off
-// the CV. `image` points at a file under public/assets/credentials/; until the
+// Awards & competitions, newest first. Shown in full on About. The printable CV
+// (/print) is controlled from each entry here:
+//   inCV                  true to print the award on the CV, false to leave it off.
+//   cv: { title, detail } the wording printed on the CV. Required on every award.
+//   credentialId / credentialUrl
+//                         printed under the entry on the CV: the ID (linked to
+//                         the URL when both exist), or just the URL.
+// `image` points at a file under public/assets/credentials/; until the
 // file exists the page shows a "Photo pending" placeholder. Optional
 // `imageLink` sets the destination when the award image is clicked; otherwise
 // the image links to `credentialUrl` when available.
@@ -14,6 +17,7 @@ export const awards = [
     title: "OSIFOG / BIRST 2026 (Level III, International) - Silver Tier, Rank 16",
     issuer: "Olimpíada Brasileira de Simulação de Foguetes (OSIFOG) | Brazilian International Rocket Simulation Tournament (BIRST)",
     date: "Dec 2026",
+    inCV: true,
     image: "/assets/credentials/award-osifog-birst-silver.jpg",
     imageLink: "https://drive.google.com/file/d/1UUzFHMok71qn-X5ddAgrazYOBFDrrxK-/view?usp=sharing",
     credentialId: "G47JNM",
@@ -26,9 +30,10 @@ export const awards = [
     },
   },
   {
-    title: "OSN-K Astronomy (City Level, SMA) - 3rd Place",
+    title: "OSN-K Astronomy - 3rd Place",
     issuer: "Dinas Pendidikan, Pemuda, dan Olahraga (Dikpora) DIY & Pusat Prestasi Nasional (Puspresnas)",
     date: "Jun 2026",
+    inCV: true,
     image: "/assets/credentials/award-osn-k-astronomi-juara-3.jpg",
     credentialId: "B/400.3.8/31121/D14",
     credentialUrl: "https://drive.google.com/file/d/1Ay8o5Ei9tN4LmjSD1lXtGSpKhDcVX2HY/view?usp=sharing",
@@ -37,13 +42,14 @@ export const awards = [
       "Third place in Astronomy at the city-level Indonesian National Science Olympiad (OSN-K), run  by Pusat Prestasi Nasional (Puspresnas), Ministry of Primary and Secondary Education, Indonesia.",
     cv: {
       title: "Third place",
-      detail: "OSN-K Astronomy, Yogyakarta city level (SMA)",
+      detail: "Yogyakarta city-levelOSN Astronomy, Puspresnas",
     },
   },
   {
     title: "HMM ITB Mechanical Festival - STEM Competition Finalist",
     issuer: "HMM ITB (Institut Teknologi Bandung)",
     date: "May 2026",
+    inCV: true,
     image: "/assets/credentials/award-hmm-itb-mechanical-festival.jpg",
     credentialId: "",
     credentialUrl: "https://drive.google.com/file/d/1xIl2_sEP3sWdrcppraIfLBayJEv6iGi8/view?usp=sharing",
@@ -52,13 +58,14 @@ export const awards = [
       "Top-five national finalist among approximately 200 teams as team Gottderphysik. In the three-person Design Thinking project, I researched electrostatic precipitation and the Deutsch–Anderson model, prepared the slides and speech, and primarily answered the expert panel's questions at ITB Ganesha. My teammates led the physical prototype work.",
     cv: {
       title: "Top-five finalist",
-      detail: "HMM ITB Mechanical Festival STEM Competition — among approximately 200 teams",
+      detail: "STEM Competition Mechanical Festival, HMM ITB",
     },
   },
   {
     title: "Immerse Education Essay Competition - Scholar's Laureate",
     issuer: "Immerse Education",
     date: "Feb 2026",
+    inCV: false,
     image: "/assets/credentials/award-immerse-scholar-laureate.jpg",
     credentialId: "",
     credentialUrl: "https://drive.google.com/file/d/14gdaVT9XdVgafAYoGw9n1taYiQ_Y9Mtg/view?usp=sharing",
@@ -74,6 +81,7 @@ export const awards = [
     title: "Semifinalist of New Primagama Mencari Juara Physics Category",
     issuer: "New Primagama",
     date: "Jan 2026",
+    inCV: false,
     image: "/assets/credentials/award-new-primagama.jpg",
     credentialId: "38330600013",
     credentialUrl: "https://drive.google.com/file/d/1sg-YnSpWpYaRWsDfeHC_HC0ZD2CkmF1K/view?usp=sharing",
@@ -89,6 +97,7 @@ export const awards = [
     title: "Immerse Education Essay Competition - Honours List",
     issuer: "Immerse Education",
     date: "Oct 2025",
+    inCV: false,
     image: "/assets/credentials/award-immerse-honours-list.jpg",
     credentialId: "",
     credentialUrl: "https://drive.google.com/file/d/1iL6RTRqBZsZ4D1XOd_C7zSNWLV3RWCgm/view?usp=sharing",
@@ -104,6 +113,7 @@ export const awards = [
     title: "Finalist of New Primagama Mencari Juara Physics Category",
     issuer: "New Primagama",
     date: "Jan 2025",
+    inCV: false,
     image: "/assets/credentials/award-new-primagama-finalist.jpg",
     credentialId: "03.02.025/NPMJ/1/2025",
     credentialUrl: "https://drive.google.com/file/d/1ZSPufUroz4I_ZRL0IHJHVZKEgyEGKyfI/view?usp=sharing",
@@ -116,13 +126,14 @@ export const awards = [
   }
 ];
 
-// Set `onCV` to true for the single certification selected for the printable CV.
+// Set `inCV` to true for each certification that should print on the CV. The CV
+// shows its issuer, date and credential ID (or URL).
 export const certifications = [
   {
     title: "LLM-Based Tools & Gemini API Integration for Data Scientists",
     issuer: "Hacktiv8 x AVPN",
     date: "Sept 2026",
-    onCV: false,
+    inCV: false,
     image: "/assets/credentials/certification-llm-based-tools-gemini-api-integration.jpg",
     credentialId: "09904/H8/CSR/MBA2/IX/2026",
     credentialUrl: "https://students.hacktiv8.com/certificates/5278ee5d-3179-4ded-878a-f4b0f87c4eca",
@@ -131,7 +142,7 @@ export const certifications = [
     title: "AI Agent for Data Analysis",
     issuer: "Hacktiv8 x IBM",
     date: "Jul 2026",
-    onCV: true,
+    inCV: true,
     image: "/assets/credentials/certification-ai-agent-data-analysis.jpg",
     credentialId: "00918/H8/CSR/ISUE/V/2026",
     credentialUrl: "https://students.hacktiv8.com/certificates/3bafb54b-78ee-42e7-aae4-19faf2505ec6",
@@ -140,7 +151,7 @@ export const certifications = [
     title: "AI Literacy",
     issuer: "IBM",
     date: "May 2026",
-    onCV: false,
+    inCV: false,
     image: "/assets/credentials/certification-ai-literacy.jpg",
     credentialId: "7522a184-3d1b-4667-82ee-c0e7e0072669",
     credentialUrl: "https://www.credly.com/badges/7522a184-3d1b-4667-82ee-c0e7e0072669/",
@@ -149,7 +160,7 @@ export const certifications = [
     title: "Getting Started with Data",
     issuer: "IBM",
     date: "May 2026",
-    onCV: false,
+    inCV: false,
     image: "/assets/credentials/certification-getting-started-with-data.jpg",
     credentialId: "bfc792bf-500c-4f2a-b6af-e907e2d940f6",
     credentialUrl: "https://www.credly.com/badges/bfc792bf-500c-4f2a-b6af-e907e2d940f6",
@@ -158,7 +169,7 @@ export const certifications = [
     title: "Intro to Data Analytics",
     issuer: "RevoU",
     date: "May 2026",
-    onCV: false,
+    inCV: false,
     image: "/assets/credentials/certification-intro-to-data-analytics.jpg",
     credentialId: "DAMC-110526-01-1-00178",
     credentialUrl: "https://drive.google.com/file/d/1aeAPANmi7liEMRlyydGqnS8lrhoMY2ep/view?pli=1",
@@ -167,7 +178,7 @@ export const certifications = [
     title: "Introduction to Software Engineering",
     issuer: "RevoU",
     date: "May 2026",
-    onCV: false,
+    inCV: false,
     image: "/assets/credentials/certification-introduction-to-software-engineering.jpg",
     credentialId: "CCSE 270426-01-1-00009",
     credentialUrl: "https://drive.google.com/file/d/1JCPZAtDwT-EUjwUjE8x12bnEj64OrleU/view?pli=1",
@@ -176,7 +187,7 @@ export const certifications = [
     title: "Intro to SQL",
     issuer: "Kaggle",
     date: "Mar 2026",
-    onCV: false,
+    inCV: true,
     image: "/assets/credentials/certification-intro-to-sql.jpg",
     credentialId: "",
     credentialUrl: "https://www.kaggle.com/learn/certification/reneeastraea/intro-to-sql",
@@ -185,7 +196,7 @@ export const certifications = [
     title: "Python",
     issuer: "Kaggle",
     date: "Mar 2026",
-    onCV: false,
+    inCV: true,
     image: "/assets/credentials/certification-python.jpg",
     credentialId: "",
     credentialUrl: "https://www.kaggle.com/learn/certification/reneeastraea/python",
@@ -212,11 +223,15 @@ export const technicalStack = {
 // `value` and `max` are numbers (they size the small bars); `decimals` is how
 // many decimal places to show, so IELTS reads 7.5 / 9.0 and the SAT reads
 // 1440 / 1600. Each section carries its own `max`.
+// CV: `inCV` prints the overall score on the CV; `CVDescription` is a short note
+// printed after it (e.g. a section breakdown), left empty for none.
 export const testScores = [
   {
     name: "SAT",
     fullName: "Scholastic Assessment Test",
     date: "Oct 2026",
+    inCV: true,
+    CVDescription: "",
     value: 1440,
     max: 1600,
     decimals: 0,
@@ -229,6 +244,8 @@ export const testScores = [
     name: "IELTS Academic",
     fullName: "International English Language Testing System",
     date: "Sep 2026",
+    inCV: true,
+    CVDescription: "",
     value: 7.5,
     max: 9,
     decimals: 1,

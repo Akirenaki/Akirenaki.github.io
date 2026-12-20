@@ -5,6 +5,12 @@
     dateRange: "Jan 2026 - Present",
     role: "Lead developer",
     scale: "flagship",
+    inCV: true,
+    CVRole: "Lead Developer",
+    CVDescription: [
+      "A condensed CV bullet describing what you built and the technology involved.",
+      "A second bullet with a concrete result or detail.",
+    ],
     filters: {
       domain: ["Education", "Data Science"],
       type: ["Web App"],
@@ -41,6 +47,9 @@
     dateRange: "Mar 2026 - Apr 2026",
     role: "Developer",
     scale: "standard",
+    inCV: true,
+    CVRole: "Developer",
+    CVDescription: ["A condensed CV bullet for a smaller project."],
     filters: {
       domain: ["Data Science"],
       type: ["Data Analysis"],
@@ -63,6 +72,8 @@
     dateRange: "Dec 2025",
     role: "Developer",
     scale: "mini",
+    inCV: false,
+    CVDescription: [],
     filters: {
       domain: ["Education"],
       type: ["Prototype"],

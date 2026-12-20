@@ -37,8 +37,12 @@
 // what is the problem, what was done about it, and what difference it makes (or
 // could make). Where a result is a prototype or a first measurement, say so.
 //
-// The printable CV includes flagship and standard projects. It uses tailored
-// bullets from cv.js when available, or the project summary otherwise.
+// The printable CV (/print) is controlled from here, per project:
+//   inCV           true to print the project on the CV, false to leave it off.
+//   CVRole         the role line printed on the CV.
+//   CVDescription  the list of CV bullets. Required (with CVRole) on every
+//                  project with inCV: true; the CV does not fall back to `summary`.
+// Projects print in the order of this file, so keep flagship projects first.
 
 export const SCALES = {
   flagship: {
@@ -62,6 +66,12 @@ export const projects = [
     dateRange: "August 2026 - Present",
     role: "Co-creator & lead developer",
     scale: "flagship",
+    inCV: true,
+    CVRole: "Co-founder & Lead Developer",
+    CVDescription: [
+      "Co-founded a five-person team and lead development of an open-source, bilingual platform for Indonesian Science Olympiad preparation in informatics, physics, and astronomy.",
+      "Built interactive learning content and a study planner that combines topic self-ratings with quiz answers to guide review.",
+    ],
     filters: {
       domain: ["Astronomy", "Education", "Physics"],
       type: ["Web App"],
@@ -117,6 +127,12 @@ export const projects = [
     dateRange: "Jul 2026 - Present",
     role: "Developer (CS50x capstone project)",
     scale: "flagship",
+    inCV: true,
+    CVRole: "Developer · CS50x capstone project",
+    CVDescription: [
+      "Built an asynchronous FastAPI application that resolves astronomical object identifiers and aliases through SIMBAD, then matches host-star records against the NASA Exoplanet Archive.",
+      "Implemented five-state resolution reporting, caching, authentication, rate limiting, and automated tests; kept deterministic catalogue matching separate from AI-generated explanations and visualisation.",
+    ],
     filters: {
       domain: ["Astronomy", "Data Science"],
       type: ["Web App"],
@@ -177,6 +193,13 @@ export const projects = [
     dateRange: "Sep 2026 - Present",
     role: "Independent designer & developer",
     scale: "standard",
+    inCV: true,
+    CVRole: "Independent Designer & Developer",
+    CVDescription: [
+      "Designed and built a custom React portfolio and publishing platform, separating structured project and profile data from reusable page components.",
+      "One data model powers project filters, case studies, page metadata, and the print-ready CV; the site also publishes essays as web pages and downloadable PDFs on GitHub Pages.",
+      "Built an allowlisted generator that creates a separate, placeholder-only GitHub Pages template while excluding personal content.",
+    ],
     filters: {
       domain: ["Web Development", "Publishing"],
       type: ["Web App", "Portfolio"],
@@ -223,6 +246,12 @@ export const projects = [
     dateRange: "Feb 2026 - Jun 2026",
     role: "Researcher & co-author",
     scale: "standard",
+    inCV: true,
+    CVRole: "Researcher & Co-author",
+    CVDescription: [
+      "Co-authored an exploratory study using a nine-stage Borg & Gall R&D framework; sampled soil across three coastal zones at Pantai Baron and fermented fish viscera for 14 days to produce liquid organic fertiliser.",
+      "Recorded a fertiliser pH change from 6 to 4 and an initial soil pH of 8. The report describes a qualitative litmus shift towards neutral after treatment.",
+    ],
     filters: {
       domain: ["Environmental Science"],
       type: ["Research"],
@@ -263,6 +292,11 @@ export const projects = [
     dateRange: "Jan 2026 - May 2026",
     role: "Research & presentation contributor · three-person team",
     scale: "standard",
+    inCV: true,
+    CVRole: "Research & Presentation Contributor",
+    CVDescription: [
+      "Researched electrostatic precipitation and the Deutsch–Anderson model, prepared the slides and speech, and primarily answered the ITB expert panel's questions. The three-person team completed the physical prototype by 9 May 2026.",
+    ],
     filters: {
       domain: ["Engineering", "Environmental Science"],
       type: ["Prototype"],
@@ -304,6 +338,8 @@ export const projects = [
     dateRange: "Aug 2026 - Sep 2026",
     role: "Co-designer · two-person team",
     scale: "mini",
+    inCV: false,
+    CVDescription: [],
     filters: {
       domain: ["Aerospace", "Physics", "Engineering"],
       type: ["Simulation"],
@@ -346,6 +382,8 @@ export const projects = [
     dateRange: "May 2026 - Jun 2026",
     role: "Co-developer · Grade 11 team project",
     scale: "mini",
+    inCV: false,
+    CVDescription: [],
     scaleNote: "A focused Grade 11 physics build pairing classical mechanics theory with an interactive simulator and an empirical prototype.",
     filters: {
       domain: ["Engineering", "Physics"],
@@ -389,6 +427,8 @@ export const projects = [
     dateRange: "May 2026 - Aug 2026",
     role: "Developer · two experiments",
     scale: "mini",
+    inCV: false,
+    CVDescription: [],
     filters: {
       domain: ["Astronomy", "AI & Machine Learning", "Data Science"],
       type: ["AI Workflow", "Web App"],
