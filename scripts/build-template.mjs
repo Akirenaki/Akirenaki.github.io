@@ -46,7 +46,7 @@ const COPY_DIRS = ["scripts", "src", ".github/workflows/deploy.yml", "public/ass
 const SRC_EXCLUDE_DIRS = ["src/writing"];
 // Tests that name the author's real entries; the generic version stays in the template.
 const SRC_EXCLUDE_FILES = ["src/lib/cv-selection.site.test.js"];
-const SRC_DATA_COPIED = new Set(["writing-taxonomy.js", "writing-emblems.js", "projects.js", "writing.js", "cv.js", "companion.js", "error-screen.js", "past-reverie.js", "lock-sites.js"]);
+const SRC_DATA_COPIED = new Set(["writing-taxonomy.js", "writing-emblems.js", "projects.js", "writing.js", "cv.js", "companion.js", "error-screen.js", "past-reverie.js", "lock-sites.js", "hydra.js"]);
 // Replaced wholesale by template-content/data/<name>.
 const WHOLE_FILE_OVERLAYS = ["profile.js", "awards.js", "experience.js"];
 
@@ -185,11 +185,10 @@ const SUBSTITUTIONS = {
     s = replaceExact(s, "    const controller = new AbortController();\n\n    fetch(COUNTER_URL", "    if (!COUNTER_URL) return undefined;\n    const controller = new AbortController();\n\n    fetch(COUNTER_URL", w);
     return s;
   },
-  "src/pages/Contact.jsx": (s, w) => {
-    s = replaceExact(s, 'const FORMSPREE_FORM_ID = "mdekgovb";', 'const FORMSPREE_FORM_ID = "YOUR_FORMSPREE_FORM_ID"; // TEMPLATE: create a form at formspree.io', w);
-    s = replaceExact(s, "Get in touch with Renee Astraea! Email, LinkedIn, GitHub, Kaggle, freeCodeCamp, Instagram, WhatsApp, and HoYoLAB.", "Get in touch: email, social profiles and a contact form.", w);
-    return s;
-  },
+  "src/components/ContactSection.jsx": (s, w) =>
+    replaceExact(s, 'const FORMSPREE_FORM_ID = "mdekgovb";', 'const FORMSPREE_FORM_ID = "YOUR_FORMSPREE_FORM_ID"; // TEMPLATE: create a form at formspree.io', w),
+  "src/pages/Contact.jsx": (s, w) =>
+    replaceExact(s, "Get in touch with Renee Astraea! Email, LinkedIn, GitHub, Kaggle, freeCodeCamp, Instagram, WhatsApp, and HoYoLAB.", "Get in touch: email, social profiles and a contact form.", w),
   "src/pages/Work.jsx": (s, w) => {
     s = replaceExact(s, "Case studies in astronomy software, education, research and modelling, with the questions and decisions behind each project.", "Selected projects, with case studies and technical write-ups.", w);
     s = replaceExact(s, "Project Cherenkov and Taraka Sutra began with questions I met while preparing for OSN Astronomy. Other entries\n          cover a publishing platform, research and engineering projects. Browse by scale or filter by field, format\n          and tools.", "Selected projects, from large flagship builds to quick experiments. Browse by scale or filter by field, format\n          and tools.", w);
@@ -197,7 +196,7 @@ const SUBSTITUTIONS = {
   },
   "src/pages/Writing.jsx": (s, w) => replaceExact(s, "Academic writing, creative writing and personal notes by Renee Astraea.", "Academic writing, creative writing and personal notes.", w),
   "src/pages/Home.jsx": (s, w) => {
-    s = replaceExact(s, "Aspiring astrophysicist and developer building astronomical data pipelines, statistical models, and interactive tools. Projects, case studies, and CV.", "A portfolio with projects, case studies, writing and a CV.", w);
+    s = replaceExact(s, "Portfolio of Renee Astraea (Raden Bagus Narendra Tsaqiif Aryasuta Maldini), aspiring astrophysicist and developer. Projects, case studies and CV.", "A portfolio with projects, case studies, writing and a CV.", w);
     s = replaceExact(s, 'href="https://github.com/Akirenaki/Akirenaki.github.io"', `href="${PLACEHOLDER_REPO}"`, w);
     return s;
   },

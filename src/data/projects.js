@@ -206,7 +206,7 @@ export const projects = [
       framework: ["React Router", "Vite"],
       language: ["JavaScript"],
     },
-    featured: true,
+    featured: false,
     priority: false,
     links: {
       repo: "https://github.com/Akirenaki/Akirenaki.github.io",
@@ -258,7 +258,7 @@ export const projects = [
       framework: [],
       language: [],
     },
-    featured: true,
+    featured: false,
     priority: false,
     links: { repo: null, demo: null, presentation: "https://www.canva.com/design/DAHYiiHjAYY/hSIGcRzfADT_DI9ReJU3dA/view", document: "https://docs.google.com/document/d/1R0dAcxLPMbcEnnX94fn_tGCD5EA6XCZ5N7tAJ9ujUc0/edit?usp=sharing", video: null },
     summary:
@@ -303,7 +303,7 @@ export const projects = [
       framework: [],
       language: [],
     },
-    featured: true,
+    featured: false,
     priority: false,
     highlight: "Team finalist: top five of ~200",
     links: { repo: null, demo: null, presentation: "https://www.canva.com/design/DAHHk1lpO2Y/4w1368XzuAu0H8XoTlr0HA/view", document: null, video: null },

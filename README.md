@@ -40,8 +40,8 @@ This repository is the source of truth of the clean placeholder-only starter tem
 The portfolio is designed as both a public introduction and a maintainable
 content system:
 
-- The home page introduces the person and highlights selected work and
-  writing.
+- The home page is a one-page summary: selected work, awards, writing,
+  experience, education, certifications and contact.
 - Work pages explain projects through searchable/filterable cards and
   detailed case studies.
 - Writing pages provide summaries, taxonomy filters, full essay text, and PDF
@@ -62,7 +62,6 @@ content system:
 - **Vite 8** as the build tool.
 - **Tailwind CSS 4** for styling, with global rules in
   [`src/index.css`](src/index.css).
-- **Framer Motion** for the small amount of motion used on the home hero.
 - **Marked** for converting trusted, repository-owned Markdown essays into
   HTML at build time.
 - **Oxlint** for linting.
@@ -82,22 +81,40 @@ run after deployment.
 
 ### A. Home — `/`
 
-The landing page combines the primary introduction with quick paths into the
-rest of the site:
+A one-page, curated portfolio. Every section after the hero links to its full
+page, and all content comes from `src/data/`.
 
-1. A hero section shows the preferred/legal name presentation, pronouns,
-   role summary, tagline, portrait, and a short profile summary.
-2. Calls to action link to the project catalogue and contact page.
-3. A “Working across” strip summarizes the core domains from
-   [`src/data/profile.js`](src/data/profile.js).
-4. Featured projects are selected from `src/data/projects.js`. A priority
-   project receives the large card treatment.
-5. Featured writing appears when at least one writing entry has
-   `featured: true`.
-6. The **Print CV** action opens `/print?auto=1` in a new tab. The print page
-   then waits for fonts and invokes the browser print dialog.
+1. **Hero:** name, pronouns, role summary, tagline, portrait, **Print CV** and
+   the “Working across” strip.
+2. **Works:** projects with `featured: true`, as panels that stack while
+   scrolling above 850px.
+3. **Awards:** awards with `home: true`, in a rotating showcase with a pause
+   button.
+4. **Writing:** entries with `featured: true`.
+5. **Tech stack:** an orbit of the technical stack, plus a GitHub activity
+   panel.
+6. **Experience:** entries with `home: true`, on a year axis computed from
+   their dates.
+7. **Education** and test scores, the same components as `/about`.
+8. **Certifications:** entries with `home: true`.
+9. **Contact:** the same component as `/contact`.
 
-The hero animation respects `prefers-reduced-motion`.
+`featured` and `home` are independent of `inCV`. Aim for at most three flagged
+entries per section; `scripts/check-homepage.mjs` warns at build time above
+that.
+
+Above 850px a sidebar draws the constellation Hydra, and nine of its stars link
+to the sections. Below that, the hero keeps the constellation and a progress
+bar replaces the sidebar. Star positions in `src/data/hydra.js` come from
+d3-celestial (BSD-3-Clause; the notice is in that file).
+
+The GitHub panel is filled at build time by `scripts/fetch-github.mjs`, which
+needs `GITHUB_TOKEN` (the deploy workflow passes it). The token never reaches
+the browser. Without a token, or if the request fails, the panel is hidden, so
+it does not appear in ordinary local builds. Its figures update only on
+deploys.
+
+Animations stop under `prefers-reduced-motion`.
 
 ### B. About — `/about`
 
@@ -190,7 +207,7 @@ Contact provides several ways to connect and repeats the CV entry point:
    visitor to send another message.
 5. The page includes the same **Print CV** control used on the home page.
 
-The Formspree form ID is configured in `src/pages/Contact.jsx`. If the
+The Formspree form ID is configured in `src/components/ContactSection.jsx`. If the
 endpoint changes, update it there and test both success and failure states.
 
 ### F. Print CV — `/print`

@@ -1,5 +1,6 @@
 // Awards & competitions, newest first. Shown in full on About. The printable CV
 // (/print) is controlled from each entry here:
+//   home                  true to show the award on the homepage.
 //   inCV                  true to print the award on the CV, false to leave it off.
 //   cv: { title, detail } the wording printed on the CV. Required on every award.
 //   credentialId / credentialUrl
@@ -17,6 +18,7 @@ export const awards = [
     title: "OSIFOG / BIRST 2026 (Level III, International) - Silver Tier, Rank 16",
     issuer: "Olimpíada Brasileira de Simulação de Foguetes (OSIFOG) | Brazilian International Rocket Simulation Tournament (BIRST)",
     date: "Dec 2026",
+    home: true,
     inCV: true,
     image: "/assets/credentials/award-osifog-birst-silver.jpg",
     imageLink: "https://drive.google.com/file/d/1UUzFHMok71qn-X5ddAgrazYOBFDrrxK-/view?usp=sharing",
@@ -33,6 +35,7 @@ export const awards = [
     title: "OSN-K Astronomy - 3rd Place",
     issuer: "Dinas Pendidikan, Pemuda, dan Olahraga (Dikpora) DIY & Pusat Prestasi Nasional (Puspresnas)",
     date: "Jun 2026",
+    home: true,
     inCV: true,
     image: "/assets/credentials/award-osn-k-astronomi-juara-3.jpg",
     credentialId: "B/400.3.8/31121/D14",
@@ -49,6 +52,7 @@ export const awards = [
     title: "HMM ITB Mechanical Festival - STEM Competition Finalist",
     issuer: "HMM ITB (Institut Teknologi Bandung)",
     date: "May 2026",
+    home: true,
     inCV: true,
     image: "/assets/credentials/award-hmm-itb-mechanical-festival.jpg",
     credentialId: "",
@@ -126,6 +130,7 @@ export const awards = [
   }
 ];
 
+// Set `home` to true to show a certification on the homepage.
 // Set `inCV` to true for each certification that should print on the CV. The CV
 // shows its issuer, date and credential ID (or URL).
 export const certifications = [
@@ -133,6 +138,7 @@ export const certifications = [
     title: "LLM-Based Tools & Gemini API Integration for Data Scientists",
     issuer: "Hacktiv8 x AVPN",
     date: "Sept 2026",
+    home: true,
     inCV: false,
     image: "/assets/credentials/certification-llm-based-tools-gemini-api-integration.jpg",
     credentialId: "09904/H8/CSR/MBA2/IX/2026",
@@ -187,6 +193,7 @@ export const certifications = [
     title: "Intro to SQL",
     issuer: "Kaggle",
     date: "Mar 2026",
+    home: true,
     inCV: true,
     image: "/assets/credentials/certification-intro-to-sql.jpg",
     credentialId: "",
@@ -196,6 +203,7 @@ export const certifications = [
     title: "Python",
     issuer: "Kaggle",
     date: "Mar 2026",
+    home: true,
     inCV: true,
     image: "/assets/credentials/certification-python.jpg",
     credentialId: "",
