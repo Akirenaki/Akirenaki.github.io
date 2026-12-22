@@ -1,5 +1,5 @@
 ---
-title: On the USSR Ideology and Joseph Sstalin
+title: On the Ideology of the USSR and Joseph Stalin
 date: 2026-12-20
 ---
 
