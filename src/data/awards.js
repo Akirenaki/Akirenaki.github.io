@@ -1,6 +1,5 @@
 // Awards & competitions, newest first. Shown in full on About. The printable CV
 // (/print) is controlled from each entry here:
-//   home                  true to show the award on the homepage.
 //   inCV                  true to print the award on the CV, false to leave it off.
 //   cv: { title, detail } the wording printed on the CV. Required on every award.
 //   credentialId / credentialUrl
@@ -13,12 +12,14 @@
 // An item can also carry `readFirst` to gate its About-page entry. Add a
 // unique `lockId` whenever `readFirst` is set. See lib/content-locks.js
 // for the supported requirement types.
+// `featured` puts an award or certification on the homepage. Left out, it
+// follows inCV.
 export const awards = [
   {
     title: "OSIFOG / BIRST 2026 (Level III, International) - Silver Tier, Rank 16",
     issuer: "Olimpíada Brasileira de Simulação de Foguetes (OSIFOG) | Brazilian International Rocket Simulation Tournament (BIRST)",
     date: "Dec 2026",
-    home: true,
+    featured: true,
     inCV: true,
     image: "/assets/credentials/award-osifog-birst-silver.jpg",
     imageLink: "https://drive.google.com/file/d/1UUzFHMok71qn-X5ddAgrazYOBFDrrxK-/view?usp=sharing",
@@ -35,7 +36,7 @@ export const awards = [
     title: "OSN-K Astronomy - 3rd Place",
     issuer: "Dinas Pendidikan, Pemuda, dan Olahraga (Dikpora) DIY & Pusat Prestasi Nasional (Puspresnas)",
     date: "Jun 2026",
-    home: true,
+    featured: true,
     inCV: true,
     image: "/assets/credentials/award-osn-k-astronomi-juara-3.jpg",
     credentialId: "B/400.3.8/31121/D14",
@@ -52,7 +53,7 @@ export const awards = [
     title: "HMM ITB Mechanical Festival - STEM Competition Finalist",
     issuer: "HMM ITB (Institut Teknologi Bandung)",
     date: "May 2026",
-    home: true,
+    featured: true,
     inCV: true,
     image: "/assets/credentials/award-hmm-itb-mechanical-festival.jpg",
     credentialId: "",
@@ -69,6 +70,7 @@ export const awards = [
     title: "Immerse Education Essay Competition - Scholar's Laureate",
     issuer: "Immerse Education",
     date: "Feb 2026",
+    featured: false,
     inCV: false,
     image: "/assets/credentials/award-immerse-scholar-laureate.jpg",
     credentialId: "",
@@ -85,6 +87,7 @@ export const awards = [
     title: "Semifinalist of New Primagama Mencari Juara Physics Category",
     issuer: "New Primagama",
     date: "Jan 2026",
+    featured: false,
     inCV: false,
     image: "/assets/credentials/award-new-primagama.jpg",
     credentialId: "38330600013",
@@ -101,6 +104,7 @@ export const awards = [
     title: "Immerse Education Essay Competition - Honours List",
     issuer: "Immerse Education",
     date: "Oct 2025",
+    featured: false,
     inCV: false,
     image: "/assets/credentials/award-immerse-honours-list.jpg",
     credentialId: "",
@@ -117,6 +121,7 @@ export const awards = [
     title: "Finalist of New Primagama Mencari Juara Physics Category",
     issuer: "New Primagama",
     date: "Jan 2025",
+    featured: false,
     inCV: false,
     image: "/assets/credentials/award-new-primagama-finalist.jpg",
     credentialId: "03.02.025/NPMJ/1/2025",
@@ -130,7 +135,6 @@ export const awards = [
   }
 ];
 
-// Set `home` to true to show a certification on the homepage.
 // Set `inCV` to true for each certification that should print on the CV. The CV
 // shows its issuer, date and credential ID (or URL).
 export const certifications = [
@@ -138,7 +142,7 @@ export const certifications = [
     title: "LLM-Based Tools & Gemini API Integration for Data Scientists",
     issuer: "Hacktiv8 x AVPN",
     date: "Sept 2026",
-    home: true,
+    featured: true,
     inCV: false,
     image: "/assets/credentials/certification-llm-based-tools-gemini-api-integration.jpg",
     credentialId: "09904/H8/CSR/MBA2/IX/2026",
@@ -148,6 +152,7 @@ export const certifications = [
     title: "AI Agent for Data Analysis",
     issuer: "Hacktiv8 x IBM",
     date: "Jul 2026",
+    featured: false,
     inCV: true,
     image: "/assets/credentials/certification-ai-agent-data-analysis.jpg",
     credentialId: "00918/H8/CSR/ISUE/V/2026",
@@ -157,6 +162,7 @@ export const certifications = [
     title: "AI Literacy",
     issuer: "IBM",
     date: "May 2026",
+    featured: false,
     inCV: false,
     image: "/assets/credentials/certification-ai-literacy.jpg",
     credentialId: "7522a184-3d1b-4667-82ee-c0e7e0072669",
@@ -166,6 +172,7 @@ export const certifications = [
     title: "Getting Started with Data",
     issuer: "IBM",
     date: "May 2026",
+    featured: false,
     inCV: false,
     image: "/assets/credentials/certification-getting-started-with-data.jpg",
     credentialId: "bfc792bf-500c-4f2a-b6af-e907e2d940f6",
@@ -175,6 +182,7 @@ export const certifications = [
     title: "Intro to Data Analytics",
     issuer: "RevoU",
     date: "May 2026",
+    featured: false,
     inCV: false,
     image: "/assets/credentials/certification-intro-to-data-analytics.jpg",
     credentialId: "DAMC-110526-01-1-00178",
@@ -184,6 +192,7 @@ export const certifications = [
     title: "Introduction to Software Engineering",
     issuer: "RevoU",
     date: "May 2026",
+    featured: false,
     inCV: false,
     image: "/assets/credentials/certification-introduction-to-software-engineering.jpg",
     credentialId: "CCSE 270426-01-1-00009",
@@ -193,7 +202,7 @@ export const certifications = [
     title: "Intro to SQL",
     issuer: "Kaggle",
     date: "Mar 2026",
-    home: true,
+    featured: true,
     inCV: true,
     image: "/assets/credentials/certification-intro-to-sql.jpg",
     credentialId: "",
@@ -203,7 +212,7 @@ export const certifications = [
     title: "Python",
     issuer: "Kaggle",
     date: "Mar 2026",
-    home: true,
+    featured: true,
     inCV: true,
     image: "/assets/credentials/certification-python.jpg",
     credentialId: "",

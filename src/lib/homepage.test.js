@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { experience } from "../data/experience.js";
-import { featuredWarnings, parseDateRange, timeline } from "./homepage.js";
+import { featuredWarnings, onHome, parseDateRange, timeline } from "./homepage.js";
 
 const now = new Date("2026-12-23T00:00:00Z");
 
@@ -9,6 +9,15 @@ describe("homepage", () => {
   it("warns only above three featured items", () => {
     assert.deepEqual(featuredWarnings({ awards: [1, 2, 3] }), []);
     assert.equal(featuredWarnings({ awards: [1, 2, 3, 4] }).length, 1);
+  });
+  it("follows featured, and inCV only when featured is absent", () => {
+    const items = [
+      { id: 1, featured: true, inCV: false },
+      { id: 2, featured: false, inCV: true },
+      { id: 3, inCV: true },
+      { id: 4, inCV: false },
+    ];
+    assert.deepEqual(onHome(items).map((item) => item.id), [1, 3]);
   });
   it("reads short and long month names and Present", () => {
     assert.deepEqual(parseDateRange("January 2025 - Jun 2025", now), { start: 2025, end: 2025.5 });

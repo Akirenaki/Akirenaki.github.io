@@ -2,7 +2,8 @@
 // Imported by plain Node too (scripts/check-homepage.mjs and the tests).
 export const HOME_LIMIT = 3;
 
-export const onHome = (items) => items.filter((item) => item.home);
+// `featured` decides; an entry without the field follows its CV flag.
+export const onHome = (items) => items.filter((item) => item.featured ?? item.inCV);
 
 export function featuredWarnings(sections) {
   return Object.entries(sections)

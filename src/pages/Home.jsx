@@ -218,7 +218,7 @@ export function Home() {
       </Section>
 
       <Section id="education" title="Education" more={{ to: "/about#education", label: "View education" }}>
-        <EducationList crestClassName="w-24" />
+        <EducationList entries={onHome(profile.education)} crestClassName="w-24" />
         <div className="mt-10">
           <TestScoreCards />
         </div>

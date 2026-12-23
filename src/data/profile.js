@@ -54,6 +54,7 @@ export const profile = {
   //   inCV           true to print the entry on the CV, false to leave it off.
   //   CVDescription  the list of CV bullets printed under the entry (empty for
   //                  none: the CV then prints only the institution, degree and date).
+  // `featured` puts an entry on the homepage. Left out, it follows inCV.
   education: [
     {
       institution: "SMA Negeri 1 Yogyakarta",
@@ -61,6 +62,7 @@ export const profile = {
       graduation: "May 2027",
       dateLabel: "Expected May 2027",
       image: "/assets/credentials/education-sma-negeri-1-yogyakarta.svg",
+      featured: true,
       inCV: true,
       CVDescription: [],
       description: "Specialising in Mathematics and Natural Sciences (MIPA) with a concentration in physics and mathematics, with additional coursework in computer science, statistics, and astronomy.",
@@ -75,6 +77,7 @@ export const profile = {
       graduation: "2026",
       dateLabel: "Completed 2026",
       image: "/assets/credentials/education-harvardx-cs50x.svg",
+      featured: false,
       inCV: false,
       CVDescription: [],
       description: "Completed CS50x, Harvard's introduction to computer science, covering core algorithms, memory management, database design, and asynchronous web applications.",

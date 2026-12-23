@@ -2,7 +2,8 @@
 // `lockId` whenever `readFirst` is set; nested child roles work the same way.
 //
 // The printable CV (/print) reads these fields straight from each entry:
-//   home           true to show the entry on the homepage.
+//   featured       true to show a top-level entry on the homepage. Left out, it
+//                  follows inCV.
 //   inCV           true to print the entry on the CV, false to leave it off.
 //   CVTitle        the title printed on the CV.
 //   CVDescription  the list of CV bullets. Required on every entry with inCV: true.
@@ -17,7 +18,7 @@ export const experience = [
     org: "SMA Negeri 1 Yogyakarta",
     dateRange: "Jul 2026 - Present",
     image: "/assets/credentials/experience-competitive-academic-representative.svg",
-    home: true,
+    featured: true,
     inCV: true,
     CVTitle: "Astronomy Olympiad Mentor",
     CVDescription: [
@@ -36,7 +37,7 @@ export const experience = [
     org: "SMA Negeri 1 Yogyakarta · Pengurus Oeamat Harian (POH)",
     dateRange: "Nov 2024 - Present",
     image: "/assets/credentials/experience-community-advocacy.svg",
-    home: true,
+    featured: true,
     inCV: true,
     CVTitle: "Community Advocacy & Liturgical Communications Officer",
     CVGroupTitle: "Pengurus Oeamat Harian (POH) — School Student Organisation",
@@ -93,7 +94,7 @@ export const experience = [
     org: "SMA Negeri 1 Yogyakarta",
     dateRange: "Jul 2024 - Aug 2026",
     image: "/assets/credentials/experience-competitive-academic-representative.svg",
-    home: true,
+    featured: false,
     inCV: false,
     CVTitle: "Astronomy Olympiad Class Member & School Representative",
     CVDescription: [

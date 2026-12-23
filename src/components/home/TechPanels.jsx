@@ -7,6 +7,7 @@ const snapshot = Object.values(
   import.meta.glob("../../data/generated/github.json", { eager: true, import: "default" })
 )[0];
 
+const LANGUAGE_COLOURS = ["#b23e82", "#5f7ac5", "#8a5cc4", "#e08bb8", "#3b3f8c", "#4f9a94"];
 const LEVEL_WORDS = ["No", "Few", "Some", "Many", "Most"];
 
 function Orbit() {
@@ -23,7 +24,7 @@ function Orbit() {
   );
 }
 
-function GitHubPanel({ data }) {
+function ContributionPanel({ data }) {
   return (
     <div className="border border-blush bg-surface p-5">
       <p className="font-medium text-ink">
@@ -44,20 +45,46 @@ function GitHubPanel({ data }) {
           </span>
         ))}
       </div>
-      {data.languages.length > 0 && (
-        <p className="text-sm text-ink-soft">
-          Most used: {data.languages.map((l) => `${l.name} ${l.percent}%`).join(", ")}
-        </p>
-      )}
+    </div>
+  );
+}
+
+// The bar repeats what the legend says in words, so it is hidden from readers.
+function LanguageCard({ languages }) {
+  const colour = (l, i) => (l.name === "Other" ? "#a79fb0" : LANGUAGE_COLOURS[i]);
+  return (
+    <div className="rounded-md border border-blush bg-paper p-5">
+      <h3 className="font-display text-lg text-accent-deep">Most Used Languages</h3>
+      <div className="lang-bar" aria-hidden="true">
+        {languages.map((l, i) => (
+          <span key={l.name} style={{ flexGrow: l.percent, background: colour(l, i) }} />
+        ))}
+      </div>
+      <ul className="lang-legend">
+        {languages.map((l, i) => (
+          <li key={l.name}>
+            <i style={{ background: colour(l, i) }} aria-hidden="true" />
+            {l.name} {l.percent}%
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
 
 export function TechPanels() {
+  const graph = snapshot?.weeks;
+  const languages = snapshot?.languages ?? [];
+  const hasData = Boolean(graph) || languages.length > 0;
   return (
-    <div className={snapshot ? "tech-duo" : ""}>
+    <div className={hasData ? "tech-duo" : ""}>
       <Orbit />
-      {snapshot && <GitHubPanel data={snapshot} />}
+      {hasData && (
+        <div className="flex flex-col gap-4">
+          {graph && <ContributionPanel data={snapshot} />}
+          {languages.length > 0 && <LanguageCard languages={languages} />}
+        </div>
+      )}
     </div>
   );
 }

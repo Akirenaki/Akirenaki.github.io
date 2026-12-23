@@ -2,10 +2,10 @@
 import { profile } from "../data/profile";
 import { PictureFrame } from "./PictureFrame";
 
-export function EducationList({ crestClassName = "w-36" }) {
+export function EducationList({ crestClassName = "w-36", entries = profile.education }) {
   return (
     <div className="flex flex-col gap-8">
-      {profile.education.map((edu) => (
+      {entries.map((edu) => (
         <div key={edu.institution} className="flex flex-col gap-4 sm:flex-row">
           {edu.image && (
             <PictureFrame

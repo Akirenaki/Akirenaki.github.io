@@ -118,7 +118,10 @@ export function HydraRail() {
       linked.forEach((el, k) => {
         const i = +el.dataset.section;
         const text = el.querySelector("text");
-        text.setAttribute("x", q[+el.dataset.star][0] + 18);
+        // Clear of any neighbouring star on the same line (the head is crowded).
+        const own = q[+el.dataset.star][0];
+        const clear = q.filter(([px, py]) => px > own && px - own < 50 && Math.abs(py - labelY[k]) < 12);
+        text.setAttribute("x", Math.max(own + 18, ...clear.map(([px]) => px + 14)));
         text.setAttribute("y", labelY[k] + 4);
         el.dataset.band = bands.find((b) => labelY[k] >= b.rect.top && labelY[k] < b.rect.bottom)?.kind ?? "";
         el.setAttribute("tabindex", docked ? "0" : "-1");

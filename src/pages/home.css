@@ -81,6 +81,8 @@ body:has(.home) header { background-color: var(--color-paper); }
 }
 
 /* Awards showcase. */
+/* Vertical swipes still scroll the page; sideways ones turn the awards. */
+.award-stage { touch-action: pan-y pinch-zoom; overscroll-behavior-x: contain; user-select: none; -webkit-user-select: none; }
 .award-stage { position: relative; height: clamp(17rem, min(46vw, 100svh - 17rem), 31rem); overflow: hidden; }
 .award-slot {
   position: absolute;
@@ -94,6 +96,9 @@ body:has(.home) header { background-color: var(--color-paper); }
 .award-slot[data-place="1"] { transform: translateX(-6%) scale(0.64); opacity: 0.6; z-index: 2; }
 .award-slot[data-place="2"] { transform: translateX(-94%) scale(0.64); opacity: 0.6; z-index: 1; }
 .award-slot[data-place="3"] { transform: translateX(-50%) scale(0.5); opacity: 0; visibility: hidden; }
+.award-stage[data-dragging] { cursor: grabbing; }
+.award-stage[data-dragging] * { cursor: grabbing; }
+.award-stage[data-dragging] .award-slot[data-place="0"] { transition: none; transform: translateX(calc(-50% + var(--drag, 0px))) rotate(calc(var(--drag, 0px) / 60px * 1deg)); }
 .award-card {
   display: flex;
   flex-direction: column;
@@ -143,6 +148,12 @@ body:has(.home) header { background-color: var(--color-paper); }
 @media (min-width: 1100px) {
   .tech-duo { grid-template-columns: 19rem minmax(0, 1fr); }
 }
+.lang-bar { display: flex; gap: 2px; height: 0.6rem; margin-block: 0.75rem; overflow: hidden; border-radius: 1rem; }
+.lang-bar span { flex-basis: 0; min-width: 3px; }
+.lang-legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 0.35rem 1rem; font-size: 0.875rem; color: var(--color-ink); }
+.lang-legend li { display: flex; align-items: center; gap: 0.5rem; }
+.lang-legend i { flex: none; width: 0.6rem; height: 0.6rem; border-radius: 50%; }
+
 .orbit { position: relative; height: 20rem; border-radius: 1rem; }
 .orbit::before, .orbit::after { content: ""; position: absolute; left: 50%; top: 50%; border-radius: 50%; }
 .orbit::before { width: 250px; height: 250px; margin: -125px; border: 1px dashed rgb(168 102 204 / 0.55); }
@@ -178,10 +189,20 @@ body:has(.home) header { background-color: var(--color-paper); }
 @keyframes pop { from { opacity: 0; transform: scale(0); } }
 
 /* Experience timeline. */
-.time-axis { display: grid; grid-template-columns: repeat(var(--years), minmax(0, 1fr)); margin-bottom: 1.5rem; border-bottom: 1px solid var(--color-blush); font-size: 0.875rem; color: var(--color-ink-soft); }
-.time-axis span { border-left: 1px solid var(--color-blush); padding-left: 0.4rem; }
-.time-track { position: relative; height: 10px; margin-top: 0.75rem; border-radius: 9px; background: rgb(255 251 253 / 0.8); }
+.time-axis { display: grid; grid-template-columns: repeat(var(--years), minmax(0, 1fr)); margin-bottom: 1.5rem; border-bottom: 1px solid var(--color-blush); font-size: 0.875rem; color: var(--color-ink-soft); container-type: inline-size; }
+.time-axis > div { border-left: 1px solid var(--color-blush); }
+.time-axis p { padding-left: 0.3rem; font-weight: 700; color: var(--color-ink); }
+.time-months { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); font-size: 0.7rem; }
+.time-months span { padding-left: 0.3rem; border-left: 1px solid var(--color-blush); }
+.time-months span:first-child { border-left: 0; }
+/* Narrow screens: every second quarter keeps its label. */
+@container (max-width: 480px) {
+  .time-months span:nth-child(even) { visibility: hidden; }
+}
+/* Faint quarter lines carry the axis down through each bar's track. */
+.time-track { position: relative; height: 10px; margin-top: 0.75rem; border-radius: 9px; background: repeating-linear-gradient(90deg, rgb(178 62 130 / 0.3) 0 1px, transparent 1px calc(100% / (var(--years) * 4))) rgb(255 251 253 / 0.8); }
 .time-track span { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: linear-gradient(90deg, var(--color-accent), #8a6cc9, var(--color-blue)); }
+.time-dates { margin-top: 0.3rem; font-size: 0.8rem; white-space: nowrap; color: var(--color-ink-soft); }
 [data-seen] .time-track span { animation: fill 1.2s ease-out; }
 
 [data-seen] .score-fill { animation: fill 1.4s ease-out; }

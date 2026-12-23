@@ -17,7 +17,7 @@ export const experience = [
     org: "Example School · Example Organisation",
     dateRange: "Jan 2026 - Present",
     image: null,
-    home: true,
+    featured: true,
     inCV: true,
     CVTitle: "Example Role",
     CVGroupTitle: "Example Organisation",

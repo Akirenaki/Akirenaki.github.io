@@ -5,7 +5,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "predev": "npm run images",
+    "predev": "npm run images && npm run github -- --keep",
     "dev": "react-router dev",
     "prebuild": "npm run images && npm run sitemap && npm run writing && npm run notes && npm run homepage && npm run github",
     "build": "react-router build && node scripts/prepare-pages-output.mjs && node scripts/build-404.mjs && node scripts/build-pdfs.mjs",

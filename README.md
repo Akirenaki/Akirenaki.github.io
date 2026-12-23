@@ -88,18 +88,19 @@ page, and all content comes from `src/data/`.
    the “Working across” strip.
 2. **Works:** projects with `featured: true`, as panels that stack while
    scrolling above 850px.
-3. **Awards:** awards with `home: true`, in a rotating showcase with a pause
+3. **Awards:** featured awards, in a rotating showcase with a pause
    button.
 4. **Writing:** entries with `featured: true`.
 5. **Tech stack:** an orbit of the technical stack, plus a GitHub activity
    panel.
-6. **Experience:** entries with `home: true`, on a year axis computed from
+6. **Experience:** featured entries, on a month-marked axis computed from
    their dates.
 7. **Education** and test scores, the same components as `/about`.
-8. **Certifications:** entries with `home: true`.
+8. **Certifications:** featured entries.
 9. **Contact:** the same component as `/contact`.
 
-`featured` and `home` are independent of `inCV`. Aim for at most three flagged
+`featured` in each data file decides what appears; an award, certification,
+role or education entry without it follows `inCV`. Aim for at most three flagged
 entries per section; `scripts/check-homepage.mjs` warns at build time above
 that.
 
@@ -109,10 +110,10 @@ bar replaces the sidebar. Star positions in `src/data/hydra.js` come from
 d3-celestial (BSD-3-Clause; the notice is in that file).
 
 The GitHub panel is filled at build time by `scripts/fetch-github.mjs`, which
-needs `GITHUB_TOKEN` (the deploy workflow passes it). The token never reaches
-the browser. Without a token, or if the request fails, the panel is hidden, so
-it does not appear in ordinary local builds. Its figures update only on
-deploys.
+runs before `dev` and `build`. The contribution graph needs `GITHUB_TOKEN` (the
+deploy workflow passes it; locally, put it in the git-ignored `.env.local`). The
+token never reaches the browser. Without a token only the public “Most Used
+Languages” card appears. Figures update when you deploy or restart `dev`.
 
 Animations stop under `prefers-reduced-motion`.
 
