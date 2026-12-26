@@ -15,15 +15,18 @@
       domain: ["Education", "Data Science"],
       type: ["Web App"],
       framework: ["React"],
-      language: ["JavaScript"],
+      language: ["JavaScript", "SQL"],
+      tool: ["Node.js", "Tailwind CSS"],
     },
+    // Optional homepage drawing: one of HOMEPAGE_MOTIFS.
+    homepageMotif: "trajectory",
     featured: true,
     priority: true,
     links: { repo: "https://github.com/your-username/example-flagship-project", demo: null, presentation: null, document: null, video: null },
     summary:
       "A placeholder summary: say what the project is and what problem it addresses, in a few sentences. This text is also the page's meta description.",
     stack: {
-      visible: ["React", "JavaScript", "Node.js"],
+      visible: ["React", "JavaScript", "SQL", "Node.js"],
       hidden: ["Tailwind CSS", "PostgreSQL"],
     },
     caseStudy: [
@@ -55,7 +58,9 @@
       type: ["Data Analysis"],
       framework: [],
       language: ["Python"],
+      tool: ["pandas"],
     },
+    homepageMotif: "cross-match",
     featured: false,
     priority: false,
     links: { repo: null, demo: null, presentation: null, document: null, video: null },
@@ -79,6 +84,7 @@
       type: ["Prototype"],
       framework: [],
       language: ["JavaScript"],
+      tool: [],
     },
     featured: false,
     priority: false,

@@ -9,6 +9,13 @@
 //   filters.type      what kind of thing it is (web app, prototype, ...); can have several
 //   filters.framework frameworks / orchestration libraries it is built on
 //   filters.language  programming languages it is written in
+//   filters.tool      software, libraries and services it uses. Methods (field
+//                     research, electrostatics, ...) stay in `stack` only, as do
+//                     SQL databases (PostgreSQL, SQLite, MySQL): the SQL
+//                     language tag covers them. Git is left out.
+//   A name belongs to exactly one of framework, language and tool. Every tool,
+//   and every name on technicalStack.orbit (data/awards.js), is also spelled
+//   the same way in `stack`; `npm run homepage` warns when they disagree.
 //   Live comes from links.demo; Repo comes from links.repo or sourceCodes
 //   (see isLive / hasRepo below), so the filters match the visible links.
 //   links             { repo, demo, presentation, document, video }; each is an https URL
@@ -23,6 +30,8 @@
 // its options from whatever values appear here.
 //
 // Optional fields:
+//   homepageMotif  the drawing the homepage pairs with the project; one of
+//              HOMEPAGE_MOTIFS below. Leave it out for no motif.
 //   highlight  one line of recognition shown on the card ("Top 5 finalist ...")
 //   scaleNote  one line on the case-study page about why the project is that size
 //   readFirst  optional lock requirements for its card and case study. See
@@ -59,6 +68,9 @@ export const SCALES = {
   },
 };
 
+// trajectory: Starship V3. light-cone: Project Cherenkov. cross-match: Taraka Sutra.
+export const HOMEPAGE_MOTIFS = ["trajectory", "light-cone", "cross-match"];
+
 export const projects = [
   {
     slug: "project-cherenkov",
@@ -75,9 +87,11 @@ export const projects = [
     filters: {
       domain: ["Astronomy", "Education", "Physics"],
       type: ["Web App"],
-      framework: ["Next.js"],
-      language: ["TypeScript"],
+      framework: ["Next.js", "React"],
+      language: ["TypeScript", "SQL"],
+      tool: ["Drizzle ORM", "Neon", "Tailwind CSS", "Radix UI", "D3", "Blockly", "Better Auth", "KaTeX", "Keystatic CMS", "next-intl", "Velite", "Gemini API", "Vitest", "Vercel"],
     },
+    homepageMotif: "light-cone",
     featured: true,
     priority: true,
     links: { repo: "https://github.com/project-cherenkov/project-cherenkov-app", demo: "https://www.projectcherenkov.dev/", presentation: null, document: null, video: null },
@@ -85,14 +99,7 @@ export const projects = [
       "Project Cherenkov grew out of my July OSN Astronomy preparation: I could follow the derivations without picturing the sky they described. I co-founded a bilingual, open-source learning platform built around interactive explanations, then drew on my experience teaching junior students to shape its study planner.",
     stack: {
       visible: ["Next.js", "TypeScript", "Drizzle ORM", "PostgreSQL"],
-      hidden: [
-        "Tailwind CSS",
-        "Better Auth",
-        "Canvas 2D",
-        "KaTeX",
-        "Keystatic CMS",
-        "next-intl",
-      ],
+      hidden: ["React", "SQL", "Neon", "Tailwind CSS", "Radix UI", "D3", "Blockly", "Better Auth", "Canvas 2D", "KaTeX", "Keystatic CMS", "next-intl", "Velite", "Gemini API", "Vitest", "Vercel"],
     },
     caseStudy: [
       {
@@ -109,7 +116,7 @@ export const projects = [
       },
       {
         heading: "Explanations students can explore",
-        text: "The platform now pairs OSN materials and editorials with interactive explanations across informatics, physics and astronomy, in English and Indonesian. I lead software development and the main astronomy content editing; my teammates lead informatics and physics content and frontend design.",
+        text: "The platform is built to pair OSN materials and editorials with interactive explanations across informatics, physics and astronomy, in English and Indonesian. The content is still thin, and physics has no materials yet. I lead software development and the main astronomy content editing; my teammates lead informatics and physics content and frontend design. It also has Neutrino, a study companion for signed-in students that uses Gemini, and a scene builder for visualisations that are composed or programmed with blocks. Syllabus pages label topics across the OSN and international syllabuses (IPhO, IOI and IOAA); the study planner covers OSN only.",
       },
       {
         heading: "Teaching shaped the study planner",
@@ -137,8 +144,10 @@ export const projects = [
       domain: ["Astronomy", "Data Science"],
       type: ["Web App"],
       framework: ["FastAPI"],
-      language: ["Python", "JavaScript"],
+      language: ["Python", "JavaScript", "SQL"],
+      tool: ["SQLAlchemy", "Alembic", "HTTPX", "Uvicorn", "Jinja2", "Three.js", "Gemini API", "pytest"],
     },
+    homepageMotif: "cross-match",
     featured: true,
     priority: false,
     links: {
@@ -152,13 +161,7 @@ export const projects = [
       "In mid-June, while studying exoplanets for OSN, I became curious about how different catalogues name the same object. Taraka Sutra resolves an identity through SIMBAD before matching its aliases against NASA's Exoplanet Archive, distinguishing a genuine no-match from an uncertain name or failed lookup.",
     stack: {
       visible: ["FastAPI", "Async Python", "PostgreSQL", "Three.js"],
-      hidden: [
-        "SQLAlchemy",
-        "Alembic",
-        "Gemini API",
-        "ADQL / TAP",
-        "Uvicorn",
-      ],
+      hidden: ["Python", "JavaScript", "SQL", "SQLite", "SQLAlchemy", "Alembic", "HTTPX", "Jinja2", "Gemini API", "ADQL / TAP", "Uvicorn", "bcrypt", "pytest"],
     },
     caseStudy: [
       {
@@ -183,7 +186,7 @@ export const projects = [
       },
       {
         heading: "A CS50x project that kept growing",
-        text: "I started the repository on 6 July 2026 for my CS50x final project. As I developed it, the small Python application grew to include asynchronous catalogue queries, explicit resolution states, caching and tests. The original question came from my exoplanet studies in May; July marks when I began building the application. The source is public, but the app is not hosted as a public service.",
+        text: "I started the repository on 6 July 2026 for my CS50x final project. As I developed it, the small Python application grew to include asynchronous catalogue queries, explicit resolution states, caching and tests. I also added optional accounts, which let someone save objects, keep personal copies of summaries and store their own Gemini key in encrypted form. The original question came from my exoplanet studies in May; July marks when I began building the application. The source is public, but the app is not hosted as a public service.",
       },
     ],
   },
@@ -203,8 +206,9 @@ export const projects = [
     filters: {
       domain: ["Web Development", "Publishing"],
       type: ["Web App", "Portfolio"],
-      framework: ["React Router", "Vite"],
+      framework: ["React", "React Router", "Vite"],
       language: ["JavaScript"],
+      tool: ["Tailwind CSS", "MiniSearch", "Marked", "Sharp", "Playwright", "GitHub Actions"],
     },
     featured: false,
     priority: false,
@@ -219,7 +223,7 @@ export const projects = [
       "I wanted a place to publish project case studies, essays and documents alongside a CV. One structured project record supplies each card, filter, case study and CV entry; an allowlisted generator also produces a reusable version without my personal content.",
     stack: {
       visible: ["React", "React Router", "Vite", "Tailwind CSS"],
-      hidden: ["JavaScript", "GitHub Pages", "Static Prerendering", "Structured Content"],
+      hidden: ["JavaScript", "GitHub Pages", "Static Prerendering", "Structured Content", "MiniSearch", "Marked", "Sharp", "Playwright", "GitHub Actions"],
     },
     caseStudy: [
       {
@@ -232,7 +236,7 @@ export const projects = [
       },
       {
         heading: "Publishing without a running server",
-        text: "I chose static hosting so the pages could load without a running application server. A single build prepares the routes, search content and downloadable writing PDFs, and I publish updates through the repository.",
+        text: "I chose static hosting so the pages could load without a running application server. A single build prepares the routes, search content and downloadable writing PDFs, and I publish updates through the repository. Site search runs in the browser, and Heimarmene, a floating guide, answers preset questions about the site.",
       },
       {
         heading: "A reusable template with personal material removed",
@@ -257,6 +261,7 @@ export const projects = [
       type: ["Research"],
       framework: [],
       language: [],
+      tool: [],
     },
     featured: false,
     priority: false,
@@ -302,6 +307,7 @@ export const projects = [
       type: ["Prototype"],
       framework: [],
       language: [],
+      tool: [],
     },
     featured: false,
     priority: false,
@@ -345,8 +351,10 @@ export const projects = [
       type: ["Simulation"],
       framework: [],
       language: [],
+      tool: ["OpenRocket", "OpenWind", "OpenEarth", "Google Earth"],
     },
     highlight: "Team achievement: Silver Tier, 16th in Level III international",
+    homepageMotif: "trajectory",
     featured: true,
     priority: false,
     scaleNote: "A focused simulation project with a clear question: how close can pre-timed burns alone get to a soft landing? Made for the BIRST 2026 Level 3 challenge.",
@@ -355,7 +363,7 @@ export const projects = [
       "For the BIRST 2026 Level 3 challenge, we designed and simulated a two-stage vehicle in OpenRocket for a Falcon 9 Crew-9 mission profile. With no parachutes or active steering and only pre-timed burns, the simulation produced touchdown speeds of 14.9–16.7 m/s against a 5 m/s target and about 0.9 km of wind drift; this was a simulation, not a physical launch.",
     stack: {
       visible: ["OpenRocket", "OpenWind"],
-      hidden: ["OpenEarth / Google Earth", "Retropropulsive landing", "Wind modelling"],
+      hidden: ["OpenEarth", "Google Earth", "Retropropulsive landing", "Wind modelling"],
     },
     caseStudy: [
       {
@@ -390,6 +398,7 @@ export const projects = [
       type: ["Prototype", "Research", "Simulation"],
       framework: [],
       language: ["JavaScript"],
+      tool: [],
     },
     featured: false,
     priority: false,
@@ -434,6 +443,7 @@ export const projects = [
       type: ["AI Workflow", "Web App"],
       framework: ["Langflow", "LangChain", "Streamlit"],
       language: ["Python"],
+      tool: ["Chroma"],
     },
     featured: false,
     priority: false,

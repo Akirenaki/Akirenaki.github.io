@@ -146,10 +146,11 @@ hardware/engineering projects.
    `/work/<slug>` without adding a route manually.
 3. The visible **Scale** filter distinguishes Flagship, Standard, and Mini
    projects.
-4. Supporting filters cover domain, type, framework, language, live demo, and
+4. Supporting filters cover domain, type, framework, language, tool, live demo, and
    repository availability.
 5. Options within one filter group use OR logic; different groups use AND
-   logic. Active filters appear as removable chips.
+   logic. Active filters appear as removable chips. Filters and a non-default order are kept in the
+   address (`/work?framework=react&language=sql`), so a view can be shared.
 6. Cards can expose repository, live demo, presentation, and document links.
 7. Case studies describe the problem, approach, and impact. A project with
    `inCV: true` needs a `CVRole` and `CVDescription` for the printable CV.

@@ -101,7 +101,7 @@ export const COMPANION_QUESTIONS = [
     question: "What is the Work page about?",
     related: ["work-start", "work-cherenkov", "work-all"],
     answer: () => ({
-      text: `The Work page presents ${projects.length} project${projects.length === 1 ? "" : "s"} as summaries and case studies. You can filter them by domain, type, framework, or language.`,
+      text: `The Work page presents ${projects.length} project${projects.length === 1 ? "" : "s"} as summaries and case studies. You can filter them by domain, type, framework, language, or tool.`,
       links: [{ label: "Browse the Work page", to: "/work" }],
     }),
   },
@@ -146,7 +146,7 @@ export const COMPANION_QUESTIONS = [
     answer: () => {
       const featured = projects.filter((p) => p.featured).length;
       return {
-        text: `There are **${projects.length} projects**, including ${featured} featured. Filter them by domain, type, framework, or language.`,
+        text: `There are **${projects.length} projects**, including ${featured} featured. Filter them by domain, type, framework, language, or tool.`,
         links: [{ label: "Browse all projects", to: "/work" }],
       };
     },

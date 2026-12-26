@@ -219,7 +219,7 @@ export const writing = [
     section: "academic",
     type: "Essay",
     status: "finished",
-    featured: false,
+    featured: true,
     priority: false,
     highlight: "Scholar's Laureate — 50% partial scholarship for an essay in the Philosophy category of the Immerse Education Essay Competition",
     firstWritten: "2025-11-26",

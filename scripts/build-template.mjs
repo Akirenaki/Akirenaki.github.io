@@ -155,6 +155,7 @@ const SUBSTITUTIONS = {
   "src/lib/seo.js": (s, w) => {
     s = replaceExact(s, 'export const SITE_ORIGIN = "https://akirenaki.github.io";', 'export const SITE_ORIGIN = "https://YOUR-USERNAME.github.io"; // TEMPLATE: set your own address', w);
     s = replaceExact(s, 'export const SITE_NAME = "Renee Astraea";', 'export const SITE_NAME = "Your Name"; // TEMPLATE: set your own name', w);
+    s = replaceExact(s, 'export const LEGAL_NAME = "Raden Bagus Narendra Tsaqiif Aryasuta Maldini";', 'export const LEGAL_NAME = "Your Full Legal Name"; // TEMPLATE: set your own legal name', w);
     const start = s.indexOf("      alternateName:");
     const end = s.indexOf('    },\n    {\n      "@type": "WebSite"');
     if (start === -1 || end === -1 || end < start) throw new Error(`${w}: cannot find the Person structured data`);
@@ -170,7 +171,6 @@ const SUBSTITUTIONS = {
         "https://www.linkedin.com/in/your-profile/",
       ],
 ` + s.slice(end);
-    s = replaceExact(s, "${SITE_NAME}’s / Narendra Maldini’s Portfolio Site", "${SITE_NAME}’s Portfolio Site", w, 2);
     return s;
   },
   "src/root.jsx": (s, w) => {
