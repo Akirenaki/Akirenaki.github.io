@@ -5,6 +5,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "404": "node scripts/build-404.mjs",
     "predev": "npm run images && npm run github -- --keep",
     "dev": "react-router dev",
     "prebuild": "npm run images && npm run sitemap && npm run writing && npm run notes && npm run homepage && npm run github",
@@ -21,11 +22,11 @@
     "test": "node --test",
     "preview": "vite preview --outDir build/client",
     "template": "node scripts/build-template.mjs",
-    "pdfs": "node scripts/build-pdfs.mjs",
-    "404": "node scripts/build-404.mjs"
+    "pdfs": "node scripts/build-pdfs.mjs"
   },
   "dependencies": {
-    "framer-motion": "^13.2.0",
+    "@gsap/react": "^2.1.2",
+    "gsap": "^3.15.1",
     "isbot": "^5",
     "marked": "^18.1.1",
     "minisearch": "^7.2.0",

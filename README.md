@@ -87,12 +87,16 @@ page, and all content comes from `src/data/`.
 1. **Hero:** name, pronouns, role summary, tagline, portrait, **Print CV** and
    the “Working across” strip.
 2. **Works:** projects with `featured: true`, as panels that stack while
-   scrolling above 850px.
+   scrolling on wide screens. A project's `homepageMotif` adds a drawing
+   (`src/components/home/motifs.jsx`); without one the card is plain.
 3. **Awards:** featured awards, in a rotating showcase with a pause
    button.
-4. **Writing:** entries with `featured: true`.
-5. **Tech stack:** an orbit of the technical stack, plus a GitHub activity
-   panel.
+4. **Writing:** entries with `featured: true`, as a book with two facing pages
+   (one on narrow screens). Any number of entries works. Without JavaScript it
+   is a plain list.
+5. **Tech stack:** `technicalStack.orbit` as three orbits (languages,
+   frameworks, tools), or rows of chips where the orbits do not fit. Then the
+   GitHub activity panels.
 6. **Experience:** featured entries, on a month-marked axis computed from
    their dates.
 7. **Education** and test scores, the same components as `/about`.
