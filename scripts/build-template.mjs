@@ -46,7 +46,7 @@ const COPY_DIRS = ["scripts", "src", ".github/workflows/deploy.yml", "public/ass
 const SRC_EXCLUDE_DIRS = ["src/writing"];
 // Tests that name the author's real entries; the generic version stays in the template.
 const SRC_EXCLUDE_FILES = ["src/lib/cv-selection.site.test.js"];
-const SRC_DATA_COPIED = new Set(["writing-taxonomy.js", "writing-emblems.js", "projects.js", "writing.js", "cv.js", "companion.js", "error-screen.js", "past-reverie.js", "lock-sites.js", "hydra.js"]);
+const SRC_DATA_COPIED = new Set(["writing-taxonomy.js", "writing-emblems.js", "projects.js", "writing.js", "cv.js", "companion.js", "error-screen.js", "past-reverie.js", "lock-sites.js", "hydra.js", "hydra-parallaxes.json"]);
 // Replaced wholesale by template-content/data/<name>.
 const WHOLE_FILE_OVERLAYS = ["profile.js", "awards.js", "experience.js", "showcases.js"];
 

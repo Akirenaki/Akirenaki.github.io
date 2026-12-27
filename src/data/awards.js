@@ -224,13 +224,10 @@ export const certifications = [
 // what's actually used across the projects in projects.js plus other known work.
 export const technicalStack = {
   // Hand-picked for the homepage orbit; separate from `daily` and `workedWith`.
-  // Names are spelled as in projects.js, which supplies each count and link
-  // (see lib/tools.js). Recommended at most 5 languages, 8 frameworks, 10 tools.
-  orbit: {
-    languages: ["TypeScript", "JavaScript", "Python", "SQL", "C"],
-    frameworks: ["Next.js", "React", "React Router", "Vite", "FastAPI"],
-    tools: ["Drizzle ORM", "SQLAlchemy", "Tailwind CSS", "D3", "Three.js", "Gemini API", "Playwright", "GitHub Actions"],
-  },
+  // Names are spelled as in projects.js. How close each one sits is worked out
+  // from the projects that use it (lib/orbit.js); the order here does not matter.
+  // Recommended at most 12.
+  orbit: ["SQL", "Gemini API", "JavaScript", "React", "Tailwind CSS", "Python", "FastAPI", "TypeScript", "Next.js"],
   daily: ["TypeScript / JavaScript", "Next.js / React", "SQL", "Git"],
   workedWith: [
     "PostgreSQL",

@@ -98,9 +98,13 @@ page, and all content comes from `src/data/`.
 4. **Writing:** entries with `featured: true`, as a book with two facing pages
    (one on narrow screens). Any number of entries works. Without JavaScript it
    is a plain list.
-5. **Tech stack:** `technicalStack.orbit` as three orbits (languages,
-   frameworks, tools), or rows of chips where the orbits do not fit. Then the
-   GitHub activity panels.
+5. **Tech stack:** the items in `technicalStack.orbit`, then the GitHub panels.
+   Each item's distance from the centre is worked out from the projects tagged
+   with it (`src/lib/orbit.js`): the sum of scale (flagship 3, standard 2,
+   mini 1) × √months (at most 12) × recency (halves each year after a project
+   ends), divided by 15 and capped at 1. Nearer items go round faster, 30% of
+   them clockwise, and the line to an item below 0.35 is dashed. Without
+   JavaScript or with reduced motion it is a list, closest first.
 6. **Experience:** featured entries, on a month-marked axis computed from
    their dates.
 7. **Education** and test scores, the same components as `/about`.
@@ -112,10 +116,14 @@ role or education entry without it follows `inCV`. Aim for at most three flagged
 entries per section; `scripts/check-homepage.mjs` warns at build time above
 that.
 
-Above 850px a sidebar draws the constellation Hydra, and nine of its stars link
-to the sections. Below that, the hero keeps the constellation and a progress
-bar replaces the sidebar. Star positions in `src/data/hydra.js` come from
-d3-celestial (BSD-3-Clause; the notice is in that file).
+The constellation Hydra is the homepage's section navigation. At the top of
+the page its stars are unconnected, seen from a random viewpoint (new on each
+page load); scrolling moves the viewpoint back to Earth's and draws the figure.
+Above 850px it then sits in a sidebar; below that, in a sliding window inside
+the top bar, with a progress bar. Nine of its stars link to the sections. Star
+positions in `src/data/hydra.js` come from d3-celestial (BSD-3-Clause; the
+notice is in that file). Distances are in `src/data/hydra-parallaxes.json`, from
+Hipparcos, the New Reduction (van Leeuwen 2007, 2007A&A...474..653V).
 
 The GitHub panel is filled at build time by `scripts/fetch-github.mjs`, which
 runs before `dev` and `build`. The contribution graph needs `GITHUB_TOKEN` (the
