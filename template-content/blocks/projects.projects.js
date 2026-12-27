@@ -18,8 +18,8 @@
       language: ["JavaScript", "SQL"],
       tool: ["Node.js", "Tailwind CSS"],
     },
-    // Optional homepage drawing: one of HOMEPAGE_MOTIFS.
-    homepageMotif: "trajectory",
+    // Optional homepage demonstration: a key of showcases in data/showcases.js.
+    showcase: "example-flight",
     featured: true,
     priority: true,
     links: { repo: "https://github.com/your-username/example-flagship-project", demo: null, presentation: null, document: null, video: null },
@@ -60,7 +60,7 @@
       language: ["Python"],
       tool: ["pandas"],
     },
-    homepageMotif: "cross-match",
+    showcase: "example-pipeline",
     featured: false,
     priority: false,
     links: { repo: null, demo: null, presentation: null, document: null, video: null },

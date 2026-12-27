@@ -48,7 +48,7 @@ const SRC_EXCLUDE_DIRS = ["src/writing"];
 const SRC_EXCLUDE_FILES = ["src/lib/cv-selection.site.test.js"];
 const SRC_DATA_COPIED = new Set(["writing-taxonomy.js", "writing-emblems.js", "projects.js", "writing.js", "cv.js", "companion.js", "error-screen.js", "past-reverie.js", "lock-sites.js", "hydra.js"]);
 // Replaced wholesale by template-content/data/<name>.
-const WHOLE_FILE_OVERLAYS = ["profile.js", "awards.js", "experience.js"];
+const WHOLE_FILE_OVERLAYS = ["profile.js", "awards.js", "experience.js", "showcases.js"];
 
 // Scripts that belong to the real site only.
 const SCRIPTS_EXCLUDE = new Set(["build-template.mjs"]);
@@ -58,6 +58,8 @@ const LEAK_PATTERNS = [
   "akirenaki", "astraea", "maldini", "narendra", "tsaqiif", "aryasuta", "renee",
   "narendramal", "renedepetrichor", "reneeastraea", "renee-astraea", "rene_petrichor",
   "heavychain", "mdekgovb", "346278097", "yogyakarta", "renee.goatcounter",
+  // Homepage showcase content belongs to specific projects.
+  "taraka", "51 peg", "celestial-sphere", "earth-precession", "starship",
 ];
 // LICENSE keeps the author's copyright line (the MIT licence requires it).
 const LEAK_SCAN_SKIP = new Set(["LICENSE"]);

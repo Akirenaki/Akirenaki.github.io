@@ -30,8 +30,8 @@
 // its options from whatever values appear here.
 //
 // Optional fields:
-//   homepageMotif  the drawing the homepage pairs with the project; one of
-//              HOMEPAGE_MOTIFS below. Leave it out for no motif.
+//   showcase   the demonstration the homepage shows in place of the cover image:
+//              a key of showcases in data/showcases.js. Leave it out for none.
 //   highlight  one line of recognition shown on the card ("Top 5 finalist ...")
 //   scaleNote  one line on the case-study page about why the project is that size
 //   readFirst  optional lock requirements for its card and case study. See
@@ -68,9 +68,6 @@ export const SCALES = {
   },
 };
 
-// trajectory: Starship V3. light-cone: Project Cherenkov. cross-match: Taraka Sutra.
-export const HOMEPAGE_MOTIFS = ["trajectory", "light-cone", "cross-match"];
-
 export const projects = [
   {
     slug: "project-cherenkov",
@@ -91,7 +88,7 @@ export const projects = [
       language: ["TypeScript", "SQL"],
       tool: ["Drizzle ORM", "Neon", "Tailwind CSS", "Radix UI", "D3", "Blockly", "Better Auth", "KaTeX", "Keystatic CMS", "next-intl", "Velite", "Gemini API", "Vitest", "Vercel"],
     },
-    homepageMotif: "light-cone",
+    showcase: "cherenkov",
     featured: true,
     priority: true,
     links: { repo: "https://github.com/project-cherenkov/project-cherenkov-app", demo: "https://www.projectcherenkov.dev/", presentation: null, document: null, video: null },
@@ -147,7 +144,7 @@ export const projects = [
       language: ["Python", "JavaScript", "SQL"],
       tool: ["SQLAlchemy", "Alembic", "HTTPX", "Uvicorn", "Jinja2", "Three.js", "Gemini API", "pytest"],
     },
-    homepageMotif: "cross-match",
+    showcase: "taraka",
     featured: true,
     priority: false,
     links: {
@@ -354,7 +351,7 @@ export const projects = [
       tool: ["OpenRocket", "OpenWind", "OpenEarth", "Google Earth"],
     },
     highlight: "Team achievement: Silver Tier, 16th in Level III international",
-    homepageMotif: "trajectory",
+    showcase: "starship",
     featured: true,
     priority: false,
     scaleNote: "A focused simulation project with a clear question: how close can pre-timed burns alone get to a soft landing? Made for the BIRST 2026 Level 3 challenge.",

@@ -87,8 +87,12 @@ page, and all content comes from `src/data/`.
 1. **Hero:** name, pronouns, role summary, tagline, portrait, **Print CV** and
    the “Working across” strip.
 2. **Works:** projects with `featured: true`, as panels that stack while
-   scrolling on wide screens. A project's `homepageMotif` adds a drawing
-   (`src/components/home/motifs.jsx`); without one the card is plain.
+   scrolling on wide screens. A project's `showcase` field replaces its cover
+   image with a demonstration from `src/data/showcases.js`: `module-tour`
+   (frames driven by scrolling), `resolver-pipeline` (plays once, with pause and
+   replay) or `flight-profile` (driven by scrolling). Components are in
+   `src/components/showcase/`. With reduced motion, or without JavaScript, each
+   one shows a readable finished state.
 3. **Awards:** featured awards, in a rotating showcase with a pause
    button.
 4. **Writing:** entries with `featured: true`, as a book with two facing pages
@@ -383,6 +387,7 @@ Routine content changes should normally touch only `src/data/`:
 | --- | --- |
 | `src/data/profile.js` | Names, bio, contact links, languages, and education |
 | `src/data/projects.js` | Project cards, filters, case studies, and links |
+| `src/data/showcases.js` | What each homepage showcase shows; its SVG drawings are in `showcase-figures.js` |
 | `src/data/writing.js` | Essay metadata, ordering, PDFs, featured flags, and related versions |
 | `src/data/writing-taxonomy.js` | Writing facets and tag definitions |
 | `src/data/experience.js` | Experience and leadership entries |
