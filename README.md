@@ -116,6 +116,9 @@ role or education entry without it follows `inCV`. Aim for at most three flagged
 entries per section; `scripts/check-homepage.mjs` warns at build time above
 that.
 
+A certification with `priority: true` is listed first on Home and About, in a
+highlighted card.
+
 The constellation Hydra is the homepage's section navigation. At the top of
 the page its stars are unconnected, seen from a random viewpoint (new on each
 page load); scrolling moves the viewpoint back to Earth's and draws the figure.

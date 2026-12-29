@@ -71,21 +71,6 @@ export const profile = {
         "Focused on astronomy theory, astrophysics problem solving, and data analysis beyond standard curriculum.",
       ],
     },
-    {
-      institution: "HarvardX - CS50x",
-      degree: "Certificate in CS50x: Introduction to Computer Science",
-      graduation: "2026",
-      dateLabel: "Completed 2026",
-      image: "/assets/credentials/education-harvardx-cs50x.svg",
-      featured: false,
-      inCV: false,
-      CVDescription: [],
-      description: "Completed CS50x, Harvard's introduction to computer science, covering core algorithms, memory management, database design, and asynchronous web applications.",
-      bullets: [
-        "Final project Taraka Sutra, a full-stack astronomical cross-catalogue matching web app (FastAPI, SIMBAD and the NASA Exoplanet Archive, Three.js).",
-        "Worked in Python, C, SQL, JavaScript, Flask and FastAPI, with PostgreSQL, SQLAlchemy and Alembic, and tested with pytest.",
-      ],
-    },
   ],
 
   languages: [

@@ -132,6 +132,7 @@ export const projects = [
     role: "Developer (CS50x capstone project)",
     scale: "flagship",
     inCV: true,
+    highlight: "CS50x capstone project",
     CVRole: "Developer · CS50x capstone project",
     CVDescription: [
       "Built an asynchronous FastAPI application that resolves astronomical object identifiers and aliases through SIMBAD, then matches host-star records against the NASA Exoplanet Archive.",

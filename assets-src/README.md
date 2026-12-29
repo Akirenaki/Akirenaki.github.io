@@ -44,7 +44,7 @@ of the repository first, then run it with `assets-src` as the new folder.
 
 - **Education crests (SVG):**  
   `assets-src/credentials/education-<name>.svg` (square, 186 x 186 viewBox)  
-  The two education crests (`education-sma-negeri-1-yogyakarta.svg`, `education-harvardx-cs50x.svg`) are vectors holding the artwork only, with its own background colour filling the square. The picture frame around them is not in the file: it is HTML and CSS (`src/components/PictureFrame.jsx`, styles under `.picture-frame` in `src/index.css`), so it keeps their contrast on the pale page and can be restyled without touching the SVGs. `build-images.mjs` copies `.svg` files across unchanged (no WebP/JPEG pair), and the data file references the `.svg` path directly. Any text in them is outlined, so they do not depend on installed fonts.
+  The education crest (`education-sma-negeri-1-yogyakarta.svg`) is a vector holding the artwork only, with its own background colour filling the square. The picture frame around it is not in the file: it is HTML and CSS (`src/components/PictureFrame.jsx`, styles under `.picture-frame` in `src/index.css`), so it keeps its contrast on the pale page and can be restyled without touching the SVG. `build-images.mjs` copies `.svg` files across unchanged (no WebP/JPEG pair), and the data file references the `.svg` path directly. Any text in them is outlined, so they do not depend on installed fonts.
 
 - **Experience logos (screenshots) and any other `education-*` / `experience-*` image:**  
   `assets-src/credentials/experience-<name>.png` (or `.jpg`)  

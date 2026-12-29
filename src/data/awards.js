@@ -137,11 +137,24 @@ export const awards = [
 
 // Set `inCV` to true for each certification that should print on the CV. The CV
 // shows its issuer, date and credential ID (or URL).
+// `priority: true` lists a certification first on Home and About, in a
+// highlighted card. The CV keeps the order written here (newest first).
 export const certifications = [
+  {
+    title: "CS50x: Introduction to Computer Science",
+    issuer: "CS50, Harvard University",
+    date: "Dec 2026",
+    priority: true,
+    featured: true,
+    inCV: true,
+    image: "/assets/credentials/certification-cs50x.jpg",
+    credentialId: "87480643-9108-45b3-9652-7cf0c1125533",
+    credentialUrl: "https://cs50.harvard.edu/certificates/87480643-9108-45b3-9652-7cf0c1125533",
+  },
   {
     title: "LLM-Based Tools & Gemini API Integration for Data Scientists",
     issuer: "Hacktiv8 x AVPN",
-    date: "Sept 2026",
+    date: "Sep 2026",
     featured: true,
     inCV: false,
     image: "/assets/credentials/certification-llm-based-tools-gemini-api-integration.jpg",
@@ -212,7 +225,7 @@ export const certifications = [
     title: "Python",
     issuer: "Kaggle",
     date: "Mar 2026",
-    featured: true,
+    featured: false,
     inCV: true,
     image: "/assets/credentials/certification-python.jpg",
     credentialId: "",

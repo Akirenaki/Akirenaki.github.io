@@ -198,7 +198,7 @@ const SUBSTITUTIONS = {
   },
   "src/pages/Writing.jsx": (s, w) => replaceExact(s, "Academic writing, creative writing and personal notes by Renee Astraea.", "Academic writing, creative writing and personal notes.", w),
   "src/pages/Home.jsx": (s, w) => {
-    s = replaceExact(s, "Portfolio of Renee Astraea (Raden Bagus Narendra Tsaqiif Aryasuta Maldini), aspiring astrophysicist and developer. Projects, case studies and CV.", "A portfolio with projects, case studies, writing and a CV.", w);
+    s = replaceExact(s, "Portfolio of Raden Bagus Narendra Tsaqiif Aryasuta Maldini (Renee Astraea), aspiring astrophysicist and developer. Projects, case studies and CV.", "A portfolio with projects, case studies, writing and a CV.", w);
     s = replaceExact(s, 'href="https://github.com/Akirenaki/Akirenaki.github.io"', `href="${PLACEHOLDER_REPO}"`, w);
     return s;
   },
