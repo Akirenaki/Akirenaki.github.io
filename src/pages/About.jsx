@@ -9,15 +9,20 @@ import { TestScoreCards } from "../components/TestScoreCards";
 import { InfoTooltip } from "../components/InfoTooltip";
 import { ContentGate } from "../components/ContentGate";
 import { LinkedText } from "../components/LinkedText";
+import { SpectrumRail } from "../components/SpectrumRail";
 import { useGlobalLocks } from "../components/useGlobalLocks";
 import { buildMeta, profilePageJsonLd } from "../lib/seo";
 
+// Page order. SpectrumRail pairs these with seven spectral lines, so a change
+// in the number of sections needs a matching change there.
 const SECTIONS = [
-  { id: "stack", label: "Technical stack" },
+  { id: "about", label: "About" },
   { id: "education", label: "Education" },
   { id: "test-scores", label: "Test scores" },
   { id: "experience", label: "Experience" },
   { id: "awards", label: "Awards" },
+  { id: "stack", label: "Technical stack" },
+  { id: "certifications", label: "Certifications" },
 ];
 
 // Runs during the prerender pass (and only then - see src/lib/seo.js),
@@ -68,7 +73,7 @@ export function About() {
   }, [onRead]);
 
   return (
-    <section className="px-5 py-16 md:px-8 md:py-24">
+    <section id="about" className="px-5 py-16 md:px-8 md:py-24">
       <div className="mx-auto max-w-3xl">
         <h1 className="font-display text-4xl font-medium text-ink">About &amp; Credentials</h1>
 
@@ -102,8 +107,8 @@ export function About() {
         {/* This page runs long (Technical stack -> Education -> Test scores ->
             Experience -> Awards, each with its own list of entries), so a jump nav earns
             its keep here in a way it wouldn't on the shorter pages. */}
-        <nav aria-label="On this page" className="mt-10 flex flex-wrap gap-2 border-y border-blush/70 py-3">
-          {SECTIONS.map((s) => (
+        <nav aria-label="On this page" className="mt-10 flex min-[1280px]:hidden flex-wrap gap-2 border-y border-blush/70 py-3">
+          {SECTIONS.slice(1).map((s) => (
             <a
               key={s.id}
               href={`#${s.id}`}
@@ -113,75 +118,6 @@ export function About() {
             </a>
           ))}
         </nav>
-
-        {/* Technical stack */}
-        <div id="stack" className="mt-16">
-          <h2 className="font-display text-2xl font-medium text-ink">Technical stack</h2>
-          <div className="mt-5 grid gap-8 sm:grid-cols-2">
-            <div>
-              <h3 className="text-sm font-medium uppercase tracking-wide text-ink-soft">Most Frequent</h3>
-              <ul className="mt-3 flex flex-col gap-1.5 text-ink">
-                {technicalStack.daily.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-sm font-medium uppercase tracking-wide text-ink-soft">Worked with</h3>
-              <ul className="mt-3 flex flex-col gap-1.5 text-ink">
-                {technicalStack.workedWith.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          {/* Certifications: a two-up grid with each certificate shown large enough to recognise. */}
-          <h3 id="certifications" className="mt-8 text-sm font-medium uppercase tracking-wide text-ink-soft">Certifications</h3>
-          <ul className="mt-3 grid gap-4 sm:grid-cols-2">
-            {byPriority(certifications).map((c) => {
-              const card = (
-                <div
-                  className={`flex h-full flex-col gap-3 p-3 transition-colors ${
-                    c.priority ? "border-2 border-accent-deep bg-blush/30" : "border border-blush/70 bg-surface hover:border-accent-deep"
-                  }`}
-                >
-                  {c.image && (
-                    <div className="overflow-hidden rounded-sm border border-blush/50 bg-white">
-                      <PlaceholderImage src={c.image} alt={`${c.title} certificate`} aspect="3/2" className="!object-contain" />
-                    </div>
-                  )}
-                  <div className="min-w-0 flex-1">
-                    {c.priority && <p className="text-xs font-bold text-accent-deep">★ Highlight</p>}
-                    <p className="text-sm font-medium text-ink">{c.title}</p>
-                    <p className="text-xs text-ink-soft">
-                      {c.issuer} · {c.date}
-                    </p>
-                    {(c.credentialId || c.credentialUrl) && (
-                      <p className="mt-0.5 break-all font-mono text-xs text-accent-deep">
-                        {c.credentialId ? "Credential ID: " : "Credential URL: "}
-                        {c.credentialId || c.credentialUrl}
-                      </p>
-                    )}
-                  </div>
-                </div>
-              );
-              return (
-                <li key={c.title} className="min-w-0">
-                  <ContentGate item={c} title={c.title}>
-                    {c.credentialUrl ? (
-                      <a href={c.credentialUrl} target="_blank" rel="noreferrer" aria-label={`Open credential for ${c.title}`}>
-                        {card}
-                      </a>
-                    ) : (
-                      card
-                    )}
-                  </ContentGate>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
 
         {/* Education - current programme first, then completed courses. */}
         <div id="education" className="mt-16">
@@ -311,7 +247,79 @@ export function About() {
             ))}
           </div>
         </div>
+
+        {/* Technical stack */}
+        <div id="stack" className="mt-16">
+          <h2 className="font-display text-2xl font-medium text-ink">Technical stack</h2>
+          <div className="mt-5 grid gap-8 sm:grid-cols-2">
+            <div>
+              <h3 className="text-sm font-medium uppercase tracking-wide text-ink-soft">Most Frequent</h3>
+              <ul className="mt-3 flex flex-col gap-1.5 text-ink">
+                {technicalStack.daily.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-sm font-medium uppercase tracking-wide text-ink-soft">Worked with</h3>
+              <ul className="mt-3 flex flex-col gap-1.5 text-ink">
+                {technicalStack.workedWith.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div id="certifications" className="mt-16">
+          {/* Certifications: a two-up grid with each certificate shown large enough to recognise. */}
+          <h2 className="font-display text-2xl font-medium text-ink">Certifications</h2>
+          <ul className="mt-5 grid gap-4 sm:grid-cols-2">
+            {byPriority(certifications).map((c) => {
+              const card = (
+                <div
+                  className={`flex h-full flex-col gap-3 p-3 transition-colors ${
+                    c.priority ? "border-2 border-accent-deep bg-blush/30" : "border border-blush/70 bg-surface hover:border-accent-deep"
+                  }`}
+                >
+                  {c.image && (
+                    <div className="overflow-hidden rounded-sm border border-blush/50 bg-white">
+                      <PlaceholderImage src={c.image} alt={`${c.title} certificate`} aspect="3/2" className="!object-contain" />
+                    </div>
+                  )}
+                  <div className="min-w-0 flex-1">
+                    {c.priority && <p className="text-xs font-bold text-accent-deep">★ Highlight</p>}
+                    <p className="text-sm font-medium text-ink">{c.title}</p>
+                    <p className="text-xs text-ink-soft">
+                      {c.issuer} · {c.date}
+                    </p>
+                    {(c.credentialId || c.credentialUrl) && (
+                      <p className="mt-0.5 break-all font-mono text-xs text-accent-deep">
+                        {c.credentialId ? "Credential ID: " : "Credential URL: "}
+                        {c.credentialId || c.credentialUrl}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              );
+              return (
+                <li key={c.title} className="min-w-0">
+                  <ContentGate item={c} title={c.title}>
+                    {c.credentialUrl ? (
+                      <a href={c.credentialUrl} target="_blank" rel="noreferrer" aria-label={`Open credential for ${c.title}`}>
+                        {card}
+                      </a>
+                    ) : (
+                      card
+                    )}
+                  </ContentGate>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </div>
+      <SpectrumRail sections={SECTIONS} />
     </section>
   );
 }

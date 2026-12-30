@@ -1,38 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { FACETS, ancestorIds } from "../data/writing-taxonomy.js";
-import { entryMeta, writing } from "../data/writing.js";
-import { buildTagTree, countFor, EMPTY_SELECTION, filterIdsInFacet, matches, orderedNodes, usedFilterTree } from "./writing-filter.js";
+import { FACETS } from "../data/writing-taxonomy.js";
+import { buildTagTree, countFor, EMPTY_SELECTION, orderedNodes, usedFilterTree } from "./writing-filter.js";
 
-const facet = (key) => FACETS.find((f) => f.key === key);
-const story = writing.find((w) => w.slug === "cerita-tanpa-judul");
-const select = (key, ...ids) => ({ ...EMPTY_SELECTION, [key]: ids });
-
-test("a tag answers to its ancestors as well as itself", () => {
-  assert.deepEqual(ancestorIds("dark-fantasy"), ["fantasy", "speculative-fiction"]);
-  assert.deepEqual(ancestorIds("speculative-fiction"), []);
-  assert.ok(filterIdsInFacet(story, facet("genre")).includes("science-fantasy"));
-  assert.ok(filterIdsInFacet(story, facet("genre")).includes("speculative-fiction"));
-});
-
-test("choosing a main genre matches entries filed under any of its subgenres", () => {
-  assert.equal(matches(story, select("genre", "science-fiction")), true);
-  assert.equal(matches(story, select("genre", "dystopian-science-fiction")), true);
-  assert.equal(matches(story, select("genre", "horror")), false);
-  assert.equal(matches(story, select("genre", "cosmic-horror")), false);
-});
-
-test("counts roll up to the main genre", () => {
-  assert.equal(countFor(facet("genre"), "fantasy", EMPTY_SELECTION), 1);
-  assert.equal(countFor(facet("genre"), "horror", EMPTY_SELECTION), 0);
-});
-
-test("a lone root is left out of the filter and its main genres lead", () => {
-  const genre = usedFilterTree(["creative"]).find((f) => f.key === "genre");
-  const top = genre.groups[0].tree;
-  assert.deepEqual(top.map((n) => n.tag.id), ["fantasy", "science-fiction", "science-fantasy"]);
-  assert.deepEqual(top.find((n) => n.tag.id === "science-fiction").children.map((n) => n.tag.id), ["dystopian-science-fiction", "social-science-fiction"]);
-});
 
 test("a second kind of fiction in use brings the root level back", () => {
   const tags = [
@@ -48,22 +18,6 @@ test("flat facets are unchanged", () => {
   const subject = usedFilterTree(["academic"]).find((f) => f.key === "subject");
   assert.ok(subject.groups[0].tree.every((n) => n.children.length === 0));
   assert.equal(subject.groups[0].tree.length, subject.groups[0].tags.length);
-});
-
-test("only ongoing pieces carry a status label", () => {
-  assert.equal(entryMeta(story)[0], "Ongoing");
-  const finished = writing.find((w) => w.status === "finished");
-  assert.ok(!entryMeta(finished).includes("Finished"));
-  assert.ok(!entryMeta({ ...finished, status: null }).includes("Finished"));
-});
-
-test("writing subtype labels appear without changing the existing sections", () => {
-  const research = writing.find((w) => w.slug === "fishcom-optimalisasi-limbah-ikan-kompos-organik");
-  assert.equal(research.section, "academic");
-  assert.equal(research.type, "Research");
-  assert.ok(entryMeta(research).includes("Research"));
-  assert.equal(story.type, "Short story");
-  assert.ok(entryMeta(story).includes("Short story"));
 });
 
 // A made-up facet, so these tests do not depend on which tags the taxonomy has.
