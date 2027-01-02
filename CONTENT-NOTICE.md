@@ -1,6 +1,6 @@
 # Licence and content notice
 
-Copyright © 2026 Renee Astraea (Raden Bagus Narendra Tsaqiif Aryasuta Maldini).
+Copyright © 2027 Renee Astraea (Raden Bagus Narendra Tsaqiif Aryasuta Maldini).
 
 This repository mixes two kinds of material, and they are licensed differently.
 The split follows what the material *is*, not which page it appears on: the same
